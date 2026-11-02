@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables (passwords, API keys)
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+**/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system
+.DS_Store
+
+# Generated Prisma Client
+generated/prisma/
+**/generated/prisma/
+
+# Test coverage
+coverage/
