@@ -15,7 +15,7 @@ const showRegister = ref(false)
     <Login
       v-if="showLogin"
       @open-register="
-        showLogin = false
+        showLogin = false,
         showRegister = true
       "
     />
