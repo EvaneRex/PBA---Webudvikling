@@ -6,6 +6,11 @@ import OpretProfil from './components/opretProfil.vue'
 
 const showLogin = ref(false)
 const showRegister = ref(false)
+
+function handleUserCreated() {
+  showRegister.value = false
+  showLogin.value = true
+}
 </script>
 
 <template>
@@ -13,6 +18,10 @@ const showRegister = ref(false)
   <main>
     <Login v-if="showLogin" @open-register="((showLogin = false), (showRegister = true))" />
 
-    <OpretProfil v-if="showRegister" />
+    <OpretProfil
+      v-if="showRegister"
+      @user-created="handleUserCreated"
+      @close="showRegister = false"
+    />
   </main>
 </template>

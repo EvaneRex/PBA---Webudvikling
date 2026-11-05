@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 
-const emit = defineEmits(['open-register'])
+const emit = defineEmits(['user-created'])
 
 const email = ref('')
 const password = ref('')
@@ -23,18 +23,19 @@ async function login() {
   const data = await response.json()
 
   if (!response.ok) {
-    errorMessage.value = data.message
+    errorMessage.value = data.message || 'Brugeren kunne ikke oprettes'
     return
   }
 
   console.log('Logget ind:', data)
+  emit('user-created')
 }
 </script>
 
 <template>
   <dialog open>
     <h2>Login</h2>
-    <p>Login med email og brugernavn for at tilgå personligt dashboard</p>
+    <p>Login med email og adgangskode for at tilgå personligt dashboard</p>
     <form @submit.prevent="login">
       <input v-model="email" type="email" placeholder="Email" required />
       <input v-model="password" type="password" placeholder="Adgangskode" required />

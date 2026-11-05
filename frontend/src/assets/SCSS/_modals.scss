@@ -5,18 +5,83 @@
   position: fixed;
   inset: 0;
   z-index: 10;
-  width: min(90vw, 500px);
+  width: 90vw;
   margin: auto;
-  padding: 24px;
+  padding: 33px;
   border: 0;
   border-radius: $br20;
   background-color: $white;
+
   form {
     display: flex;
     flex-direction: column;
 
+    .livsfaserOpret {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+      gap: 10px;
+      margin: 15px 0px;
+
+      button {
+        background-color: $bg;
+        color: $primary;
+        border-radius: $br10;
+        padding: 10px 0;
+        border: none;
+
+        @include asideHeading;
+
+        &.selected {
+          background-color: $primary;
+          color: $white;
+        }
+
+        &:hover {
+          background-color: $primary;
+          color: $white;
+        }
+      }
+      button:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    input {
+      padding: 10px;
+      border-radius: $br10;
+      margin-bottom: 15px;
+      border: solid $primary 1px;
+    }
+
     button {
       background-color: $cta;
+      border-radius: $br10;
+      padding: 10px 0px;
+      color: $white;
+      font-weight: bold;
+      border: none;
+
+      &:hover {
+        background-color: #b0736a;
+      }
+    }
+
+    .errorMessage {
+      color: $cta;
+    }
+  }
+
+  .modalClose {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    border: none;
+    background: transparent;
+
+    img {
+      width: 20px;
+      height: 24px;
     }
   }
 }

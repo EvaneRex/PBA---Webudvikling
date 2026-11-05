@@ -1,11 +1,16 @@
 <script setup>
 import { ref } from 'vue'
+import closeIcon from '../assets/close.svg'
+
 const name = ref('')
 const email = ref('')
 const password = ref('')
 const repeatPassword = ref('')
-const selectedLifeStage = ref('')
+const selectedLifeStages = ref([])
 const errorMessage = ref('')
+const step = ref(1)
+const emit = defineEmits(['user-created', 'close'])
+const successMessage = ref('')
 
 async function createUser() {
   errorMessage.value = ''
@@ -15,24 +20,38 @@ async function createUser() {
     return
   }
 
-  const response = await fetch('http://localhost:3000/api/users', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      name: name.value,
-      email: email.value,
-      password: password.value,
-    }),
-  })
-
-  if (!response.ok) {
-    errorMessage.value = 'Brugeren kunne ikke oprettes'
+  if (selectedLifeStages.value.length === 0) {
+    errorMessage.value = 'Vælg mindst én livsfase'
     return
   }
 
-  console.log(await response.json())
+  try {
+    const response = await fetch('http://localhost:3000/api/users', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name: name.value,
+        email: email.value,
+        password: password.value,
+        lifeStages: selectedLifeStages.value,
+      }),
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      errorMessage.value = data.message || 'Brugeren kunne ikke oprettes'
+      return
+    }
+
+    successMessage.value = 'Din bruger er oprettet'
+    step.value = 3
+  } catch (error) {
+    console.error(error)
+    errorMessage.value = 'Der kunne ikke oprettes forbindelse til serveren'
+  }
 }
 
 function nextStep() {
@@ -41,10 +60,21 @@ function nextStep() {
   }
   step.value = 2
 }
+
+function toggleLifeStage(lifeStage) {
+  if (selectedLifeStages.value.includes(lifeStage)) {
+    selectedLifeStages.value = selectedLifeStages.value.filter((selected) => selected !== lifeStage)
+  } else {
+    selectedLifeStages.value.push(lifeStage)
+  }
+}
 </script>
 
 <template>
   <dialog open class="modalOpret">
+    <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
+      <img :src="closeIcon" alt="" />
+    </button>
     <form @submit.prevent="createUser">
       <template v-if="step === 1">
         <h2>Opret profil</h2>
@@ -61,56 +91,68 @@ function nextStep() {
         <button type="button" @click="nextStep">Videre</button>
       </template>
 
-      <template v-else>
+      <template v-else-if="step === 2">
         <h2>Valg af livsfase</h2>
         <p>
           Opret en profil for at tilgå en mere personlig oplevelse. Indtast Navn, email og
           adgangskode. Vælg derefter en livsfase der passer dig.
         </p>
 
-        <div>
+        <div class="livsfaserOpret">
           <button
             type="button"
-            :class="{ selected: selectedLifeStage === 'studieliv' }"
-            @click="selectedLifeStage = 'studieliv'"
+            :class="{ selected: selectedLifeStages.includes('studieliv') }"
+            @click="toggleLifeStage('studieliv')"
           >
             Studieliv
           </button>
 
           <button
             type="button"
-            :class="{ selected: selectedLifeStage === 'arbejdsliv' }"
-            @click="selectedLifeStage = 'arbejdsliv'"
+            :class="{ selected: selectedLifeStages.includes('arbejdsliv') }"
+            @click="toggleLifeStage('arbejdsliv')"
           >
             Arbejdsliv
           </button>
 
           <button
             type="button"
-            :class="{ selected: selectedLifeStage === 'familieliv' }"
-            @click="selectedLifeStage = 'familieliv'"
+            :class="{ selected: selectedLifeStages.includes('familieliv') }"
+            @click="toggleLifeStage('familieliv')"
           >
             Familieliv
           </button>
 
           <button
             type="button"
-            :class="{ selected: selectedLifeStage === 'senior' }"
-            @click="selectedLifeStage = 'senior'"
+            :class="{ selected: selectedLifeStages.includes('senior') }"
+            @click="toggleLifeStage('senior')"
           >
             Senior
           </button>
 
           <button
             type="button"
-            :class="{ selected: selectedLifeStage === 'Parforhold og samliv' }"
-            @click="selectedLifeStage = 'parforhold og samliv'"
+            :class="{ selected: selectedLifeStages.includes('parforhold-og-samliv') }"
+            @click="toggleLifeStage('parforhold-og-samliv')"
           >
             Parforhold og samliv
           </button>
         </div>
 
+        <p v-if="errorMessage" class="errorMessage">
+          {{ errorMessage }}
+        </p>
+
         <button type="submit">Opret profil</button>
+      </template>
+
+      <template v-else-if="step === 3">
+        <h2>Bruger oprettet</h2>
+
+        <p>{{ successMessage }}</p>
+
+        <button type="button" @click="emit('user-created')">Gå til login</button>
       </template>
     </form>
   </dialog>

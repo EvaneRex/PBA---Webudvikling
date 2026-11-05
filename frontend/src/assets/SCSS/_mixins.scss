@@ -1,7 +1,7 @@
 @use './variables' as *;
 
-@mixin asideHeading {
+@mixin asideHeading($color: $white) {
   font-family: $heading;
-  color: $white;
+  color: $color;
   font-size: 20px;
 }

@@ -132,7 +132,7 @@ aside {
 
 @media only screen and (min-width: 900px) {
   aside {
-    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
     width: 345px;
 
     position: sticky;
