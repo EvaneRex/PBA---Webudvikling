@@ -56,7 +56,8 @@ router.get("/life-stages/:slug", async (req, res) => {
     select: stageSelect,
   });
 
-  if (!stage) return res.status(404).json({ message: "Livsfasen blev ikke fundet" });
+  if (!stage)
+    return res.status(404).json({ message: "Livsfasen blev ikke fundet" });
   res.json({ data: presentStage(stage) });
 });
 
@@ -92,7 +93,8 @@ router.get("/topics/:slug", async (req, res) => {
     },
   });
 
-  if (!topic) return res.status(404).json({ message: "Emnet blev ikke fundet" });
+  if (!topic)
+    return res.status(404).json({ message: "Emnet blev ikke fundet" });
 
   res.json({
     data: {
@@ -110,16 +112,19 @@ router.get("/topics/:slug", async (req, res) => {
 // GET /api/contents?q=bolig
 // Kun publicerede artikler sendes til besøgende.
 router.get("/contents", async (req, res) => {
-  const q = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 100) : "";
+  const q =
+    typeof req.query.q === "string" ? req.query.q.trim().slice(0, 100) : "";
   const contents = await prisma.content.findMany({
     where: {
       published: true,
-      ...(q ? {
-        OR: [
-          { title: { contains: q, mode: "insensitive" } },
-          { description: { contains: q, mode: "insensitive" } },
-        ],
-      } : {}),
+      ...(q
+        ? {
+            OR: [
+              { title: { contains: q, mode: "insensitive" } },
+              { description: { contains: q, mode: "insensitive" } },
+            ],
+          }
+        : {}),
     },
     orderBy: { title: "asc" },
     take: 50,
@@ -142,7 +147,8 @@ router.get("/contents/:slug", async (req, res) => {
     },
   });
 
-  if (!content) return res.status(404).json({ message: "Artiklen blev ikke fundet" });
+  if (!content)
+    return res.status(404).json({ message: "Artiklen blev ikke fundet" });
 
   res.json({
     data: {

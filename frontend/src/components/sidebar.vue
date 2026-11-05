@@ -24,7 +24,7 @@ const isLoggedIn = ref(true)
               <RouterLink to="/dashboard">Dashboard</RouterLink>
             </template>
 
-            <RouterLink v-else to="/opret-profil"> Opret profil </RouterLink>
+            <button v-else type="button" @click="emit('open-register')">Opret profil</button>
           </div>
         </div>
       </div>
