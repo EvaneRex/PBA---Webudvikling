@@ -23,10 +23,13 @@ app.use(
 );
 
 app.use("/api", informationRoutes);
-app.use((error, req, res, _next) => {
-  console.error(error);
-});
 
-res.status(500).json({ message: "Der skete en serverfejl" });
+app.use((error, req, res, next) => {
+  console.error(error);
+
+  res.status(500).json({
+    message: "Der skete en serverfejl",
+  });
+});
 
 export default app;
