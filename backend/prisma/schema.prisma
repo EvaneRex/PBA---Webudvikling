@@ -139,6 +139,8 @@ model TopicContent {
 
 // KILDER OG LINKS
 
+// KILDER OG LINKS
+
 model Source {
   id        String @id @default(uuid())
   title     String
@@ -147,7 +149,7 @@ model Source {
 
   content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
 
-  @@index([contentId])
+  @@unique([contentId, url])
 }
 
 // FAVORITTER
