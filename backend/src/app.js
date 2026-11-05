@@ -32,7 +32,6 @@ app.use((error, req, res, next) => {
   res.status(500).json({
     message: "Der skete en serverfejl",
   });
-  res.status(500).json({ message: "Der skete en serverfejl" });
 });
 
 export default app;

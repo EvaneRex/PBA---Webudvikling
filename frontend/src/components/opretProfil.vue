@@ -4,6 +4,7 @@ const name = ref('')
 const email = ref('')
 const password = ref('')
 const repeatPassword = ref('')
+const errorMessage = ref('')
 
 async function createUser() {
   errorMessage.value = ''
@@ -41,6 +42,8 @@ async function createUser() {
       <input v-model="email" type="email" placeholder="Email" required />
       <input v-model="password" type="password" placeholder="Adgangskode" required />
       <input v-model="repeatPassword" type="password" placeholder="Gentag adgangskode" required />
+
+      <p v-if="errorMessage">{{ errorMessage }}</p>
 
       <button type="submit">Opret bruger</button>
     </form>

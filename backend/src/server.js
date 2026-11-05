@@ -4,6 +4,8 @@ import session from "express-session";
 
 const PORT = process.env.PORT || 3000;
 
+app.use("/api", userRoutes);
+
 app.use(
   session({
     secret: process.env.SESSION_SECRET,
