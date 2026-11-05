@@ -10,6 +10,16 @@ const emit = defineEmits(['open-register', 'open-login', 'show-page'])
 
 const menuOpen = ref(true)
 const isLoggedIn = ref(true)
+
+async function logout() {
+  await fetch('http://localhost:3000/api/logout', {
+    method: 'POST',
+    credentials: 'include',
+  })
+
+  isLoggedIn.value = false
+  menuOpen.value = false
+}
 </script>
 
 <template>
@@ -48,10 +58,7 @@ const isLoggedIn = ref(true)
     </div>
 
     <!--gemmes på mobil i en menu-->
-    <div
-      class="hiddenOnMobile"
-      :class="{ 'hiddenOnMobile--open': menuOpen }"
-    >
+    <div class="hiddenOnMobile" :class="{ 'hiddenOnMobile--open': menuOpen }">
       <div :class="{ 'menu-content--open': menuOpen }" class="menu-content">
         <img :src="magnifyingGlassIcon" alt="" />
         <RouterLink to="/soeg">Søg efter information</RouterLink>
@@ -67,9 +74,8 @@ const isLoggedIn = ref(true)
 
         <button v-if="!isLoggedIn" type="button" @click="emit('open-login')">Log ind</button>
 
-        <button v-else class="logout" type="button">Log ud</button>
+        <button v-else class="logout" type="button" @click="logout">Log ud</button>
       </div>
     </div>
   </aside>
 </template>
-

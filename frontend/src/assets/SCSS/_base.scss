@@ -51,6 +51,11 @@ a {
   }
 }
 
+.sitewrapper {
+  display: flex;
+  flex-direction: column;
+}
+
 @media (max-width: 900px) {
   .app-shell {
     display: block;
