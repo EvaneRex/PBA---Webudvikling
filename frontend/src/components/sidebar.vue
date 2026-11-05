@@ -1,39 +1,56 @@
 <script setup>
 // Skal opdateres når server + db er opsat
 import { ref } from 'vue'
-const isLoggedIn = ref(false)
-const isNotLoggedin = ref(true)
+
+import barsIcon from '../assets/bars.svg'
+import bookmarkIcon from '../assets/bookmark.svg'
+import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
+
+const menuOpen = ref(true)
+const isLoggedIn = ref(true)
 </script>
 
 <template>
   <aside>
-    <div class="logo+nav">
+    <div class="logo-nav">
       <img src="" alt="logo" />
+      <p>Side navn</p>
       <div>
-        <p></p>
         <template v-if="isLoggedIn">
           <RouterLink to="/profil">Min profil</RouterLink>
           <RouterLink to="/dashboard">Dashboard</RouterLink>
         </template>
 
-        <RouterLink v-else to="/opret-profil">Opret profil</RouterLink>
+        <RouterLink v-else to="/opret-profil"> Opret profil </RouterLink>
       </div>
-      <RouterLink to="/soeg">Søg efter information</RouterLink>
-    </div>
-    <hr />
-    <div>
-      <div>
-        <img src="" alt="" />
-        <span>Bogmærker</span>
-      </div>
+
+      <button
+        v-if="isLoggedIn"
+        class="hamburger"
+        type="button"
+        aria-label="Åbn menu"
+        @click="menuOpen = !menuOpen"
+      >
+        <img :src="barsIcon" alt="" />
+      </button>
     </div>
 
-    <hr />
-    <div v-if="isNotLoggedin">
-      <button type="button">Log in</button>
-    </div>
-    <div v-if="isLoggedIn" class="logout">
-      <button type="button">Log ud</button>
+    <div :class="{ 'menu-content--open': menuOpen }" class="menu-content">
+      <img :src="magnifyingGlassIcon" alt="" />
+      <RouterLink to="/soeg">Søg efter information</RouterLink>
+
+      <hr />
+
+      <div :class="{ 'bookmarks-disabled': !isLoggedIn }">
+        <img :src="bookmarkIcon" alt="Bogmærke" />
+        <span>Bogmærker</span>
+      </div>
+
+      <hr />
+
+      <RouterLink v-if="!isLoggedIn" to="/login"> Log ind </RouterLink>
+
+      <button v-else class="logout" type="button">Log ud</button>
     </div>
   </aside>
 </template>

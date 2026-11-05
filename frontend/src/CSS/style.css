@@ -26,5 +26,23 @@ aside {
   height: calc(100vh - 24px);
   width: 20vw;
   margin: 12px;
+  padding: 28px;
   border-radius: 20px;
+}
+aside hr {
+  color: #34585c;
+}
+aside .hamburger {
+  display: block;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+aside .hamburger img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }/*# sourceMappingURL=style.css.map */
