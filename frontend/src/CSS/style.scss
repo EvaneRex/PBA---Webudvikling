@@ -11,14 +11,14 @@ body {
 
 aside {
   background-color: partial.$primary;
-  height: calc(100vh - 24px);
-  width: 20vw;
+  width: calc(100vw - 24px);
   margin: 12px;
   padding: 28px;
   border-radius: partial.$br20;
 
   hr {
-    color: partial.$secondary;
+    border: 0;
+    border-top: 1px solid partial.$secondary;
   }
   .logo {
     height: 58px;
@@ -28,9 +28,15 @@ aside {
   .logo-nav {
     display: flex;
     flex-direction: row;
-    align-content: center;
+    align-items: center;
     justify-content: space-between;
 
+    .topAside {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 15px;
+    }
     .nav {
       display: flex;
       flex-direction: row;
@@ -58,5 +64,18 @@ aside {
 
   .asHeading {
     @include partial.asideHeading;
+  }
+
+  .hiddenOnMobile {
+    display: none;
+  }
+}
+
+@media only screen and (min-width: 1440px) {
+  aside {
+    height: calc(100vh - 24px);
+    width: 20vw;
+    margin: 12px;
+    padding: 28px;
   }
 }

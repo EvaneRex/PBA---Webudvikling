@@ -23,14 +23,14 @@ body {
 
 aside {
   background-color: #203e45;
-  height: calc(100vh - 24px);
-  width: 20vw;
+  width: calc(100vw - 24px);
   margin: 12px;
   padding: 28px;
   border-radius: 20px;
 }
 aside hr {
-  color: #34585c;
+  border: 0;
+  border-top: 1px solid #34585c;
 }
 aside .logo {
   height: 58px;
@@ -39,8 +39,14 @@ aside .logo {
 aside .logo-nav {
   display: flex;
   flex-direction: row;
-  align-content: center;
+  align-items: center;
   justify-content: space-between;
+}
+aside .logo-nav .topAside {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
 }
 aside .logo-nav .nav {
   display: flex;
@@ -67,4 +73,16 @@ aside .asHeading {
   font-family: "Manrope-Bold", Helvetica, sans-serif;
   color: #f5f8f7;
   font-size: 20px;
+}
+aside .hiddenOnMobile {
+  display: none;
+}
+
+@media only screen and (min-width: 1440px) {
+  aside {
+    height: calc(100vh - 24px);
+    width: 20vw;
+    margin: 12px;
+    padding: 28px;
+  }
 }/*# sourceMappingURL=style.css.map */
