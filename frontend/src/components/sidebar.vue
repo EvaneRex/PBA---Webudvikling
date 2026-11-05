@@ -13,17 +13,19 @@ const isLoggedIn = ref(true)
 <template>
   <aside>
     <div class="logo-nav">
-      <img src="" alt="logo" class="logo" />
-      <div>
-        <span class="asHeading">Side navn</span>
-        <div class="nav">
-          <template v-if="isLoggedIn">
-            <RouterLink to="/profil">Min profil</RouterLink>
-            &nbsp;/&nbsp;
-            <RouterLink to="/dashboard">Dashboard</RouterLink>
-          </template>
+      <div class="topAside">
+        <img src="" alt="logo" class="logo" />
+        <div>
+          <span class="asHeading">Side navn</span>
+          <div class="nav">
+            <template v-if="isLoggedIn">
+              <RouterLink to="/profil">Min profil</RouterLink>
+              &nbsp;/&nbsp;
+              <RouterLink to="/dashboard">Dashboard</RouterLink>
+            </template>
 
-          <RouterLink v-else to="/opret-profil"> Opret profil </RouterLink>
+            <RouterLink v-else to="/opret-profil"> Opret profil </RouterLink>
+          </div>
         </div>
       </div>
       <button
