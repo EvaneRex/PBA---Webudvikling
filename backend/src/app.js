@@ -24,9 +24,14 @@ app.use(
 );
 
 app.use("/api", informationRoutes);
+
 app.use("/api", userRoutes);
-app.use((error, req, res, _next) => {
+app.use((error, req, res, next) => {
   console.error(error);
+
+  res.status(500).json({
+    message: "Der skete en serverfejl",
+  });
   res.status(500).json({ message: "Der skete en serverfejl" });
 });
 
