@@ -6,6 +6,8 @@ import barsIcon from '../assets/bars.svg'
 import bookmarkIcon from '../assets/bookmark.svg'
 import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
 
+const emit = defineEmits(['open-register', 'open-login', 'show-page'])
+
 const menuOpen = ref(true)
 const isLoggedIn = ref(true)
 </script>
@@ -19,12 +21,18 @@ const isLoggedIn = ref(true)
           <span class="asHeading">Side navn</span>
           <div class="nav">
             <template v-if="isLoggedIn">
-              <RouterLink to="/profil">Min profil</RouterLink>
+              <button v-if="isLoggedIn" type="button" @click="emit('show-page', 'profil')">
+                Min profil
+              </button>
               &nbsp;/&nbsp;
-              <RouterLink to="/dashboard">Dashboard</RouterLink>
+              <button v-if="isLoggedIn" type="button" @click="emit('show-page', 'dashboard')">
+                Dashboard
+              </button>
             </template>
 
-            <RouterLink v-else to="/opret-profil"> Opret profil </RouterLink>
+            <button v-if="!isLoggedIn" type="button" @click="emit('open-register')">
+              Opret profil
+            </button>
           </div>
         </div>
       </div>
@@ -57,7 +65,7 @@ const isLoggedIn = ref(true)
 
         <hr />
 
-        <RouterLink v-if="!isLoggedIn" to="/login"> Log ind </RouterLink>
+        <button v-if="!isLoggedIn" type="button" @click="emit('open-login')">Log ind</button>
 
         <button v-else class="logout" type="button">Log ud</button>
       </div>

@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import informationRoutes from "./routes/information.routes.js";
+import userRoutes from "./routes/user.routes.js";
 
 const app = express();
 
@@ -19,11 +20,12 @@ app.use(
     limit: 100,
     standardHeaders: "draft-8",
     legacyHeaders: false,
-  })
+  }),
 );
 
 app.use("/api", informationRoutes);
 
+app.use("/api", userRoutes);
 app.use((error, req, res, next) => {
   console.error(error);
 
