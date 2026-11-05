@@ -1,8 +1,197 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+// BRUGERE
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions     Session[]
+  favorites    Favorite[]
+  lifeStages   UserLifeStage[]
+  activeTopics UserActiveTopic[]
+}
+
+// SESSIONER
+
+model Session {
+  id        String   @id @default(uuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// LIVSFASER
+
+model LifeStage {
+  id          String  @id @default(uuid())
+  title       String
+  slug        String  @unique
+  description String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  topics TopicLifeStage[]
+  users  UserLifeStage[]
+}
+
+// EMNER OG UNDEREMNER
+
+model Topic {
+  id          String  @id @default(uuid())
+  title       String
+  slug        String  @unique
+  description String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  lifeStages TopicLifeStage[]
+  contents   TopicContent[]
+
+  parentRelations TopicRelation[] @relation("ChildTopic")
+  childRelations  TopicRelation[] @relation("ParentTopic")
+
+  activeUsers UserActiveTopic[]
+}
+
+// RELATIONER MELLEM EMNER OG UNDEREMNER
+
+model TopicRelation {
+  parentId String
+  childId  String
+
+  sortOrder Int @default(0)
+
+  parent Topic @relation("ParentTopic", fields: [parentId], references: [id], onDelete: Cascade)
+  child  Topic @relation("ChildTopic", fields: [childId], references: [id], onDelete: Cascade)
+
+  @@id([parentId, childId])
+  @@index([childId])
+}
+
+// LIVSFASER OG EMNER
+
+model TopicLifeStage {
+  lifeStageId String
+  topicId     String
+
+  sortOrder Int @default(0)
+
+  lifeStage LifeStage @relation(fields: [lifeStageId], references: [id], onDelete: Cascade)
+  topic     Topic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([lifeStageId, topicId])
+  @@index([topicId])
+}
+
+// INFORMATIONSINDHOLD
+
+model Content {
+  id          String  @id @default(uuid())
+  title       String
+  slug        String  @unique
+  body        String  @db.Text
+  description String? @db.Text
+
+  published Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  topics    TopicContent[]
+  sources   Source[]
+  favorites Favorite[]
+}
+
+// RELATIONER MELLEM EMNER OG INDHOLD
+
+model TopicContent {
+  topicId   String
+  contentId String
+
+  sortOrder Int @default(0)
+
+  topic   Topic   @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  @@id([topicId, contentId])
+  @@index([contentId])
+}
+
+// KILDER OG LINKS
+
+model Source {
+  id        String @id @default(uuid())
+  title     String
+  url       String
+  contentId String
+
+  content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  @@index([contentId])
+}
+
+// FAVORITTER
+
+model Favorite {
+  userId    String
+  contentId String
+
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  @@id([userId, contentId])
+  @@index([contentId])
+}
+
+// BRUGERENS VALGTE LIVSFASER
+
+model UserLifeStage {
+  userId      String
+  lifeStageId String
+
+  selectedAt DateTime @default(now())
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lifeStage LifeStage @relation(fields: [lifeStageId], references: [id], onDelete: Cascade)
+
+  @@id([userId, lifeStageId])
+  @@index([lifeStageId])
+}
+
+// BRUGERENS AKTIVE EMNER PÅ FORSIDEN
+
+model UserActiveTopic {
+  userId  String
+  topicId String
+
+  activatedAt DateTime @default(now())
+  sortOrder   Int      @default(0)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([userId, topicId])
+  @@index([topicId])
 }
