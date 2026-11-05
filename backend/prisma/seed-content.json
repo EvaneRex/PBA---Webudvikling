@@ -3700,17 +3700,5 @@
         }
       ]
     }
-  ],
-  "report": {
-    "sourceArticleCount": 167,
-    "uniqueArticleCount": 143,
-    "mergedCopies": 24,
-    "titleCollisionsToReview": [],
-    "shortSectionsNotImported": [
-      {
-        "title": "Forsikringer – introduktion",
-        "reason": "Meget kort tekst (12 tegn)"
-      }
-    ]
-  }
+  ]
 }
