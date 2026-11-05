@@ -1,0 +1,28 @@
+$primary: #203e45;
+$secondary: #34585c;
+$bg: #bdced0;
+$white: #f5f8f7;
+$cta: #f09086;
+$dividerLight: #cdd8d9;
+$br20: 20px;
+$br10: 10px;
+$heading: 'Manrope-Bold', Helvetica, sans-serif;
+$fontReg: 'DMSans-Regular', Helvetica, sans-serif;
+$fontBold: 'DMSans-Bold', Helvetica, sans-serif;
+
+@font-face {
+  font-family: 'Manrope-Bold';
+  src: url(/frontend/public/fonts/Manrope-Bold.ttf);
+}
+
+@font-face {
+  font-family: 'DMSans-Regular';
+  src: url(/frontend/public/fonts/DMSans-Regular.ttf);
+}
+
+@font-face {
+  font-family: 'DMSans-Bold';
+  src: url(/frontend/public/fonts/DMSans-Bold.ttf);
+}
+
+/*****Mixins*****/
