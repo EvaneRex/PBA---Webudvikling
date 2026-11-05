@@ -3,5 +3,5 @@ import Sidebar from './components/sidebar.vue'
 </script>
 
 <template>
-  <Sidebar></Sidebar>
+  <Sidebar :user="currentUser" />
 </template>

@@ -1,1 +1,30 @@
-/*# sourceMappingURL=style.css.map */
+@font-face {
+  font-family: "Manrope-Bold";
+  src: url(/frontend/public/fonts/Manrope-Bold.ttf);
+}
+@font-face {
+  font-family: "DMSans-Regular";
+  src: url(/frontend/public/fonts/DMSans-Regular.ttf);
+}
+@font-face {
+  font-family: "DMSans-Bold";
+  src: url(/frontend/public/fonts/DMSans-Bold.ttf);
+}
+/*****Mixins*****/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #bdced0;
+}
+
+aside {
+  background-color: #203e45;
+  height: calc(100vh - 24px);
+  width: 20vw;
+  margin: 12px;
+  border-radius: 20px;
+}/*# sourceMappingURL=style.css.map */

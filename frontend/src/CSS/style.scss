@@ -1,0 +1,18 @@
+@use 'partial';
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: partial.$bg;
+}
+
+aside {
+  background-color: partial.$primary;
+  height: calc(100vh - 24px);
+  width: 20vw;
+  margin: 12px;
+  border-radius: partial.$br20;
+}
