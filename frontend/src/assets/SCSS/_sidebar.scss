@@ -1,0 +1,166 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+aside {
+  background-color: $primary;
+
+  width: calc(100vw - 24px);
+  margin: 12px;
+  padding: 28px;
+
+  border-radius: $br20;
+  color: $white;
+
+  display: flex;
+  flex-direction: column;
+
+  hr {
+    border: 0;
+    border-top: 1px solid $secondary;
+    width: 100%;
+  }
+
+  .logo {
+    height: 58px;
+    width: 58px;
+    flex-shrink: 0;
+  }
+
+  .logo-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+
+    .topAside {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+
+      font-family: $fontReg;
+      font-size: 14px;
+
+      color: $bg;
+
+      a {
+        color: inherit;
+
+        &:hover {
+          color: $white;
+        }
+      }
+    }
+
+    .hamburger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 32px;
+      height: 32px;
+      padding: 0;
+
+      border: 0;
+      background: transparent;
+
+      cursor: pointer;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+
+  .asHeading {
+    @include asideHeading;
+  }
+
+  .hiddenOnMobile {
+    display: none;
+
+    &.hiddenOnMobile--open {
+      display: block;
+    }
+  }
+
+  .menu-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    margin-top: 35px;
+
+    font-family: $fontReg;
+    color: $white;
+
+    a {
+      color: $white;
+      text-decoration: none;
+
+      &:hover {
+        color: $cta;
+      }
+    }
+  }
+
+  .logout {
+    border: 0;
+    background: transparent;
+
+    color: $white;
+    font-family: $fontBold;
+
+    cursor: pointer;
+
+    &:hover {
+      color: $cta;
+    }
+  }
+}
+
+
+// DESKTOP
+
+@media only screen and (min-width: 900px) {
+
+  aside {
+    height: calc(100dvh - 24px);
+    width: 345px;
+
+    position: sticky;
+    top: 12px;
+    flex-shrink: 0;
+
+    margin: 12px;
+    padding: 28px;
+
+    .logo-nav {
+      .hamburger {
+        display: none;
+      }
+    }
+
+    .hiddenOnMobile {
+      display: block;
+    }
+
+    .menu-content {
+      min-height: calc(100dvh - 190px);
+
+      .logout {
+        margin-top: auto;
+      }
+    }
+  }
+}

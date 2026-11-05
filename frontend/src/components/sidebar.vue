@@ -40,7 +40,10 @@ const isLoggedIn = ref(true)
     </div>
 
     <!--gemmes på mobil i en menu-->
-    <div class="hiddenOnMobile">
+    <div
+      class="hiddenOnMobile"
+      :class="{ 'hiddenOnMobile--open': menuOpen }"
+    >
       <div :class="{ 'menu-content--open': menuOpen }" class="menu-content">
         <img :src="magnifyingGlassIcon" alt="" />
         <RouterLink to="/soeg">Søg efter information</RouterLink>
@@ -61,3 +64,4 @@ const isLoggedIn = ref(true)
     </div>
   </aside>
 </template>
+

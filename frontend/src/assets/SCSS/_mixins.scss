@@ -1,3 +1,5 @@
+@use './variables' as *;
+
 @mixin asideHeading {
   font-family: $heading;
   color: $white;

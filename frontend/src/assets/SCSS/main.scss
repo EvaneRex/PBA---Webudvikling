@@ -1,6 +1,5 @@
-// BASE
-@use './base/fonts';
-@use './base/global';
-
-// COMPONENTS
-@use './components/sidebar';
+@use "fonts";
+@use "mixins";
+@use "base";
+@use "variables";
+@use "sidebar";
