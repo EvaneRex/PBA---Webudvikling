@@ -13,17 +13,19 @@ const isLoggedIn = ref(true)
 <template>
   <aside>
     <div class="logo-nav">
-      <img src="" alt="logo" />
-      <p>Side navn</p>
+      <img src="" alt="logo" class="logo" />
       <div>
-        <template v-if="isLoggedIn">
-          <RouterLink to="/profil">Min profil</RouterLink>
-          <RouterLink to="/dashboard">Dashboard</RouterLink>
-        </template>
+        <span class="asHeading">Side navn</span>
+        <div class="nav">
+          <template v-if="isLoggedIn">
+            <RouterLink to="/profil">Min profil</RouterLink>
+            &nbsp;/&nbsp;
+            <RouterLink to="/dashboard">Dashboard</RouterLink>
+          </template>
 
-        <RouterLink v-else to="/opret-profil"> Opret profil </RouterLink>
+          <RouterLink v-else to="/opret-profil"> Opret profil </RouterLink>
+        </div>
       </div>
-
       <button
         v-if="isLoggedIn"
         class="hamburger"
@@ -35,22 +37,25 @@ const isLoggedIn = ref(true)
       </button>
     </div>
 
-    <div :class="{ 'menu-content--open': menuOpen }" class="menu-content">
-      <img :src="magnifyingGlassIcon" alt="" />
-      <RouterLink to="/soeg">Søg efter information</RouterLink>
+    <!--gemmes på mobil i en menu-->
+    <div class="hiddenOnMobile">
+      <div :class="{ 'menu-content--open': menuOpen }" class="menu-content">
+        <img :src="magnifyingGlassIcon" alt="" />
+        <RouterLink to="/soeg">Søg efter information</RouterLink>
 
-      <hr />
+        <hr />
 
-      <div :class="{ 'bookmarks-disabled': !isLoggedIn }">
-        <img :src="bookmarkIcon" alt="Bogmærke" />
-        <span>Bogmærker</span>
+        <div :class="{ 'bookmarks-disabled': !isLoggedIn }">
+          <img :src="bookmarkIcon" alt="Bogmærke" />
+          <span class="asHeading">Bogmærker</span>
+        </div>
+
+        <hr />
+
+        <RouterLink v-if="!isLoggedIn" to="/login"> Log ind </RouterLink>
+
+        <button v-else class="logout" type="button">Log ud</button>
       </div>
-
-      <hr />
-
-      <RouterLink v-if="!isLoggedIn" to="/login"> Log ind </RouterLink>
-
-      <button v-else class="logout" type="button">Log ud</button>
     </div>
   </aside>
 </template>

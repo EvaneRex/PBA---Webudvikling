@@ -32,7 +32,24 @@ aside {
 aside hr {
   color: #34585c;
 }
-aside .hamburger {
+aside .logo {
+  height: 58px;
+  width: 58px;
+}
+aside .logo-nav {
+  display: flex;
+  flex-direction: row;
+  align-content: center;
+  justify-content: space-between;
+}
+aside .logo-nav .nav {
+  display: flex;
+  flex-direction: row;
+  font-family: "DMSans-Regular", Helvetica, sans-serif;
+  font-size: 14px;
+  color: #bdced0;
+}
+aside .logo-nav .hamburger {
   display: block;
   width: 32px;
   height: 32px;
@@ -41,8 +58,13 @@ aside .hamburger {
   background: transparent;
   cursor: pointer;
 }
-aside .hamburger img {
+aside .logo-nav .hamburger img {
   display: block;
   width: 100%;
   height: 100%;
+}
+aside .asHeading {
+  font-family: "Manrope-Bold", Helvetica, sans-serif;
+  color: #f5f8f7;
+  font-size: 20px;
 }/*# sourceMappingURL=style.css.map */
