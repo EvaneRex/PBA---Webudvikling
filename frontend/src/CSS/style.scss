@@ -1,0 +1,62 @@
+@use 'partial';
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: partial.$bg;
+}
+
+aside {
+  background-color: partial.$primary;
+  height: calc(100vh - 24px);
+  width: 20vw;
+  margin: 12px;
+  padding: 28px;
+  border-radius: partial.$br20;
+
+  hr {
+    color: partial.$secondary;
+  }
+  .logo {
+    height: 58px;
+    width: 58px;
+  }
+
+  .logo-nav {
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    justify-content: space-between;
+
+    .nav {
+      display: flex;
+      flex-direction: row;
+      font-family: partial.$fontReg;
+      font-size: 14px;
+      color: partial.$bg;
+    }
+
+    .hamburger {
+      display: block;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+
+  .asHeading {
+    @include partial.asideHeading;
+  }
+}

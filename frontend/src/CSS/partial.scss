@@ -26,3 +26,8 @@ $fontBold: 'DMSans-Bold', Helvetica, sans-serif;
 }
 
 /*****Mixins*****/
+@mixin asideHeading {
+  font-family: $heading;
+  color: $white;
+  font-size: 20px;
+}

@@ -1,1 +1,70 @@
-/*# sourceMappingURL=style.css.map */
+@font-face {
+  font-family: "Manrope-Bold";
+  src: url(/frontend/public/fonts/Manrope-Bold.ttf);
+}
+@font-face {
+  font-family: "DMSans-Regular";
+  src: url(/frontend/public/fonts/DMSans-Regular.ttf);
+}
+@font-face {
+  font-family: "DMSans-Bold";
+  src: url(/frontend/public/fonts/DMSans-Bold.ttf);
+}
+/*****Mixins*****/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #bdced0;
+}
+
+aside {
+  background-color: #203e45;
+  height: calc(100vh - 24px);
+  width: 20vw;
+  margin: 12px;
+  padding: 28px;
+  border-radius: 20px;
+}
+aside hr {
+  color: #34585c;
+}
+aside .logo {
+  height: 58px;
+  width: 58px;
+}
+aside .logo-nav {
+  display: flex;
+  flex-direction: row;
+  align-content: center;
+  justify-content: space-between;
+}
+aside .logo-nav .nav {
+  display: flex;
+  flex-direction: row;
+  font-family: "DMSans-Regular", Helvetica, sans-serif;
+  font-size: 14px;
+  color: #bdced0;
+}
+aside .logo-nav .hamburger {
+  display: block;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+aside .logo-nav .hamburger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+aside .asHeading {
+  font-family: "Manrope-Bold", Helvetica, sans-serif;
+  color: #f5f8f7;
+  font-size: 20px;
+}/*# sourceMappingURL=style.css.map */
