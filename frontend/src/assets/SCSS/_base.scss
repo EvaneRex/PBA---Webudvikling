@@ -1,6 +1,5 @@
 @use './variables' as *;
 
-
 html,
 body,
 #app {
@@ -9,16 +8,16 @@ body,
 }
 
 body {
-  background: v.$bg;
-  color: v.$primary;
-  font-family: v.$fontReg;
+  background: $bg;
+  color: $primary;
+  font-family: $fontReg;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: v.$heading;
+  font-family: $heading;
 }
 
 button,
@@ -43,7 +42,7 @@ a {
   min-height: 100dvh;
   padding: 12px;
 
-  background: v.$bg;
+  background: $bg;
 
   &__main {
     flex: 1;
