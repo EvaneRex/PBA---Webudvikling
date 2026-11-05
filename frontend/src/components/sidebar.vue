@@ -46,6 +46,16 @@ function showPage(page) {
   emit('show-page', page)
   closeMenu()
 }
+
+async function logout() {
+  await fetch('http://localhost:3000/api/logout', {
+    method: 'POST',
+    credentials: 'include',
+  })
+
+  isLoggedIn.value = false
+  menuOpen.value = false
+}
 </script>
 
 <template>
@@ -305,9 +315,15 @@ function showPage(page) {
 
         </div>
 
+        <hr />
+
+        <button v-if="!isLoggedIn" type="button" @click="emit('open-login')">Log ind</button>
+
+        <button v-else class="logout" type="button">Log ud</button>
       </div>
 
     </div>
 
   </aside>
 </template>
+

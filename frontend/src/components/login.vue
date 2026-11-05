@@ -33,6 +33,8 @@ async function login() {
 
 <template>
   <dialog open>
+    <h2>Login</h2>
+    <p>Login med email og brugernavn for at tilgå personligt dashboard</p>
     <form @submit.prevent="login">
       <input v-model="email" type="email" placeholder="Email" required />
       <input v-model="password" type="password" placeholder="Adgangskode" required />
@@ -43,5 +45,6 @@ async function login() {
         <button type="button" @click="emit('open-register')">Opret profil</button>
       </div>
     </form>
+    <p>Glemt adgangskode?</p>
   </dialog>
 </template>

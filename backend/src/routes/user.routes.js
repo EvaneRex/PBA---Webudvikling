@@ -38,4 +38,19 @@ router.post("/login", async (req, res) => {
     email: user.email,
   });
 });
+
+router.post("/logout", (req, res) => {
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).json({
+        message: "Kunne ikke logge ud",
+      });
+    }
+
+    res.json({
+      message: "Logget ud",
+    });
+  });
+});
+
 export default router;

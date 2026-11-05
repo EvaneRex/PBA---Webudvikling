@@ -4,6 +4,7 @@ const name = ref('')
 const email = ref('')
 const password = ref('')
 const repeatPassword = ref('')
+const selectedLifeStage = ref('')
 const errorMessage = ref('')
 
 async function createUser() {
@@ -33,19 +34,84 @@ async function createUser() {
 
   console.log(await response.json())
 }
+
+function nextStep() {
+  if (!name.value || !email.value || !password.value || password.value !== repeatPassword.value) {
+    return
+  }
+  step.value = 2
+}
 </script>
 
 <template>
-  <dialog open>
+  <dialog open class="modalOpret">
     <form @submit.prevent="createUser">
-      <input v-model="name" type="text" placeholder="Navn" required />
-      <input v-model="email" type="email" placeholder="Email" required />
-      <input v-model="password" type="password" placeholder="Adgangskode" required />
-      <input v-model="repeatPassword" type="password" placeholder="Gentag adgangskode" required />
+      <template v-if="step === 1">
+        <h2>Opret profil</h2>
+        <p>
+          Opret en profil for at tilgå en mere personlig oplevelse. Indtast Navn, email og
+          adgangskode. Vælg derefter en livsfase der passer dig.
+        </p>
 
-      <p v-if="errorMessage">{{ errorMessage }}</p>
+        <input v-model="name" type="text" placeholder="Navn" required />
+        <input v-model="email" type="email" placeholder="Email" required />
+        <input v-model="password" type="password" placeholder="Adgangskode" required />
+        <input v-model="repeatPassword" type="password" placeholder="Gentag adgangskode" required />
 
-      <button type="submit">Opret bruger</button>
+        <button type="button" @click="nextStep">Videre</button>
+      </template>
+
+      <template v-else>
+        <h2>Valg af livsfase</h2>
+        <p>
+          Opret en profil for at tilgå en mere personlig oplevelse. Indtast Navn, email og
+          adgangskode. Vælg derefter en livsfase der passer dig.
+        </p>
+
+        <div>
+          <button
+            type="button"
+            :class="{ selected: selectedLifeStage === 'studieliv' }"
+            @click="selectedLifeStage = 'studieliv'"
+          >
+            Studieliv
+          </button>
+
+          <button
+            type="button"
+            :class="{ selected: selectedLifeStage === 'arbejdsliv' }"
+            @click="selectedLifeStage = 'arbejdsliv'"
+          >
+            Arbejdsliv
+          </button>
+
+          <button
+            type="button"
+            :class="{ selected: selectedLifeStage === 'familieliv' }"
+            @click="selectedLifeStage = 'familieliv'"
+          >
+            Familieliv
+          </button>
+
+          <button
+            type="button"
+            :class="{ selected: selectedLifeStage === 'senior' }"
+            @click="selectedLifeStage = 'senior'"
+          >
+            Senior
+          </button>
+
+          <button
+            type="button"
+            :class="{ selected: selectedLifeStage === 'Parforhold og samliv' }"
+            @click="selectedLifeStage = 'parforhold og samliv'"
+          >
+            Parforhold og samliv
+          </button>
+        </div>
+
+        <button type="submit">Opret profil</button>
+      </template>
     </form>
   </dialog>
 </template>
