@@ -1,7 +1,8 @@
 <script setup>
 import { ref } from 'vue'
+import closeIcon from '../assets/close.svg'
 
-const emit = defineEmits(['user-created'])
+const emit = defineEmits(['close', 'open-register', 'login-success'])
 
 const email = ref('')
 const password = ref('')
@@ -23,17 +24,24 @@ async function login() {
   const data = await response.json()
 
   if (!response.ok) {
-    errorMessage.value = data.message || 'Brugeren kunne ikke oprettes'
+    errorMessage.value = data.message || 'Tjek indtastede oplysninger'
     return
   }
 
   console.log('Logget ind:', data)
-  emit('user-created')
+  emit('login-success', data)
+}
+
+function openRegister() {
+  emit('open-register')
 }
 </script>
 
 <template>
-  <dialog open>
+  <dialog open class="modal">
+    <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
+      <img :src="closeIcon" alt="" />
+    </button>
     <h2>Login</h2>
     <p>Login med email og adgangskode for at tilgå personligt dashboard</p>
     <form @submit.prevent="login">

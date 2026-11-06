@@ -11,12 +11,17 @@ function handleUserCreated() {
   showRegister.value = false
   showLogin.value = true
 }
+
+function handleOpenRegister() {
+  showLogin.value = false
+  showRegister.value = true
+}
 </script>
 
 <template>
   <Sidebar @open-register="showRegister = true" @open-login="showLogin = true" />
   <main>
-    <Login v-if="showLogin" @open-register="((showLogin = false), (showRegister = true))" />
+    <Login v-if="showLogin" @close="showLogin = false" @open-register="handleOpenRegister" />
 
     <OpretProfil
       v-if="showRegister"

@@ -1,7 +1,7 @@
 @use './variables' as *;
 @use './mixins' as *;
 
-.modalOpret {
+.modal {
   position: fixed;
   inset: 0;
   z-index: 10;
@@ -11,7 +11,21 @@
   border: 0;
   border-radius: $br20;
   background-color: $white;
+}
 
+.modalClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border: none;
+  background: transparent;
+
+  img {
+    width: 20px;
+    height: 24px;
+  }
+}
+.modalOpret {
   form {
     display: flex;
     flex-direction: column;
@@ -69,19 +83,6 @@
 
     .errorMessage {
       color: $cta;
-    }
-  }
-
-  .modalClose {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    border: none;
-    background: transparent;
-
-    img {
-      width: 20px;
-      height: 24px;
     }
   }
 }

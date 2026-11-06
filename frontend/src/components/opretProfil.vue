@@ -71,7 +71,7 @@ function toggleLifeStage(lifeStage) {
 </script>
 
 <template>
-  <dialog open class="modalOpret">
+  <dialog open class="modalOpret modal">
     <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
       <img :src="closeIcon" alt="" />
     </button>
