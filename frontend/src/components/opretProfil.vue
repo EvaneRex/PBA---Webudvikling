@@ -101,8 +101,8 @@ function toggleLifeStage(lifeStage) {
         <div class="livsfaserOpret">
           <button
             type="button"
-            :class="{ selected: selectedLifeStages.includes('studieliv') }"
-            @click="toggleLifeStage('studieliv')"
+            :class="{ selected: selectedLifeStages.includes('studerende') }"
+            @click="toggleLifeStage('studerende')"
           >
             Studieliv
           </button>

@@ -3,18 +3,29 @@ import { prisma } from "../lib/prisma.js";
 
 const router = Router();
 
-router.post("/users", async (req, res) => {
-  const { name, email, password } = req.body;
+router.post("/users", async (req, res, next) => {
+  try {
+    const { name, email, password, lifeStages } = req.body;
 
-  const user = await prisma.user.create({
-    data: {
-      name,
-      email,
-      passwordHash: password,
-    },
-  });
+    const user = await prisma.user.create({
+      data: {
+        name,
+        email,
+        passwordHash: password,
+        lifeStages: {
+          create: lifeStages.map((slug) => ({
+            lifeStage: {
+              connect: { slug },
+            },
+          })),
+        },
+      },
+    });
 
-  res.status(201).json(user);
+    res.status(201).json(user);
+  } catch (error) {
+    next(error);
+  }
 });
 
 router.post("/login", async (req, res) => {
