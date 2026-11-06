@@ -138,3 +138,17 @@
     }
   }
 }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: rgba(32, 62, 69, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+@media only screen and (min-width: 900px) {
+  .modal {
+    width: 40vw;
+  }
+}

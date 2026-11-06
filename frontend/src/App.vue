@@ -11,22 +11,27 @@ function handleUserCreated() {
   showRegister.value = false
   showLogin.value = true
 }
-
-function handleOpenRegister() {
+function openLogin() {
+  showRegister.value = false
+  showLogin.value = true
+}
+function openRegister() {
   showLogin.value = false
   showRegister.value = true
+}
+
+function closeModals() {
+  showLogin.value = false
+  showRegister.value = false
 }
 </script>
 
 <template>
-  <Sidebar @open-register="showRegister = true" @open-login="showLogin = true" />
+  <Sidebar @open-login="openLogin" @open-register="openRegister" />
   <main>
-    <Login v-if="showLogin" @close="showLogin = false" @open-register="handleOpenRegister" />
+    <div v-if="showLogin || showRegister" class="modal-overlay" @click="closeModals"></div>
+    <Login v-if="showLogin" @close="closeModals" @open-register="openRegister" />
 
-    <OpretProfil
-      v-if="showRegister"
-      @user-created="handleUserCreated"
-      @close="showRegister = false"
-    />
+    <OpretProfil v-if="showRegister" @user-created="handleUserCreated" @close="closeModals" />
   </main>
 </template>
