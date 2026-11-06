@@ -38,7 +38,7 @@ function openRegister() {
 </script>
 
 <template>
-  <dialog open class="modal">
+  <dialog open class="modal login">
     <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
       <img :src="closeIcon" alt="" />
     </button>
@@ -51,7 +51,7 @@ function openRegister() {
       <div>
         <button type="submit">Log ind</button>
 
-        <button type="button" @click="emit('open-register')">Opret profil</button>
+        <button type="button" @click="openRegister">Opret profil</button>
       </div>
     </form>
     <p>Glemt adgangskode?</p>

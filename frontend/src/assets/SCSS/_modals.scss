@@ -25,6 +25,7 @@
     height: 24px;
   }
 }
+
 .modalOpret {
   form {
     display: flex;
@@ -77,12 +78,63 @@
       border: none;
 
       &:hover {
-        background-color: #b0736a;
+        background-color: $ctaHover;
       }
     }
 
     .errorMessage {
       color: $cta;
+    }
+  }
+}
+
+.login {
+  form {
+    display: flex;
+    flex-direction: column;
+
+    input {
+      padding: 10px;
+      border-radius: $br10;
+      margin-bottom: 15px;
+      border: solid $primary 1px;
+    }
+
+    div {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+
+      button {
+        color: $primary;
+        border-radius: $br10;
+        padding: 10px 0;
+        border: none;
+
+        @include asideHeading;
+
+        &:hover {
+          background-color: $primary;
+          color: $white;
+        }
+      }
+
+      button:first-child {
+        grid-column: auto;
+        background-color: $cta;
+        &:hover {
+          background-color: $ctaHover;
+        }
+      }
+
+      button:last-child {
+        background-color: $primary;
+
+        &:hover {
+          background: $bg;
+          color: $primary;
+        }
+      }
     }
   }
 }
