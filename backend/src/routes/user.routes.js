@@ -4,6 +4,17 @@ import { hashPassword, verifyPassword } from "../lib/password.js";
 import validateRegistration from "../../Middleware/validateRegister.js";
 import validateLogin from "../../Middleware/validateUser.js";
 
+import {
+  SESSION_COOKIE_NAME,
+  SESSION_DURATION,
+  sessionCookieOptions,
+  generateSessionToken,
+  hashSessionToken,
+  isValidSessionToken,
+} from "../lib/session.js";
+
+import { requireAuth } from "../middleware/auth.middleware.js";
+
 const router = Router();
 
 router.post("/users", validateRegistration, async (req, res, next) => {
@@ -37,44 +48,80 @@ router.post("/users", validateRegistration, async (req, res, next) => {
 });
 
 router.post("/login", validateLogin, async (req, res) => {
-  const { email, password } = req.body;
+  try {
+    const { email, password } = req.body;
 
-  const user = await prisma.user.findUnique({
-    where: {
-      email: email.trim().toLowerCase(),
-    },
-  });
-
-  const passwordIsValid =
-    user && (await verifyPassword(password, user.passwordHash));
-
-  if (!passwordIsValid) {
-    return res.status(401).json({
-      message: "Forkert email eller adgangskode",
+    const user = await prisma.user.findUnique({
+      where: {
+        email: email.trim().toLowerCase(),
+      },
     });
-  }
 
-  req.session.userId = user.id;
+    const passwordIsValid =
+      user && (await verifyPassword(password, user.passwordHash));
 
+    if (!passwordIsValid) {
+      return res.status(401).json({
+        message: "Forkert email eller adgangskode",
+      });
+    }
+
+    const token = generateSessionToken();
+
+    await prisma.session.create({
+      data: {
+        userId: user.id,
+        tokenHash: hashSessionToken(token),
+        expiresAt: new Date(Date.now() + SESSION_DURATION),
+      },
+    });
+
+    res.cookie(SESSION_COOKIE_NAME, token, {
+      ...sessionCookieOptions,
+      maxAge: SESSION_DURATION,
+    });
+
+    res.json({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+    });
+  } catch (error) {
+    next(error);
+});
+
+router.get("/me", requireAuth, (req, res) => {
   res.json({
-    id: user.id,
-    name: user.name,
-    email: user.email,
+    id: req.user.id,
+    name: req.user.name,
+    email: req.user.email,
   });
 });
 
-router.post("/logout", (req, res) => {
-  req.session.destroy((error) => {
-    if (error) {
-      return res.status(500).json({
-        message: "Kunne ikke logge ud",
+router.post("/logout", async (req, res, next) => {
+  try {
+    const token = req.cookies?.[SESSION_COOKIE_NAME];
+
+    if (isValidSessionToken(token)) {
+      await prisma.session.deleteMany({
+        where: {
+          tokenHash: hashSessionToken(token),
+        },
       });
     }
+
+    res.clearCookie(
+      SESSION_COOKIE_NAME,
+      sessionCookieOptions
+    );
 
     res.json({
       message: "Logget ud",
     });
-  });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
 export default router;
