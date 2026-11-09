@@ -2,8 +2,8 @@ import { randomBytes, createHash } from "node:crypto";
 
 export const SESSION_COOKIE_NAME = "sessionToken";
 
-// Sessionen gælder i 7 dage
-export const SESSION_DURATION = 7 * 24 * 60 * 60 * 1000;
+// Sessionen gælder i 24 timer
+export const SESSION_DURATION = 24 * 60 * 60 * 1000;
 
 export const sessionCookieOptions = {
   httpOnly: true,
