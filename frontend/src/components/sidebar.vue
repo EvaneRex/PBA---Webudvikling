@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import barsIcon from '../assets/bars.svg'
 import bookmarkIcon from '../assets/bookmark.svg'
 import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
+import logo from '../assets/logo.png'
 
 // Opdateres senere, når backend er klar.
 // Data modtages fra App.vue.
@@ -19,7 +20,13 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['open-register', 'open-login', 'show-page', 'logout'])
+const emit = defineEmits([
+  'open-register',
+  'open-login',
+  'show-page',
+  'open-search',
+  'logout',
+])
 
 const menuOpen = ref(false)
 const openBookmark = ref(null)
@@ -41,14 +48,9 @@ function showPage(page) {
   closeMenu()
 }
 
-async function logout() {
-  await fetch('http://localhost:3000/api/logout', {
-    method: 'POST',
-    credentials: 'include',
-  })
-
-  isLoggedIn.value = false
-  menuOpen.value = false
+function openSearch() {
+  emit('open-search')
+  closeMenu()
 }
 </script>
 
@@ -58,7 +60,9 @@ async function logout() {
     <div class="logo-nav">
       <div class="topAside">
         <!-- LOGO -->
-        <div class="logo" aria-hidden="true"></div>
+        <div class="logo">
+          <img :src="logo" alt="Sidens logo" class="logo-image" />
+        </div>
 
         <div class="logo-text">
           <span class="asHeading"> Side navn </span>
@@ -80,7 +84,6 @@ async function logout() {
 
       <!-- MOBIL: LOGGET IND -->
       <button
-        v-if="props.isLoggedIn"
         class="hamburger"
         type="button"
         :aria-expanded="menuOpen"
@@ -90,11 +93,6 @@ async function logout() {
       >
         <img :src="barsIcon" alt="" />
       </button>
-
-      <!-- MOBIL: IKKE LOGGET IND -->
-      <RouterLink v-else to="/soeg" class="mobile-search" aria-label="Søg efter information">
-        <img :src="magnifyingGlassIcon" alt="" />
-      </RouterLink>
     </div>
 
     <!-- MENU -->
@@ -102,22 +100,35 @@ async function logout() {
       id="sidebar-menu"
       class="hiddenOnMobile"
       :class="{
-        'hiddenOnMobile--open': props.isLoggedIn && menuOpen,
+        'hiddenOnMobile--open': menuOpen,
       }"
     >
       <div class="menu-content">
         <!-- SØGNING -->
-        <RouterLink to="/soeg" class="search-link" @click="closeMenu">
-          <img :src="magnifyingGlassIcon" alt="" class="search-icon" />
+        <!-- SØGNING -->
+        <button
+          type="button"
+          class="search-link"
+          @click="openSearch"
+        >
+          <img
+            :src="magnifyingGlassIcon"
+            alt=""
+            class="search-icon"
+          />
 
-          <span> Søg efter information </span>
-        </RouterLink>
+          <span>Søg efter information</span>
+        </button>
 
         <!-- DIVIDER -->
         <div class="sidebar-divider"></div>
 
         <!-- BOGMÆRKER -->
-        <section class="bookmarks">
+        <section 
+          class="bookmarks"
+          :class="{
+            'bookmarks-guest': !props.isLoggedIn,
+          }">
           <div
             class="bookmarks-heading"
             :class="{
@@ -179,15 +190,47 @@ async function logout() {
           </div>
         </section>
 
-        <hr />
+        <!-- DIVIDER -->
+        <div class="sidebar-divider"></div>
 
-        <!-- FOOTER -->
         <div class="menu-footer">
-          <button v-if="!isLoggedIn" type="button" @click="emit('open-login')">Log ind</button>
 
-          <button v-else class="logout" type="button">Log ud</button>
+          <!-- LOGGET IND -->
+          <button
+            v-if="props.isLoggedIn"
+            class="logout"
+            type="button"
+            @click="emit('logout')"
+          >
+            <!-- USER SKAL OPDAteres så den får fra bruger -->
+            <span class="user-avatar">
+              S
+            </span>
+
+            <span>Log ud</span>
+
+          </button>
+
+
+          <!-- IKKE LOGGET IND -->
+          <button
+            v-else
+            class="login"
+            type="button"
+            @click="emit('open-login')"
+          >
+            Login
+          </button>
+
         </div>
+
+
+        </div>
+
+
+        
+
       </div>
-    </div>
+
   </aside>
 </template>
