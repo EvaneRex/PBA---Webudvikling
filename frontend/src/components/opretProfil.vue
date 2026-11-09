@@ -111,6 +111,10 @@ function toggleLifeStage(lifeStage) {
         <input v-model="password" type="password" placeholder="Adgangskode" required />
         <input v-model="repeatPassword" type="password" placeholder="Gentag adgangskode" required />
 
+        <p v-if="errorMessage" class="errorMessage" role="alert">
+          {{ errorMessage }}
+        </p>
+
         <button type="button" @click="nextStep">Videre</button>
       </template>
 

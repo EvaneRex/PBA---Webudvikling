@@ -1,8 +1,9 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
 import { hashPassword, verifyPassword } from "../lib/password.js";
-import validateRegistration from "../../Middleware/validateRegister.js";
-import validateLogin from "../../Middleware/validateUser.js";
+import validateRegistration from "../middleware/validateRegister.js";
+import validateLogin from "../middleware/validateUser.js";
+import authRatelimit from "../middleware/authRatelimit.js";
 
 import {
   SESSION_COOKIE_NAME,
@@ -17,37 +18,42 @@ import { requireAuth } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
-router.post("/users", validateRegistration, async (req, res, next) => {
-  try {
-    const { name, email, password, lifeStages } = req.body;
-    const passwordHash = await hashPassword(password);
+router.post(
+  "/users",
+  authRatelimit,
+  validateRegistration,
+  async (req, res, next) => {
+    try {
+      const { name, email, password, lifeStages } = req.body;
+      const passwordHash = await hashPassword(password);
 
-    const user = await prisma.user.create({
-      data: {
-        name: name.trim(),
-        email: email.trim().toLowerCase(),
-        passwordHash,
-        lifeStages: {
-          create: lifeStages.map((slug) => ({
-            lifeStage: {
-              connect: { slug },
-            },
-          })),
+      const user = await prisma.user.create({
+        data: {
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          passwordHash,
+          lifeStages: {
+            create: lifeStages.map((slug) => ({
+              lifeStage: {
+                connect: { slug },
+              },
+            })),
+          },
         },
-      },
-    });
+      });
 
-    res.status(201).json({
-      id: user.id,
-      name: user.name,
-      email: user.email,
-    });
-  } catch (error) {
-    next(error);
-  }
-});
+      res.status(201).json({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
-router.post("/login", validateLogin, async (req, res, next) => {
+router.post("/login", authRatelimit, validateLogin, async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
@@ -129,11 +135,8 @@ router.get("/me", requireAuth, async (req, res, next) => {
       name: user.name,
       email: user.email,
 
-      lifeStages: user.lifeStages.map(
-        (item) => item.lifeStage
-      ),
+      lifeStages: user.lifeStages.map((item) => item.lifeStage),
     });
-
   } catch (error) {
     next(error);
   }
@@ -151,15 +154,11 @@ router.post("/logout", async (req, res, next) => {
       });
     }
 
-    res.clearCookie(
-      SESSION_COOKIE_NAME,
-      sessionCookieOptions
-    );
+    res.clearCookie(SESSION_COOKIE_NAME, sessionCookieOptions);
 
     res.json({
       message: "Logget ud",
     });
-
   } catch (error) {
     next(error);
   }
