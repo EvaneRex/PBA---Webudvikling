@@ -9,6 +9,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 const isLoggedIn = ref(false)
+const currentUser = ref(null)
 const selectedLifeStages = ref([])
 
 const showLogin = ref(false)
@@ -115,7 +116,20 @@ function closeModals() {
     @logout="handleLogout"
   />
   <main>
-    <router-view />
+    <RouterView v-slot="{ Component, route }">
+      <component
+        :is="Component"
+        v-bind="
+          route.name === 'dashboard'
+            ? {
+                isLoggedIn,
+                selectedLifeStages,
+                user: currentUser
+              }
+            : {}
+        "
+      />
+    </RouterView>
     <div 
       v-if="showLogin || showRegister" 
       class="modal-overlay" 
