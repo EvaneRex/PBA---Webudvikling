@@ -41,6 +41,7 @@ function closeModal() {
   modal.value?.close()
 }
 
+
 function selectTopic(topic) {
   emit('select-topic', topic)
   closeModal()
