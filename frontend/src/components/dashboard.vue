@@ -48,12 +48,21 @@ async function fetchLifeStages() {
 }
 
 const visibleLifeStages = computed(() => {
-  if (props.isLoggedIn) {
-    return props.selectedLifeStages
+  if (!props.isLoggedIn) {
+    return allLifeStages.value
   }
 
-  return allLifeStages.value
+  const selectedSlugs = props.selectedLifeStages.map(
+    (lifeStage) => typeof lifeStage === 'string'
+      ? lifeStage
+      : lifeStage.slug
+  )
+
+  return allLifeStages.value.filter((lifeStage) =>
+    selectedSlugs.includes(lifeStage.slug)
+  )
 })
+
 
 const firstName = computed(() => {
   if (!props.isLoggedIn || !props.user?.name) {
@@ -62,6 +71,8 @@ const firstName = computed(() => {
 
   return props.user.name.trim().split(/\s+/)[0]
 })
+
+
 
 onMounted(fetchLifeStages)
 </script>
