@@ -1,7 +1,8 @@
 <script setup>
 import { ref } from 'vue'
+import closeIcon from '../assets/close.svg'
 
-const emit = defineEmits(['open-register'])
+const emit = defineEmits(['close', 'open-register', 'login-success'])
 
 const email = ref('')
 const password = ref('')
@@ -23,18 +24,26 @@ async function login() {
   const data = await response.json()
 
   if (!response.ok) {
-    errorMessage.value = data.message
+    errorMessage.value = data.message || 'Tjek indtastede oplysninger'
     return
   }
 
   console.log('Logget ind:', data)
+  emit('login-success', data)
+}
+
+function openRegister() {
+  emit('open-register')
 }
 </script>
 
 <template>
-  <dialog open>
+  <dialog open class="modal login">
+    <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
+      <img :src="closeIcon" alt="" />
+    </button>
     <h2>Login</h2>
-    <p>Login med email og brugernavn for at tilgå personligt dashboard</p>
+    <p>Login med email og adgangskode for at tilgå personligt dashboard</p>
     <form @submit.prevent="login">
       <input v-model="email" type="email" placeholder="Email" required />
       <input v-model="password" type="password" placeholder="Adgangskode" required />
@@ -42,7 +51,7 @@ async function login() {
       <div>
         <button type="submit">Log ind</button>
 
-        <button type="button" @click="emit('open-register')">Opret profil</button>
+        <button type="button" @click="openRegister">Opret profil</button>
       </div>
     </form>
     <p>Glemt adgangskode?</p>

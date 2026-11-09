@@ -40,8 +40,7 @@ function closeMenu() {
 }
 
 function toggleBookmark(id) {
-  openBookmark.value =
-    openBookmark.value === id ? null : id
+  openBookmark.value = openBookmark.value === id ? null : id
 }
 
 function showPage(page) {
@@ -52,60 +51,31 @@ function showPage(page) {
 
 <template>
   <aside class="sidebar">
-
     <!-- HEADER -->
     <div class="logo-nav">
-
       <div class="topAside">
-
         <!-- LOGO -->
         <div class="logo">
           <img :src="logo" alt="Sidens logo" class="logo-image" />
         </div>
 
         <div class="logo-text">
-
-          <span class="asHeading">
-            Side navn
-          </span>
+          <span class="asHeading"> Side navn </span>
 
           <!-- PROFILNAVIGATION -->
           <div class="nav">
-
             <template v-if="props.isLoggedIn">
-
-              <button
-                type="button"
-                @click="showPage('profil')"
-              >
-                Min profil
-              </button>
+              <button type="button" @click="showPage('profil')">Min profil</button>
 
               <span>/</span>
 
-              <button
-                type="button"
-                @click="showPage('dashboard')"
-              >
-                Dashboard
-              </button>
-
+              <button type="button" @click="showPage('dashboard')">Dashboard</button>
             </template>
 
-            <button
-              v-else
-              type="button"
-              @click="emit('open-register')"
-            >
-              Opret profil
-            </button>
-
+            <button v-else type="button" @click="emit('open-register')">Opret profil</button>
           </div>
-
         </div>
-
       </div>
-
 
       <!-- MOBIL: LOGGET IND -->
       <button
@@ -120,116 +90,61 @@ function showPage(page) {
         <img :src="barsIcon" alt="" />
       </button>
 
-
       <!-- MOBIL: IKKE LOGGET IND -->
-      <RouterLink
-        v-else
-        to="/soeg"
-        class="mobile-search"
-        aria-label="Søg efter information"
-      >
-        <img
-          :src="magnifyingGlassIcon"
-          alt=""
-        />
+      <RouterLink v-else to="/soeg" class="mobile-search" aria-label="Søg efter information">
+        <img :src="magnifyingGlassIcon" alt="" />
       </RouterLink>
-
     </div>
-
 
     <!-- MENU -->
     <div
       id="sidebar-menu"
       class="hiddenOnMobile"
       :class="{
-        'hiddenOnMobile--open': props.isLoggedIn && menuOpen
+        'hiddenOnMobile--open': props.isLoggedIn && menuOpen,
       }"
     >
-
       <div class="menu-content">
-
         <!-- SØGNING -->
-        <RouterLink
-          to="/soeg"
-          class="search-link"
-          @click="closeMenu"
-        >
+        <RouterLink to="/soeg" class="search-link" @click="closeMenu">
+          <img :src="magnifyingGlassIcon" alt="" class="search-icon" />
 
-          <img
-            :src="magnifyingGlassIcon"
-            alt=""
-            class="search-icon"
-          />
-
-          <span>
-            Søg efter information
-          </span>
-
+          <span> Søg efter information </span>
         </RouterLink>
-
 
         <!-- DIVIDER -->
         <div class="sidebar-divider"></div>
 
-
         <!-- BOGMÆRKER -->
         <section class="bookmarks">
-
           <div
             class="bookmarks-heading"
             :class="{
-              'bookmarks-disabled': !props.isLoggedIn
+              'bookmarks-disabled': !props.isLoggedIn,
             }"
           >
+            <img :src="bookmarkIcon" alt="" class="bookmark-icon" />
 
-            <img
-              :src="bookmarkIcon"
-              alt=""
-              class="bookmark-icon"
-            />
-
-            <span class="asHeading">
-              Bogmærker
-            </span>
-
+            <span class="asHeading"> Bogmærker </span>
           </div>
 
-
           <!-- KUN LOGGET IND -->
-          <div
-            v-if="props.isLoggedIn"
-            class="bookmarks-list"
-          >
-
+          <div v-if="props.isLoggedIn" class="bookmarks-list">
             <!-- INGEN BOGMÆRKER -->
-            <p
-              v-if="props.bookmarks.length === 0"
-              class="bookmarks-empty"
-            >
+            <p v-if="props.bookmarks.length === 0" class="bookmarks-empty">
               Du har endnu ingen bogmærker.
             </p>
 
-
             <!-- DYNAMISKE BOGMÆRKER -->
-            <div
-              v-for="bookmark in props.bookmarks"
-              :key="bookmark.id"
-              class="bookmark-item"
-            >
-
+            <div v-for="bookmark in props.bookmarks" :key="bookmark.id" class="bookmark-item">
               <button
                 class="bookmark-button"
                 type="button"
                 :aria-expanded="openBookmark === bookmark.id"
                 @click="toggleBookmark(bookmark.id)"
               >
-
                 <!-- EMNEIKON -->
-                <img
-                  :src="bookmark.iconUrl || bookmarkIcon"
-                  alt=""
-                  class="topic-icon"
-                />
+                <img :src="bookmark.iconUrl || bookmarkIcon" alt="" class="topic-icon" />
 
                 <!-- EMNENAVN -->
                 <span class="bookmark-title">
@@ -240,21 +155,14 @@ function showPage(page) {
                 <span
                   class="bookmark-chevron"
                   :class="{
-                    'bookmark-chevron--open':
-                      openBookmark === bookmark.id
+                    'bookmark-chevron--open': openBookmark === bookmark.id,
                   }"
                   aria-hidden="true"
                 ></span>
-
               </button>
 
-
               <!-- GEMTE ARTIKLER -->
-              <div
-                v-if="openBookmark === bookmark.id"
-                class="bookmark-dropdown"
-              >
-
+              <div v-if="openBookmark === bookmark.id" class="bookmark-dropdown">
                 <RouterLink
                   v-for="article in bookmark.articles || []"
                   :key="article.id"
@@ -264,16 +172,10 @@ function showPage(page) {
                   {{ article.title }}
                 </RouterLink>
 
-                <p v-if="!bookmark.articles?.length">
-                  Ingen gemte artikler her endnu.
-                </p>
-
+                <p v-if="!bookmark.articles?.length">Ingen gemte artikler her endnu.</p>
               </div>
-
             </div>
-
           </div>
-
         </section>
 
         <!-- DIVIDER -->
@@ -320,4 +222,3 @@ function showPage(page) {
 
   </aside>
 </template>
-
