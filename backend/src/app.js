@@ -4,6 +4,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import informationRoutes from "./routes/information.routes.js";
 import userRoutes from "./routes/user.routes.js";
+import session from "express-session";
 
 const app = express();
 
@@ -20,6 +21,19 @@ app.use(
     limit: 100,
     standardHeaders: "draft-8",
     legacyHeaders: false,
+  }),
+);
+
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      secure: false, // ret til true hvis den kommer online
+      sameSite: "lax",
+    },
   }),
 );
 
