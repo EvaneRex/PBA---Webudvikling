@@ -47,7 +47,7 @@ router.post("/users", validateRegistration, async (req, res, next) => {
   }
 });
 
-router.post("/login", validateLogin, async (req, res) => {
+router.post("/login", validateLogin, async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
@@ -58,7 +58,7 @@ router.post("/login", validateLogin, async (req, res) => {
     });
 
     const passwordIsValid =
-      user && (await verifyPassword(password, user.passwordHash));
+      user && (await verifyPassword(user.passwordHash, password));
 
     if (!passwordIsValid) {
       return res.status(401).json({
