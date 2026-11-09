@@ -91,12 +91,52 @@ router.post("/login", validateLogin, async (req, res, next) => {
   }
 });
 
-router.get("/me", requireAuth, (req, res) => {
-  res.json({
-    id: req.user.id,
-    name: req.user.name,
-    email: req.user.email,
-  });
+router.get("/me", requireAuth, async (req, res, next) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: {
+        id: req.user.id,
+      },
+
+      select: {
+        id: true,
+        name: true,
+        email: true,
+
+        lifeStages: {
+          select: {
+            lifeStage: {
+              select: {
+                id: true,
+                title: true,
+                slug: true,
+                description: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        message: "Brugeren blev ikke fundet",
+      });
+    }
+
+    res.json({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+
+      lifeStages: user.lifeStages.map(
+        (item) => item.lifeStage
+      ),
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
 router.post("/logout", async (req, res, next) => {
