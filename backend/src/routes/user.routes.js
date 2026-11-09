@@ -88,6 +88,7 @@ router.post("/login", validateLogin, async (req, res) => {
     });
   } catch (error) {
     next(error);
+  }
 });
 
 router.get("/me", requireAuth, (req, res) => {
