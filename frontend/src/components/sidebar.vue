@@ -190,7 +190,7 @@ function showPage(page) {
             type="button"
             @click="emit('logout')"
           >
-
+            <!-- USER SKAL OPDAteres så den får fra bruger -->
             <span class="user-avatar">
               S
             </span>

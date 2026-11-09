@@ -11,6 +11,7 @@ const showSearch = ref(false)
 
 // Skal senere udfyldes med data fra backend
 const topics = ref([])
+
 function handleUserCreated() {
   showRegister.value = false
   showLogin.value = true
@@ -31,15 +32,28 @@ function closeModals() {
 </script>
 
 <template>
-  <Sidebar @open-register="showRegister = true" @open-login="showLogin = true" @open-search="showSearch = true" />
-
-
-  <Sidebar @open-login="openLogin" @open-register="openRegister" />
+  <<Sidebar
+    @open-login="openLogin"
+    @open-register="openRegister"
+    @open-search="showSearch = true"
+  />
   <main>
-    <div v-if="showLogin || showRegister" class="modal-overlay" @click="closeModals"></div>
-    <Login v-if="showLogin" @close="closeModals" @open-register="openRegister" />
+    <div 
+      v-if="showLogin || showRegister" 
+      class="modal-overlay" 
+      @click="closeModals"
+    ></div>
 
-    <OpretProfil v-if="showRegister" />
+    <Login 
+      v-if="showLogin" 
+      @close="closeModals" 
+      @open-register="openRegister" 
+    />
+
+    <OpretProfil 
+      v-if="showRegister" 
+      @user-created="handleUserCreated"
+    />
 
     <Modal
       v-if="showSearch"
