@@ -4,19 +4,6 @@ import session from "express-session";
 
 const PORT = process.env.PORT || 3000;
 
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      httpOnly: true,
-      secure: false, // ret til true hvis den kommer online
-      sameSite: "lax",
-    },
-  }),
-);
-
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
