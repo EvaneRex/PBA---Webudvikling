@@ -1,8 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 
-import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
-
 // Emnerne skal senere komme fra backend
 const props = defineProps({
   topics: {
@@ -93,12 +91,6 @@ function selectTopic(topic) {
       </label>
 
       <div class="search-modal__input-wrapper">
-
-        <img
-          :src="magnifyingGlassIcon"
-          alt=""
-        />
-
         <input
           id="search-input"
           ref="searchInput"
