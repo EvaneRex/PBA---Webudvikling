@@ -1,4 +1,4 @@
-import './assets/scss/main.scss'
+import './assets/SCSS/main.scss'
 
 import { createApp } from 'vue'
 import App from './App.vue'

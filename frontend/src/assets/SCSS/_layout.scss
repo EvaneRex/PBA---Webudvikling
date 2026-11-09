@@ -1,0 +1,68 @@
+@use './variables' as *;
+
+// GENERELT LAYOUT
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: $bg;
+}
+
+// APP LAYOUT
+
+#app {
+  display: grid;
+  grid-template-columns: 345px minmax(0, 1fr);
+  gap: 24px;
+
+  width: 100%;
+  min-height: 100dvh;
+  padding: 12px;
+
+  align-items: start;
+}
+
+#app > .sidebar {
+  width: 345px;
+  min-width: 0;
+  height: calc(100dvh - 24px);
+
+  margin: 0;
+
+  position: sticky;
+  top: 12px;
+}
+
+#app > main {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 899px) {
+  #app {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  #app > .sidebar {
+    position: relative;
+    top: auto;
+
+    width: 100%;
+    height: auto;
+  }
+
+  #app > main {
+    width: 100%;
+  }
+}

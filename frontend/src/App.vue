@@ -9,6 +9,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 const isLoggedIn = ref(false)
+const selectedLifeStages = ref([])
 
 const showLogin = ref(false)
 const showRegister = ref(false)
@@ -24,11 +25,21 @@ async function checkLogin() {
       credentials: 'include',
     })
 
+    if (!response.ok) {
+      isLoggedIn.value = false
+      selectedLifeStages.value = []
+      return
+    }
+
+    const user = await response.json()
+
     isLoggedIn.value = response.ok
+    selectedLifeStages.value = user.lifeStages || []
 
   } catch (error) {
     console.error('Kunne ikke kontrollere login:', error)
     isLoggedIn.value = false
+    selectedLifeStages.value = []
   }
 }
 onMounted(() => {
@@ -60,9 +71,10 @@ function openRegister() {
   showRegister.value = true
 }
 
-function handleLoginSuccess() {
-  isLoggedIn.value = true
+async function handleLoginSuccess() {
   showLogin.value = false
+
+  await checkLogin()
 }
 
 async function handleLogout() {
@@ -78,6 +90,7 @@ async function handleLogout() {
 
     isLoggedIn.value = false
     bookmarks.value = []
+    selectedLifeStages.value = []
 
     router.push('/dashboard')
 

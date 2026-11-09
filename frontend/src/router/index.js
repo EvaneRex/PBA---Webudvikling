@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import Dashboard from '../components/dashboard.vue'
 import Profil from '../components/profil.vue'
+import LifeStage from '../components/lifeStage.vue'
 
 const routes = [
   {
@@ -17,6 +18,11 @@ const routes = [
     path: '/profil',
     name: 'profil',
     component: Profil,
+  },
+  {
+    path: '/livsfase/:slug',
+    name: 'lifeStage',
+    component: LifeStage,
   },
 ]
 
