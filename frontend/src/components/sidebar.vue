@@ -47,6 +47,11 @@ function showPage(page) {
   emit('show-page', page)
   closeMenu()
 }
+
+function openSearch() {
+  emit('open-search')
+  closeMenu()
+}
 </script>
 
 <template>
@@ -79,7 +84,6 @@ function showPage(page) {
 
       <!-- MOBIL: LOGGET IND -->
       <button
-        v-if="props.isLoggedIn"
         class="hamburger"
         type="button"
         :aria-expanded="menuOpen"
@@ -89,11 +93,6 @@ function showPage(page) {
       >
         <img :src="barsIcon" alt="" />
       </button>
-
-      <!-- MOBIL: IKKE LOGGET IND -->
-      <RouterLink v-else to="/soeg" class="mobile-search" aria-label="Søg efter information">
-        <img :src="magnifyingGlassIcon" alt="" />
-      </RouterLink>
     </div>
 
     <!-- MENU -->
@@ -101,22 +100,35 @@ function showPage(page) {
       id="sidebar-menu"
       class="hiddenOnMobile"
       :class="{
-        'hiddenOnMobile--open': props.isLoggedIn && menuOpen,
+        'hiddenOnMobile--open': menuOpen,
       }"
     >
       <div class="menu-content">
         <!-- SØGNING -->
-        <RouterLink to="/soeg" class="search-link" @click="closeMenu">
-          <img :src="magnifyingGlassIcon" alt="" class="search-icon" />
+        <!-- SØGNING -->
+        <button
+          type="button"
+          class="search-link"
+          @click="openSearch"
+        >
+          <img
+            :src="magnifyingGlassIcon"
+            alt=""
+            class="search-icon"
+          />
 
-          <span> Søg efter information </span>
-        </RouterLink>
+          <span>Søg efter information</span>
+        </button>
 
         <!-- DIVIDER -->
         <div class="sidebar-divider"></div>
 
         <!-- BOGMÆRKER -->
-        <section class="bookmarks">
+        <section 
+          class="bookmarks"
+          :class="{
+            'bookmarks-guest': !props.isLoggedIn,
+          }">
           <div
             class="bookmarks-heading"
             :class="{
