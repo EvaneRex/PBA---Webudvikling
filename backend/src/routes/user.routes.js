@@ -1,14 +1,15 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
-import bcrypt from "bcryptjs";
+import { hashPassword, verifyPassword } from "../lib/password.js";
+import validateRegistration from "../../Middleware/validateRegister.js";
+import validateLogin from "../../Middleware/validateUser.js";
 
 const router = Router();
 
-router.post("/users", async (req, res, next) => {
+router.post("/users", validateRegistration, async (req, res, next) => {
   try {
     const { name, email, password, lifeStages } = req.body;
-
-    const passwordHash = await bcrypt.hash(password, 12);
+    const passwordHash = await hashPassword(password);
 
     const user = await prisma.user.create({
       data: {
@@ -35,15 +36,17 @@ router.post("/users", async (req, res, next) => {
   }
 });
 
-router.post("/login", async (req, res) => {
+router.post("/login", validateLogin, async (req, res) => {
   const { email, password } = req.body;
 
   const user = await prisma.user.findUnique({
-    where: { email },
+    where: {
+      email: email.trim().toLowerCase(),
+    },
   });
 
   const passwordIsValid =
-    user && (await bcrypt.compare(password, user.passwordHash));
+    user && (await verifyPassword(password, user.passwordHash));
 
   if (!passwordIsValid) {
     return res.status(401).json({
