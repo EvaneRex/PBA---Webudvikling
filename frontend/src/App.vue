@@ -122,10 +122,6 @@ function closeModals() {
       @user-created="handleUserCreated"
     />
 
-    <Modal
-      v-if="showSearch"
-      :topics="topics"
-      @close="showSearch = false"
-    />
+    <Modal v-if="showSearch" :topics="topics" @close="showSearch = false" />
   </main>
 </template>
