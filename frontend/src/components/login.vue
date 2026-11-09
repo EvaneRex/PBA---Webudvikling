@@ -47,6 +47,13 @@ function openRegister() {
     <form @submit.prevent="login">
       <input v-model="email" type="email" placeholder="Email" required />
       <input v-model="password" type="password" placeholder="Adgangskode" required />
+      <p
+        v-if="errorMessage"
+        class="errorMessage"
+        role="alert"
+      >
+        {{ errorMessage }}
+      </p>
 
       <div>
         <button type="submit">Log ind</button>
