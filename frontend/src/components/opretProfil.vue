@@ -55,9 +55,32 @@ async function createUser() {
 }
 
 function nextStep() {
-  if (!name.value || !email.value || !password.value || password.value !== repeatPassword.value) {
+  errorMessage.value = ''
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  const passwordRegex = /^(?=.*[a-zæøå])(?=.*[A-ZÆØÅ])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/
+
+  if (!name.value.trim()) {
+    errorMessage.value = 'Indtast dit navn'
     return
   }
+
+  if (!emailRegex.test(email.value.trim())) {
+    errorMessage.value = 'Indtast en gyldig email'
+    return
+  }
+
+  if (!passwordRegex.test(password.value)) {
+    errorMessage.value =
+      'Adgangskoden skal have mindst 8 tegn, stort og lille bogstav, et tal og et specialtegn'
+    return
+  }
+
+  if (password.value !== repeatPassword.value) {
+    errorMessage.value = 'Adgangskoderne er ikke ens'
+    return
+  }
+
   step.value = 2
 }
 
