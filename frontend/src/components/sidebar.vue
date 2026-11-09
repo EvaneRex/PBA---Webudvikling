@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import barsIcon from '../assets/bars.svg'
 import bookmarkIcon from '../assets/bookmark.svg'
 import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
+import logo from '../assets/logo.png'
 
 // Opdateres senere, når backend er klar.
 // Data modtages fra App.vue.
@@ -23,6 +24,7 @@ const emit = defineEmits([
   'open-register',
   'open-login',
   'show-page',
+  'open-search',
   'logout',
 ])
 
@@ -46,16 +48,6 @@ function showPage(page) {
   emit('show-page', page)
   closeMenu()
 }
-
-async function logout() {
-  await fetch('http://localhost:3000/api/logout', {
-    method: 'POST',
-    credentials: 'include',
-  })
-
-  isLoggedIn.value = false
-  menuOpen.value = false
-}
 </script>
 
 <template>
@@ -67,7 +59,9 @@ async function logout() {
       <div class="topAside">
 
         <!-- LOGO -->
-        <div class="logo" aria-hidden="true"></div>
+        <div class="logo">
+          <img :src="logo" alt="Sidens logo" class="logo-image" />
+        </div>
 
         <div class="logo-text">
 
@@ -282,8 +276,9 @@ async function logout() {
 
         </section>
 
+        <!-- DIVIDER -->
+        <div class="sidebar-divider"></div>
 
-        <!-- FOOTER -->
         <div class="menu-footer">
 
           <!-- LOGGET IND -->
@@ -315,14 +310,13 @@ async function logout() {
 
         </div>
 
-        <hr />
 
-        <button v-if="!isLoggedIn" type="button" @click="emit('open-login')">Log ind</button>
+        </div>
 
-        <button v-else class="logout" type="button">Log ud</button>
+
+        
+
       </div>
-
-    </div>
 
   </aside>
 </template>
