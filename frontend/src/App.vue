@@ -32,33 +32,14 @@ function closeModals() {
 </script>
 
 <template>
-  <<Sidebar
-    @open-login="openLogin"
-    @open-register="openRegister"
-    @open-search="showSearch = true"
-  />
+  <Sidebar @open-login="openLogin" @open-register="openRegister" @open-search="showSearch = true" />
   <main>
-    <div 
-      v-if="showLogin || showRegister" 
-      class="modal-overlay" 
-      @click="closeModals"
-    ></div>
+    <div v-if="showLogin || showRegister" class="modal-overlay" @click="closeModals"></div>
 
-    <Login 
-      v-if="showLogin" 
-      @close="closeModals" 
-      @open-register="openRegister" 
-    />
+    <Login v-if="showLogin" @close="closeModals" @open-register="openRegister" />
 
-    <OpretProfil 
-      v-if="showRegister" 
-      @user-created="handleUserCreated"
-    />
+    <OpretProfil v-if="showRegister" @user-created="handleUserCreated" @close="closeModals" />
 
-    <Modal
-      v-if="showSearch"
-      :topics="topics"
-      @close="showSearch = false"
-    />
+    <Modal v-if="showSearch" :topics="topics" @close="showSearch = false" />
   </main>
 </template>
