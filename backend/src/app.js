@@ -11,12 +11,18 @@ const app = express();
 
 app.use(helmet());
 
-app.use(cors({ origin: process.env.FRONTEND_URL || "http://localhost:5173", credentials: true }));
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    credentials: true,
+  }),
+);
 
 app.use(express.json());
 
 app.use(cookieParser());
 
+// Ratelimiting til backend, login+opret profil har sine egne lidt strammere ratelimiting
 app.use(
   "/api",
   rateLimit({
@@ -33,7 +39,6 @@ app.use("/api", userRoutes);
 
 app.use((error, req, res, next) => {
   console.error(error);
-
 
   res.status(500).json({
     message: "Der skete en serverfejl",

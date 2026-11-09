@@ -3,8 +3,8 @@ import { prisma } from "../lib/prisma.js";
 import { hashPassword, verifyPassword } from "../lib/password.js";
 import validateRegistration from "../middleware/validateRegister.js";
 import validateLogin from "../middleware/validateUser.js";
-import authRatelimit from "../middleware/authRatelimit.js";
-
+import { loginRatelimit, registerRatelimit } from "../middleware/ratelimit.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 import {
   SESSION_COOKIE_NAME,
   SESSION_DURATION,
@@ -14,13 +14,11 @@ import {
   isValidSessionToken,
 } from "../lib/session.js";
 
-import { requireAuth } from "../middleware/auth.middleware.js";
-
 const router = Router();
 
 router.post(
   "/users",
-  authRatelimit,
+  registerRatelimit,
   validateRegistration,
   async (req, res, next) => {
     try {
@@ -53,7 +51,7 @@ router.post(
   },
 );
 
-router.post("/login", authRatelimit, validateLogin, async (req, res, next) => {
+router.post("/login", loginRatelimit, validateLogin, async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
