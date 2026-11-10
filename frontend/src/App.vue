@@ -1,9 +1,9 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import Sidebar from './components/Sidebar.vue'
-import Login from './components/Login.vue'
-import OpretProfil from './components/OpretProfil.vue'
-import Modal from './components/Modal.vue'
+import Sidebar from './components/sidebar.vue'
+import Login from './components/login.vue'
+import OpretProfil from './components/opretProfil.vue'
+import Modal from './components/modal.vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()

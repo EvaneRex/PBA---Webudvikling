@@ -64,7 +64,8 @@ model Topic {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  lifeStages TopicLifeStage[]
+  lifeStages TopicLifeStage[] @relation("SelectedLifeStageTopic")
+  lifeStageChildren TopicLifeStage[] @relation("LifeStageTopicParent")
   contents   TopicContent[]
 
   parentRelations TopicRelation[] @relation("ChildTopic")
@@ -93,14 +94,17 @@ model TopicRelation {
 model TopicLifeStage {
   lifeStageId String
   topicId     String
+  parentTopicId String?
 
   sortOrder Int @default(0)
 
   lifeStage LifeStage @relation(fields: [lifeStageId], references: [id], onDelete: Cascade)
-  topic     Topic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  topic     Topic     @relation("SelectedLifeStageTopic", fields: [topicId], references: [id], onDelete: Cascade)
+  parentTopic Topic?  @relation("LifeStageTopicParent", fields: [parentTopicId], references: [id], onDelete: SetNull)
 
   @@id([lifeStageId, topicId])
   @@index([topicId])
+  @@index([parentTopicId])
 }
 
 // INFORMATIONSINDHOLD

@@ -11,7 +11,6 @@
 
 .topic-accordion {
   overflow: hidden;
-  border: 1px solid $bg;
   border-radius: $br10;
 
   &__button {
@@ -70,10 +69,6 @@
     p {
       line-height: 1.7;
     }
-
-    &:not(:last-child) {
-      border-bottom: 1px solid $bg;
-    }
   }
 
   &__text {
@@ -86,8 +81,6 @@
 
     margin-top: 16px;
     padding-left: 20px;
-
-    border-left: 2px solid $cta;
   }
   &--nested {
 
@@ -95,7 +88,7 @@
     overflow: hidden;
 
     > .topic-accordion__button {
-      background-color: #456c72;
+      background-color: $secondary;
 
       color: #ffffff;
       font-size: 16px;

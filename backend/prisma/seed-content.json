@@ -1929,32 +1929,182 @@
     {
       "lifeStageSlug": "studerende",
       "topicSlug": "studerende",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "parentTopicSlug": null
     },
     {
       "lifeStageSlug": "studerende",
       "topicSlug": "oekonomi",
-      "sortOrder": 1
+      "sortOrder": 1,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "su",
+      "sortOrder": 0,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "budget",
+      "sortOrder": 1,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "hvorfor-bruger-man-et-budget",
+      "sortOrder": 0,
+      "parentTopicSlug": "budget"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "hvordan-laegger-du-et-budget",
+      "sortOrder": 1,
+      "parentTopicSlug": "budget"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "hvilke-former-for-budgetmetoder-er-der",
+      "sortOrder": 2,
+      "parentTopicSlug": "budget"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "hvad-er-en-budgetkonto",
+      "sortOrder": 3,
+      "parentTopicSlug": "budget"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "studierabatter",
+      "sortOrder": 2,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "skat-og-fradrag",
+      "sortOrder": 3,
+      "parentTopicSlug": "oekonomi"
     },
     {
       "lifeStageSlug": "studerende",
       "topicSlug": "bolig",
-      "sortOrder": 2
+      "sortOrder": 2,
+      "parentTopicSlug": null
     },
     {
       "lifeStageSlug": "studerende",
       "topicSlug": "flytte-hjemmefra-for-foerste-gang",
-      "sortOrder": 3
+      "sortOrder": 0,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "studiebolig",
+      "sortOrder": 1,
+      "parentTopicSlug": "bolig"
     },
     {
       "lifeStageSlug": "studerende",
       "topicSlug": "boligstoette",
-      "sortOrder": 4
+      "sortOrder": 2,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "indboforsikring",
+      "sortOrder": 3,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "roomie",
+      "sortOrder": 4,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "livet-som-studerende",
+      "sortOrder": 3,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "studieby",
+      "sortOrder": 0,
+      "parentTopicSlug": "livet-som-studerende"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "balance-med-job-og-studie",
+      "sortOrder": 1,
+      "parentTopicSlug": "livet-som-studerende"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "jobsoegning-og-cv",
+      "sortOrder": 2,
+      "parentTopicSlug": "livet-som-studerende"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "jobsamtale",
+      "sortOrder": 3,
+      "parentTopicSlug": "livet-som-studerende"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "studieordning",
+      "sortOrder": 4,
+      "parentTopicSlug": "livet-som-studerende"
     },
     {
       "lifeStageSlug": "studerende",
       "topicSlug": "transport",
-      "sortOrder": 5
+      "sortOrder": 4,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "offentligt-transport",
+      "sortOrder": 0,
+      "parentTopicSlug": "transport"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "hvad-hvis-man-er-under-uddannelse",
+      "sortOrder": 0,
+      "parentTopicSlug": "offentligt-transport"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "bil",
+      "sortOrder": 1,
+      "parentTopicSlug": "transport"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "koeb-af-bil",
+      "sortOrder": 0,
+      "parentTopicSlug": "bil"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "naar-du-koeber-en-brugt-bil",
+      "sortOrder": 0,
+      "parentTopicSlug": "koeb-af-bil"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "naar-du-koeber-en-ny-bil",
+      "sortOrder": 1,
+      "parentTopicSlug": "koeb-af-bil"
+    },
+    {
+      "lifeStageSlug": "studerende",
+      "topicSlug": "hvilke-udgifter-er-der-ved-en-bil",
+      "sortOrder": 1,
+      "parentTopicSlug": "bil"
     },
     {
       "lifeStageSlug": "arbejdsliv",
