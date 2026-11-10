@@ -38,8 +38,6 @@ function presentStage(stage) {
   };
 }
 
-// GET /api/life-stages
-// De fem livsfaser, hver med de emner som er koblet direkte til den.
 router.get("/life-stages", async (_req, res) => {
   const stages = await prisma.lifeStage.findMany({
     orderBy: { title: "asc" },
@@ -49,19 +47,188 @@ router.get("/life-stages", async (_req, res) => {
   res.json({ data: stages.map(presentStage) });
 });
 
-// GET /api/life-stages/studerende
-router.get("/life-stages/:slug", async (req, res) => {
-  const stage = await prisma.lifeStage.findUnique({
-    where: { slug: req.params.slug },
-    select: stageSelect,
-  });
+router.get("/life-stages/:slug", async (req, res, next) => {
+  try {
+    const { slug } = req.params;
 
-  if (!stage)
-    return res.status(404).json({ message: "Livsfasen blev ikke fundet" });
-  res.json({ data: presentStage(stage) });
+    const lifeStage = await prisma.lifeStage.findUnique({
+      where: { slug },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        description: true,
+
+        topics: {
+          orderBy: {
+            sortOrder: "asc",
+          },
+          select: {
+            topicId: true,
+            sortOrder: true,
+          },
+        },
+      },
+    });
+
+    if (!lifeStage) {
+      return res.status(404).json({
+        message: "Livsfasen blev ikke fundet",
+      });
+    }
+
+    const topicRelations = await prisma.topicRelation.findMany({
+      select: {
+        parentId: true,
+        childId: true,
+        sortOrder: true,
+      },
+      orderBy: [
+        { sortOrder: "asc" },
+        { childId: "asc" },
+      ],
+    });
+
+    const childrenByParent = new Map();
+
+    for (const relation of topicRelations) {
+      if (!childrenByParent.has(relation.parentId)) {
+        childrenByParent.set(relation.parentId, []);
+      }
+
+      childrenByParent.get(relation.parentId).push(relation);
+    }
+
+    const rootTopicIds = lifeStage.topics.map(
+      (relation) => relation.topicId
+    );
+
+    const reachableIds = new Set(rootTopicIds);
+    const queue = [...rootTopicIds];
+
+    for (let index = 0; index < queue.length; index++) {
+      const topicId = queue[index];
+      const children = childrenByParent.get(topicId) || [];
+
+      for (const relation of children) {
+        if (!reachableIds.has(relation.childId)) {
+          reachableIds.add(relation.childId);
+          queue.push(relation.childId);
+        }
+      }
+    }
+
+    const allTopicIds = [...reachableIds];
+
+    const topics = await prisma.topic.findMany({
+      where: {
+        id: {
+          in: allTopicIds,
+        },
+      },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        description: true,
+      },
+    });
+
+    const topicContents = await prisma.topicContent.findMany({
+      where: {
+        topicId: {
+          in: allTopicIds,
+        },
+        content: {
+          is: {
+            published: true,
+          },
+        },
+      },
+      select: {
+        topicId: true,
+        sortOrder: true,
+
+        content: {
+          select: {
+            id: true,
+            title: true,
+            slug: true,
+            description: true,
+            body: true,
+          },
+        },
+      },
+      orderBy: [
+        { sortOrder: "asc" },
+        { contentId: "asc" },
+      ],
+    });
+
+    const topicsById = new Map(
+      topics.map((topic) => [topic.id, topic])
+    );
+
+    const contentsByTopic = new Map();
+
+    for (const relation of topicContents) {
+      if (!contentsByTopic.has(relation.topicId)) {
+        contentsByTopic.set(relation.topicId, []);
+      }
+
+      contentsByTopic
+        .get(relation.topicId)
+        .push(relation.content);
+    }
+    function buildTopic(topicId, ancestors = new Set()) {
+      // Beskyt mod cirkulære relationer
+      if (ancestors.has(topicId)) {
+        return null;
+      }
+
+      const topic = topicsById.get(topicId);
+
+      if (!topic) {
+        return null;
+      }
+
+      const nextAncestors = new Set(ancestors);
+      nextAncestors.add(topicId);
+
+      const relations = childrenByParent.get(topicId) || [];
+
+      const children = relations
+        .map((relation) =>
+          buildTopic(relation.childId, nextAncestors)
+        )
+        .filter(Boolean);
+
+      return {
+        ...topic,
+        contents: contentsByTopic.get(topicId) || [],
+        children,
+      };
+    }
+
+    const topicTree = lifeStage.topics
+      .map((relation) => buildTopic(relation.topicId))
+      .filter(Boolean);
+
+    res.json({
+      data: {
+        id: lifeStage.id,
+        title: lifeStage.title,
+        slug: lifeStage.slug,
+        description: lifeStage.description,
+        topics: topicTree,
+      },
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
-// GET /api/topics
 router.get("/topics", async (_req, res) => {
   const topics = await prisma.topic.findMany({
     orderBy: { title: "asc" },
@@ -71,8 +238,6 @@ router.get("/topics", async (_req, res) => {
   res.json({ data: topics });
 });
 
-// GET /api/topics/bolig
-// Samme underemne kan vises under flere overemner uden at kopiere teksten.
 router.get("/topics/:slug", async (req, res) => {
   const topic = await prisma.topic.findUnique({
     where: { slug: req.params.slug },
@@ -109,8 +274,6 @@ router.get("/topics/:slug", async (req, res) => {
   });
 });
 
-// GET /api/contents?q=bolig
-// Kun publicerede artikler sendes til besøgende.
 router.get("/contents", async (req, res) => {
   const q =
     typeof req.query.q === "string" ? req.query.q.trim().slice(0, 100) : "";
@@ -134,7 +297,6 @@ router.get("/contents", async (req, res) => {
   res.json({ data: contents });
 });
 
-// GET /api/contents/artikel-boligstoette
 router.get("/contents/:slug", async (req, res) => {
   const content = await prisma.content.findFirst({
     where: { slug: req.params.slug, published: true },
@@ -162,6 +324,124 @@ router.get("/contents/:slug", async (req, res) => {
       topics: content.topics.map(({ topic }) => topic),
     },
   });
+});
+
+router.get("/life-stages/:slug", async (req, res, next) => {
+  try {
+    const { slug } = req.params;
+
+    const lifeStage = await prisma.lifeStage.findUnique({
+      where: { slug },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        description: true,
+      },
+    });
+
+    if (!lifeStage) {
+      return res.status(404).json({
+        message: "Livsfasen blev ikke fundet",
+      });
+    }
+
+    const topicLinks = await prisma.topicLifeStage.findMany({
+      where: {
+        lifeStageId: lifeStage.id,
+      },
+      select: {
+        topicId: true,
+      },
+    });
+
+    const topicIds = [
+      ...new Set(topicLinks.map((link) => link.topicId)),
+    ];
+
+    const topics = await prisma.topic.findMany({
+      where: {
+        id: {
+          in: topicIds,
+        },
+      },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        description: true,
+      },
+      orderBy: {
+        title: "asc",
+      },
+    });
+
+    const contentLinks = await prisma.contentTopic.findMany({
+      where: {
+        topicId: {
+          in: topicIds,
+        },
+      },
+      select: {
+        topicId: true,
+        contentId: true,
+      },
+    });
+
+    const contentIds = [
+      ...new Set(contentLinks.map((link) => link.contentId)),
+    ];
+
+    // 5. Hent artiklerne
+    const contents = await prisma.content.findMany({
+      where: {
+        id: {
+          in: contentIds,
+        },
+      },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        description: true,
+        body: true,
+      },
+    });
+
+
+    const contentById = new Map(
+      contents.map((content) => [content.id, content])
+    );
+
+    const contentsByTopic = new Map(
+      topicIds.map((id) => [id, []])
+    );
+
+    for (const link of contentLinks) {
+      const content = contentById.get(link.contentId);
+
+      if (content) {
+        contentsByTopic.get(link.topicId)?.push(content);
+      }
+    }
+
+    const topicsWithContents = topics.map((topic) => ({
+      ...topic,
+      contents: (contentsByTopic.get(topic.id) || []).sort(
+        (a, b) => a.title.localeCompare(b.title, "da")
+      ),
+    }));
+
+    res.json({
+      data: {
+        ...lifeStage,
+        topics: topicsWithContents,
+      },
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
 export default router;
