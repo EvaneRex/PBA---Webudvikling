@@ -8,16 +8,12 @@ import Modal from './components/modal.vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-
 const isLoggedIn = ref(false)
 const currentUser = ref(null)
 const selectedLifeStages = ref([])
-
 const showLogin = ref(false)
 const showRegister = ref(false)
 const showSearch = ref(false)
-
-// Skal senere udfyldes med data fra backend
 const topics = ref([])
 const bookmarks = ref([])
 
@@ -114,8 +110,10 @@ function closeModals() {
   />
   <main>
     <RouterView v-slot="{ Component, route }">
+      <!--Opdatere dashboardet, når livsfaserne ændres inde på profil-->
       <component
         :is="Component"
+        @life-stages-updated="checkLogin"
         v-bind="
           route.name === 'dashboard'
             ? {

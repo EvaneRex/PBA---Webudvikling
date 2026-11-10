@@ -4,6 +4,7 @@ import { ref, watch } from 'vue'
 import RedigerProfilModal from './redigerProfilModal.vue'
 import SletKontoModal from './sletKontoModal.vue'
 
+const emit = defineEmits(['life-stages-updated'])
 const showEditModal = ref(false)
 const showDeleteModal = ref(false)
 const selectedLifeStages = ref([])
@@ -54,6 +55,8 @@ async function saveLifeStages() {
     if (!response.ok) {
       throw new Error('Livsfaserne kunne ikke gemmes')
     }
+
+    emit('life-stages-updated')
   } catch (error) {
     console.error(error)
     saveError.value = 'Livsfaserne kunne ikke gemmes'

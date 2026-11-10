@@ -169,4 +169,58 @@ router.post("/logout", async (req, res, next) => {
   }
 });
 
+router.put("/me/life-stages", requireAuth, async (req, res, next) => {
+  try {
+    const { lifeStages } = req.body;
+
+    if (
+      !Array.isArray(lifeStages) ||
+      !lifeStages.every((slug) => typeof slug === "string")
+    ) {
+      return res.status(400).json({
+        message: "Ugyldige livsfaser",
+      });
+    }
+
+    const uniqueSlugs = [...new Set(lifeStages)];
+
+    const validLifeStages = await prisma.lifeStage.findMany({
+      where: {
+        slug: {
+          in: uniqueSlugs,
+        },
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (validLifeStages.length !== uniqueSlugs.length) {
+      return res.status(400).json({
+        message: "Ugyldige livsfaser",
+      });
+    }
+
+    await prisma.$transaction([
+      prisma.userLifeStage.deleteMany({
+        where: {
+          userId: req.user.id,
+        },
+      }),
+      prisma.userLifeStage.createMany({
+        data: validLifeStages.map((lifeStage) => ({
+          userId: req.user.id,
+          lifeStageId: lifeStage.id,
+        })),
+      }),
+    ]);
+
+    res.json({
+      message: "Livsfaser gemt",
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 export default router;
