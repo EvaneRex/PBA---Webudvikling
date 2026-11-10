@@ -46,6 +46,13 @@ router.post(
         email: user.email,
       });
     } catch (error) {
+      if (error.code === "P2002") {
+        return res.status(400).json({
+          code: "REGISTRERING_FEJLET",
+          message: "Profilen kunne ikke oprettes.",
+        });
+      }
+
       next(error);
     }
   },

@@ -59,9 +59,19 @@ function nextStep() {
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   const passwordRegex = /^(?=.*[a-zæøå])(?=.*[A-ZÆØÅ])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/
+  const nameRegex = /^[\p{L}\p{M} .'-]+$/u
 
   if (!name.value.trim()) {
     errorMessage.value = 'Indtast dit navn'
+    return
+  }
+
+  if (
+    name.value.trim().length < 2 ||
+    name.value.trim().length > 100 ||
+    !nameRegex.test(name.value.trim())
+  ) {
+    errorMessage.value = 'Navnet indeholder ugyldige tegn'
     return
   }
 
@@ -91,6 +101,11 @@ function toggleLifeStage(lifeStage) {
     selectedLifeStages.value.push(lifeStage)
   }
 }
+
+function previousStep() {
+  errorMessage.value = ''
+  step.value = 1
+}
 </script>
 
 <template>
@@ -119,10 +134,12 @@ function toggleLifeStage(lifeStage) {
       </template>
 
       <template v-else-if="step === 2">
+        <button type="button" class="backLink" @click="step = 1">Tilbage til oplysninger</button>
+
         <h2>Valg af livsfase</h2>
         <p>
-          Opret en profil for at tilgå en mere personlig oplevelse. Indtast Navn, email og
-          adgangskode. Vælg derefter en livsfase der passer dig.
+          Vælg mindst en livsfase, for at få information der passer til hvor du er i livet. Du kan
+          stadig finde information der er inde under de andre livsfaser via søgefeltet.
         </p>
 
         <div class="livsfaserOpret">

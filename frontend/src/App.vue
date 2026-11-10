@@ -1,9 +1,9 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import Sidebar from './components/sidebar.vue'
-import Login from './components/login.vue'
-import OpretProfil from './components/opretProfil.vue'
-import Modal from './components/modal.vue'
+import Sidebar from './components/Sidebar.vue'
+import Login from './components/Login.vue'
+import OpretProfil from './components/OpretProfil.vue'
+import Modal from './components/Modal.vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -36,7 +36,6 @@ async function checkLogin() {
 
     isLoggedIn.value = response.ok
     selectedLifeStages.value = user.lifeStages || []
-
   } catch (error) {
     console.error('Kunne ikke kontrollere login:', error)
     isLoggedIn.value = false
@@ -46,8 +45,6 @@ async function checkLogin() {
 onMounted(() => {
   checkLogin()
 })
-
-
 
 function handleShowPage(page) {
   if (page === 'profil') {
@@ -94,7 +91,6 @@ async function handleLogout() {
     selectedLifeStages.value = []
 
     router.push('/dashboard')
-
   } catch (error) {
     console.error('Logout-fejl:', error)
   }
@@ -124,30 +120,22 @@ function closeModals() {
             ? {
                 isLoggedIn,
                 selectedLifeStages,
-                user: currentUser
+                user: currentUser,
               }
             : {}
         "
       />
     </RouterView>
-    <div 
-      v-if="showLogin || showRegister" 
-      class="modal-overlay" 
-      @click="closeModals"
-    ></div>
+    <div v-if="showLogin || showRegister" class="modal-overlay" @click="closeModals"></div>
 
-    <Login 
-      v-if="showLogin" 
-      @close="closeModals" 
-      @open-register="openRegister" 
+    <Login
+      v-if="showLogin"
+      @close="closeModals"
+      @open-register="openRegister"
       @login-success="handleLoginSuccess"
     />
 
-    <OpretProfil 
-      v-if="showRegister" 
-      @close="closeModals"
-      @user-created="handleUserCreated"
-    />
+    <OpretProfil v-if="showRegister" @close="closeModals" @user-created="handleUserCreated" />
 
     <Modal v-if="showSearch" :topics="topics" @close="showSearch = false" />
   </main>

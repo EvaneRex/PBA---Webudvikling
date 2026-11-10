@@ -45,7 +45,7 @@
         padding: 10px 0;
         border: none;
 
-        @include asideHeading;
+        @include asideHeading($primary);
 
         &.selected {
           background-color: $primary;
@@ -84,6 +84,21 @@
 
     .errorMessage {
       color: $cta;
+    }
+  }
+  .backLink {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    align-self: flex-start;
+    color: $secondary;
+    font-size: 14px;
+    font-style: italic;
+    &:hover {
+      background-color: transparent;
     }
   }
 }

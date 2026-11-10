@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import Dashboard from '../components/dashboard.vue'
-import Profil from '../components/profil.vue'
-import LifeStage from '../components/lifeStage.vue'
+import Profil from '../components/Profil.vue'
+import LifeStage from '../components/LifeStage.vue'
 
 const routes = [
   {
