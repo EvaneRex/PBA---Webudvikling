@@ -1,5 +1,5 @@
 <script setup>
-import { API_BASE_URL } from '../api.js'
+import { API_BASE_URL } from '@/api.js'
 import { ref } from 'vue'
 import closeIcon from '../assets/close.svg'
 

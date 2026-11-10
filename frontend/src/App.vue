@@ -1,5 +1,5 @@
 <script setup>
-import { API_BASE_URL } from '../api.js'
+import { API_BASE_URL } from '@/api.js'
 import { onMounted, ref } from 'vue'
 import Sidebar from './components/sidebar.vue'
 import Login from './components/login.vue'

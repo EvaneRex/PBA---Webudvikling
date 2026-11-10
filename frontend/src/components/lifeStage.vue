@@ -1,5 +1,5 @@
 <script setup>
-import { API_BASE_URL } from '../api.js'
+import { API_BASE_URL } from '@/api.js'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import TopicAccordion from './topicAccordion.vue'
