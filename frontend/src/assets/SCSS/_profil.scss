@@ -1,0 +1,104 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.profil {
+  h3 {
+    margin: 0px;
+  }
+  hr {
+    border: none;
+    height: 1px;
+    background-color: $secondary;
+    margin: 40px auto;
+  }
+  .livsfaserOpret {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    margin: 15px 0px;
+    flex-wrap: wrap;
+
+    button {
+      background-color: $bg;
+      color: $primary;
+      border-radius: $br10;
+      padding: 10px 10px;
+      border: 1px solid $primary;
+      width: 100%;
+
+      @include asideHeading($primary);
+
+      &.selected {
+        background-color: $primary;
+        color: $white;
+      }
+
+      &:hover {
+        background-color: $primary;
+        color: $white;
+      }
+    }
+  }
+  .indstillinger {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    div {
+      padding: 20px 20px;
+      width: 100%;
+      border-radius: $br20;
+
+      &:first-child {
+        background-color: $primary;
+        color: $white;
+        button {
+          background-color: $cta;
+          color: $primary;
+          &:hover {
+            background-color: $primary;
+            color: $white;
+            border: 1px solid $cta;
+          }
+        }
+      }
+      &:last-child {
+        background-color: $bg;
+        border: 1px solid $primary;
+        button {
+          background-color: $primary;
+          color: $cta;
+          &:hover {
+            background-color: $cta;
+            border: 1px solid $cta;
+            color: $primary;
+          }
+        }
+      }
+      button {
+        width: 100%;
+        border-radius: $br10;
+        border: 1px solid $primary;
+        padding: 10px;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+    }
+  }
+}
+@media only screen and (min-width: 900px) {
+  .profil {
+    .livsfaserOpret {
+      button {
+        width: 20rem;
+      }
+    }
+    .indstillinger {
+      flex-wrap: nowrap;
+      div {
+        width: 20rem;
+      }
+    }
+  }
+}
