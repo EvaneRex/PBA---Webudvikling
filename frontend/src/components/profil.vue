@@ -1,4 +1,5 @@
 <script setup>
+import { API_BASE_URL } from '../api.js'
 import { ref, watch } from 'vue'
 import RedigerProfilModal from './redigerProfilModal.vue'
 import SletKontoModal from './sletKontoModal.vue'
@@ -6,6 +7,8 @@ import SletKontoModal from './sletKontoModal.vue'
 const showEditModal = ref(false)
 const showDeleteModal = ref(false)
 const selectedLifeStages = ref([])
+const isSaving = ref(false)
+const saveError = ref('')
 
 const props = defineProps({
   user: {
@@ -27,6 +30,35 @@ function toggleLifeStage(lifeStage) {
     selectedLifeStages.value = selectedLifeStages.value.filter((selected) => selected !== lifeStage)
   } else {
     selectedLifeStages.value.push(lifeStage)
+  }
+
+  saveLifeStages()
+}
+
+async function saveLifeStages() {
+  isSaving.value = true
+  saveError.value = ''
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/me/life-stages`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      credentials: 'include',
+      body: JSON.stringify({
+        lifeStages: selectedLifeStages.value,
+      }),
+    })
+
+    if (!response.ok) {
+      throw new Error('Livsfaserne kunne ikke gemmes')
+    }
+  } catch (error) {
+    console.error(error)
+    saveError.value = 'Livsfaserne kunne ikke gemmes'
+  } finally {
+    isSaving.value = false
   }
 }
 </script>
@@ -79,7 +111,12 @@ function toggleLifeStage(lifeStage) {
       >
         Parforhold og samliv
       </button>
+      <p></p>
     </div>
+    <p v-if="isSaving">Gemmer...</p>
+    <p v-else-if="saveError" class="errorMessage">
+      {{ saveError }}
+    </p>
     <hr />
     <h2>Konto indstillinger</h2>
     <div class="indstillinger">

@@ -1,21 +1,17 @@
 <script setup>
+import { API_BASE_URL } from '../api.js'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import TopicAccordion from './topicAccordion.vue'
 
 const route = useRoute()
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:3000'
-
 const lifeStage = ref(null)
 const loading = ref(true)
 const errorMessage = ref('')
 const openTopicId = ref(null)
 
 function toggleTopic(topicId) {
-  openTopicId.value =
-    openTopicId.value === topicId ? null : topicId
+  openTopicId.value = openTopicId.value === topicId ? null : topicId
 }
 
 watch(
@@ -31,12 +27,9 @@ watch(
     openTopicId.value = null
 
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/life-stages/${encodeURIComponent(slug)}`,
-        {
-          signal: controller.signal,
-        }
-      )
+      const response = await fetch(`${API_BASE_URL}/api/life-stages/${encodeURIComponent(slug)}`, {
+        signal: controller.signal,
+      })
 
       if (!response.ok) {
         if (response.status === 404) {
@@ -53,7 +46,6 @@ watch(
       lifeStage.value = result.data
 
       openTopicId.value = result.data.topics?.[0]?.id ?? null
-
     } catch (error) {
       if (error.name !== 'AbortError') {
         console.error(error)
@@ -65,34 +57,21 @@ watch(
       }
     }
   },
-  { immediate: true }
+  { immediate: true },
 )
 </script>
 
 <template>
   <section class="life-stage">
+    <RouterLink to="/dashboard" class="life-stage__back"> Dashboard / Livsfaser </RouterLink>
 
-    <RouterLink
-      to="/dashboard"
-      class="life-stage__back"
-    >
-      Dashboard / Livsfaser
-    </RouterLink>
+    <p v-if="loading" class="life-stage__message">Henter information...</p>
 
-    <p v-if="loading" class="life-stage__message">
-      Henter information...
-    </p>
-
-    <p
-      v-else-if="errorMessage"
-      class="life-stage__message"
-      role="alert"
-    >
+    <p v-else-if="errorMessage" class="life-stage__message" role="alert">
       {{ errorMessage }}
     </p>
 
     <template v-else-if="lifeStage">
-
       <header class="life-stage__header">
         <h1>{{ lifeStage.title }}</h1>
 
@@ -101,23 +80,14 @@ watch(
         </p>
       </header>
 
-      <div
-        v-if="lifeStage.topics?.length"
-        class="life-stage__accordion"
-      >
-
-        <section
-          v-for="topic in lifeStage.topics"
-          :key="topic.id"
-          class="life-stage__item"
-        >
-
+      <div v-if="lifeStage.topics?.length" class="life-stage__accordion">
+        <section v-for="topic in lifeStage.topics" :key="topic.id" class="life-stage__item">
           <button
             :id="`topic-button-${topic.id}`"
             type="button"
             class="life-stage__toggle"
             :class="{
-              'life-stage__toggle--open': openTopicId === topic.id
+              'life-stage__toggle--open': openTopicId === topic.id,
             }"
             :aria-expanded="openTopicId === topic.id"
             :aria-controls="`topic-panel-${topic.id}`"
@@ -128,11 +98,11 @@ watch(
             <span
               class="life-stage__arrow"
               :class="{
-                'life-stage__arrow--open': openTopicId === topic.id
+                'life-stage__arrow--open': openTopicId === topic.id,
               }"
               aria-hidden="true"
             >
-              <img src="../assets/Vector.svg" alt="">
+              <img src="../assets/Vector.svg" alt="" />
             </span>
           </button>
 
@@ -143,7 +113,6 @@ watch(
             role="region"
             :aria-labelledby="`topic-button-${topic.id}`"
           >
-
             <p v-if="topic.description">
               {{ topic.description }}
             </p>
@@ -160,44 +129,28 @@ watch(
               </p>
             </article>
 
-            <div
-                v-if="topic.children?.length"
-                class="life-stage__subtopics"
-                >
-                <p class="life-stage__subtopics-label">
-                    Underemner i {{ topic.title }}
-                </p>
+            <div v-if="topic.children?.length" class="life-stage__subtopics">
+              <p class="life-stage__subtopics-label">Underemner i {{ topic.title }}</p>
 
-                <TopicAccordion
-                    v-for="child in topic.children"
-                    :key="child.id"
-                    :topic="child"
-                    :level="1"
-                />
+              <TopicAccordion
+                v-for="child in topic.children"
+                :key="child.id"
+                :topic="child"
+                :level="1"
+              />
             </div>
 
             <p
-              v-if="
-                !topic.description &&
-                !topic.contents?.length &&
-                !topic.children?.length
-              "
+              v-if="!topic.description && !topic.contents?.length && !topic.children?.length"
               class="life-stage__empty"
             >
               Der er endnu ikke tilføjet information til dette emne.
             </p>
-
           </div>
-
         </section>
-
       </div>
 
-      <p v-else class="life-stage__message">
-        Der er endnu ingen emner tilknyttet denne livsfase.
-      </p>
-
+      <p v-else class="life-stage__message">Der er endnu ingen emner tilknyttet denne livsfase.</p>
     </template>
-
   </section>
 </template>

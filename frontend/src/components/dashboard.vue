@@ -1,4 +1,5 @@
 <script setup>
+import { API_BASE_URL } from '../api.js'
 import { ref, computed, onMounted } from 'vue'
 
 const props = defineProps({
@@ -24,9 +25,7 @@ const errorMessage = ref('')
 
 async function fetchLifeStages() {
   try {
-    const response = await fetch(
-      'http://localhost:3000/api/life-stages'
-    )
+    const response = await fetch(`${API_BASE_URL}/api/life-stages`)
 
     if (!response.ok) {
       throw new Error('Kunne ikke hente livsfaser')
@@ -34,10 +33,7 @@ async function fetchLifeStages() {
 
     const result = await response.json()
 
-    allLifeStages.value = Array.isArray(result)
-      ? result
-      : result.data || []
-
+    allLifeStages.value = Array.isArray(result) ? result : result.data || []
   } catch (error) {
     console.error('Fejl ved hentning af livsfaser:', error)
 
@@ -52,17 +48,12 @@ const visibleLifeStages = computed(() => {
     return allLifeStages.value
   }
 
-  const selectedSlugs = props.selectedLifeStages.map(
-    (lifeStage) => typeof lifeStage === 'string'
-      ? lifeStage
-      : lifeStage.slug
+  const selectedSlugs = props.selectedLifeStages.map((lifeStage) =>
+    typeof lifeStage === 'string' ? lifeStage : lifeStage.slug,
   )
 
-  return allLifeStages.value.filter((lifeStage) =>
-    selectedSlugs.includes(lifeStage.slug)
-  )
+  return allLifeStages.value.filter((lifeStage) => selectedSlugs.includes(lifeStage.slug))
 })
-
 
 const firstName = computed(() => {
   if (!props.isLoggedIn || !props.user?.name) {
@@ -72,103 +63,63 @@ const firstName = computed(() => {
   return props.user.name.trim().split(/\s+/)[0]
 })
 
-
-
 onMounted(fetchLifeStages)
 </script>
 
 <template>
   <section class="dashboard">
-
     <!-- HEADER -->
     <header class="dashboard-header">
-
       <span class="dashboard-eyebrow">
-        {{
-          props.isLoggedIn
-            ? 'DIN PERSONLIGE OVERBLIK'
-            : 'ALLE LIVSFASER'
-        }}
+        {{ props.isLoggedIn ? 'DIN PERSONLIGE OVERBLIK' : 'ALLE LIVSFASER' }}
       </span>
 
-      <h1>
-        Hej{{ firstName ? ` ${firstName}` : '' }}
-      </h1>
+      <h1>Hej{{ firstName ? ` ${firstName}` : '' }}</h1>
 
-      <p v-if="props.isLoggedIn">
-        Her er det vigtigste for dig, samlet ét sted.
-      </p>
+      <p v-if="props.isLoggedIn">Her er det vigtigste for dig, samlet ét sted.</p>
 
       <p v-else>
-        Her er et overblik over alle livsfaser.
-        Få mere information om dem, der passer til dig.
+        Her er et overblik over alle livsfaser. Få mere information om dem, der passer til dig.
       </p>
-
     </header>
 
     <!-- LIVSFASER -->
     <section class="dashboard-life-stages">
-
-      <p v-if="isLoading">
-        Henter livsfaser...
-      </p>
+      <p v-if="isLoading">Henter livsfaser...</p>
 
       <p v-else-if="errorMessage">
         {{ errorMessage }}
       </p>
 
-      <div
-        v-else-if="visibleLifeStages.length"
-        class="life-stage-grid"
-      >
-
+      <div v-else-if="visibleLifeStages.length" class="life-stage-grid">
         <RouterLink
           v-for="lifeStage in visibleLifeStages"
           :key="lifeStage.id"
           :to="{
             name: 'lifeStage',
-            params: { slug: lifeStage.slug }
+            params: { slug: lifeStage.slug },
           }"
           class="life-stage-card"
         >
-
           <div class="life-stage-card-header">
-
             <h2>
               {{ lifeStage.title }}
             </h2>
 
-            <span
-              class="life-stage-arrow"
-              aria-hidden="true"
-            >
-              ↗
-            </span>
-
+            <span class="life-stage-arrow" aria-hidden="true"> ↗ </span>
           </div>
 
           <p>
-            {{
-              lifeStage.description ||
-              `Find information om ${lifeStage.title.toLowerCase()}.`
-            }}
+            {{ lifeStage.description || `Find information om ${lifeStage.title.toLowerCase()}.` }}
           </p>
-
         </RouterLink>
-
       </div>
 
-      <p v-else-if="props.isLoggedIn">
-        Du har endnu ikke valgt nogen livsfaser.
-      </p>
+      <p v-else-if="props.isLoggedIn">Du har endnu ikke valgt nogen livsfaser.</p>
 
-      <p v-else>
-        Der er endnu ingen livsfaser at vise.
-      </p>
-
+      <p v-else>Der er endnu ingen livsfaser at vise.</p>
     </section>
 
     <!-- AKTIVE EMNER OG TJEKLISTER TILFØJES SENERE -->
-
   </section>
 </template>

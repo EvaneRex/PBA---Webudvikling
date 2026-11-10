@@ -1,4 +1,5 @@
 <script setup>
+import { API_BASE_URL } from '../api.js'
 import { ref } from 'vue'
 import closeIcon from '../assets/close.svg'
 
@@ -9,7 +10,7 @@ const password = ref('')
 const errorMessage = ref('')
 
 async function login() {
-  const response = await fetch('http://localhost:3000/api/login', {
+  const response = await fetch(`${API_BASE_URL}/api/login`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -47,11 +48,7 @@ function openRegister() {
     <form @submit.prevent="login">
       <input v-model="email" type="email" placeholder="Email" required />
       <input v-model="password" type="password" placeholder="Adgangskode" required />
-      <p
-        v-if="errorMessage"
-        class="errorMessage"
-        role="alert"
-      >
+      <p v-if="errorMessage" class="errorMessage" role="alert">
         {{ errorMessage }}
       </p>
 
