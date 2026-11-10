@@ -33,7 +33,7 @@ async function checkLogin() {
     }
 
     const user = await response.json()
-
+    currentUser.value = user
     isLoggedIn.value = response.ok
     selectedLifeStages.value = user.lifeStages || []
   } catch (error) {
@@ -122,7 +122,11 @@ function closeModals() {
                 selectedLifeStages,
                 user: currentUser,
               }
-            : {}
+            : route.name === 'profil'
+              ? {
+                  user: currentUser,
+                }
+              : {}
         "
       />
     </RouterView>
