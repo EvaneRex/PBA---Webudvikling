@@ -861,6 +861,16 @@
       "title": "Når du overtager din nye bolig",
       "slug": "naar-du-overtager-din-nye-bolig",
       "description": null
+    },
+    {
+      "title": "Job og karriere",
+      "slug": "job-og-karriere",
+      "description": null
+    },
+    {
+      "title": "Arbejdsforhold og rettigheder",
+      "slug": "arbejdsforhold-og-rettigheder",
+      "description": null
     }
   ],
   "topicRelations": [
@@ -2109,112 +2119,920 @@
     {
       "lifeStageSlug": "arbejdsliv",
       "topicSlug": "arbejdsliv",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "job-og-karriere",
+      "sortOrder": 1,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "jobsoegning-og-cv",
+      "sortOrder": 0,
+      "parentTopicSlug": "job-og-karriere"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "jobsamtale",
+      "sortOrder": 0,
+      "parentTopicSlug": "jobsoegning-og-cv"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "praktiksoegning",
+      "sortOrder": 1,
+      "parentTopicSlug": "jobsoegning-og-cv"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "ansaettelseskontrakt",
+      "sortOrder": 1,
+      "parentTopicSlug": "job-og-karriere"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "arbejdsforhold-og-rettigheder",
+      "sortOrder": 2,
+      "parentTopicSlug": "job-og-karriere"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "medarbejderrettigheder",
+      "sortOrder": 0,
+      "parentTopicSlug": "arbejdsforhold-og-rettigheder"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "loenseddel",
+      "sortOrder": 1,
+      "parentTopicSlug": "arbejdsforhold-og-rettigheder"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "loenforhoejelse-og-loenforhandling",
+      "sortOrder": 2,
+      "parentTopicSlug": "arbejdsforhold-og-rettigheder"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "mus-medarbejderudviklingssamtale",
+      "sortOrder": 3,
+      "parentTopicSlug": "arbejdsforhold-og-rettigheder"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "fritvalgsordning",
+      "sortOrder": 4,
+      "parentTopicSlug": "arbejdsforhold-og-rettigheder"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "ferie-og-feriepenge",
+      "sortOrder": 5,
+      "parentTopicSlug": "arbejdsforhold-og-rettigheder"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "sygdom-og-sygemelding",
+      "sortOrder": 6,
+      "parentTopicSlug": "arbejdsforhold-og-rettigheder"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "ledighed-og-dagpenge",
+      "sortOrder": 3,
+      "parentTopicSlug": "job-og-karriere"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "opsigelse-naar-du-selv-siger-op",
+      "sortOrder": 0,
+      "parentTopicSlug": "ledighed-og-dagpenge"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "opsagt-naar-du-mister-dit-job",
+      "sortOrder": 1,
+      "parentTopicSlug": "ledighed-og-dagpenge"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "loensikring",
+      "sortOrder": 2,
+      "parentTopicSlug": "ledighed-og-dagpenge"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "hvem-kan-faa-dagpenge",
+      "sortOrder": 3,
+      "parentTopicSlug": "ledighed-og-dagpenge"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "hvad-hvis-jeg-ikke-kan-faa-dagpenge",
+      "sortOrder": 4,
+      "parentTopicSlug": "ledighed-og-dagpenge"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "fagforening-og-a-kasse",
+      "sortOrder": 4,
+      "parentTopicSlug": "job-og-karriere"
     },
     {
       "lifeStageSlug": "arbejdsliv",
       "topicSlug": "oekonomi",
-      "sortOrder": 1
+      "sortOrder": 2,
+      "parentTopicSlug": null
     },
     {
       "lifeStageSlug": "arbejdsliv",
-      "topicSlug": "transport",
-      "sortOrder": 2
+      "topicSlug": "budget",
+      "sortOrder": 0,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "hvordan-laegger-du-et-budget",
+      "sortOrder": 0,
+      "parentTopicSlug": "budget"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "hvad-er-en-budgetkonto",
+      "sortOrder": 1,
+      "parentTopicSlug": "budget"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "skat-og-fradrag",
+      "sortOrder": 1,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "investering",
+      "sortOrder": 2,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "hvordan-investerer-man",
+      "sortOrder": 0,
+      "parentTopicSlug": "investering"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "risikoen-ved-investering",
+      "sortOrder": 1,
+      "parentTopicSlug": "investering"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "laan",
+      "sortOrder": 3,
+      "parentTopicSlug": "oekonomi"
     },
     {
       "lifeStageSlug": "arbejdsliv",
       "topicSlug": "pension",
-      "sortOrder": 3
+      "sortOrder": 3,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "hvornaar-skal-man-taenke-paa-pension",
+      "sortOrder": 0,
+      "parentTopicSlug": "pension"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "hvilke-former-for-pension-er-der",
+      "sortOrder": 1,
+      "parentTopicSlug": "pension"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "hvad-er-godt-at-vide-i-forhold-til-pensionen",
+      "sortOrder": 2,
+      "parentTopicSlug": "pension"
     },
     {
       "lifeStageSlug": "arbejdsliv",
       "topicSlug": "bolig",
-      "sortOrder": 4
+      "sortOrder": 4,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "huskoeb",
+      "sortOrder": 0,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "huslaan",
+      "sortOrder": 1,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "indboforsikring",
+      "sortOrder": 2,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "boligstoette",
+      "sortOrder": 3,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "transport",
+      "sortOrder": 5,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "offentligt-transport",
+      "sortOrder": 0,
+      "parentTopicSlug": "transport"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "hvad-med-koerselsfradrag",
+      "sortOrder": 0,
+      "parentTopicSlug": "offentligt-transport"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "bil",
+      "sortOrder": 1,
+      "parentTopicSlug": "transport"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "hvilke-udgifter-er-der-ved-en-bil",
+      "sortOrder": 0,
+      "parentTopicSlug": "bil"
+    },
+    {
+      "lifeStageSlug": "arbejdsliv",
+      "topicSlug": "leasing-af-bil",
+      "sortOrder": 1,
+      "parentTopicSlug": "bil"
     },
     {
       "lifeStageSlug": "familieliv",
       "topicSlug": "boern",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvad-er-boernepenge",
+      "sortOrder": 0,
+      "parentTopicSlug": "boern"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvor-meget-faar-man-i-boernepenge",
+      "sortOrder": 1,
+      "parentTopicSlug": "boern"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "udgifter-naar-det-kommer-til-boern",
+      "sortOrder": 2,
+      "parentTopicSlug": "boern"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "barnets-foerste-sygedag",
+      "sortOrder": 3,
+      "parentTopicSlug": "boern"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "vaccinationer",
+      "sortOrder": 4,
+      "parentTopicSlug": "boern"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvilke-vaccinationer-skal-barnet-have",
+      "sortOrder": 0,
+      "parentTopicSlug": "vaccinationer"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "dagpleje",
+      "sortOrder": 5,
+      "parentTopicSlug": "boern"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvordan-vaelger-man-dagpleje",
+      "sortOrder": 0,
+      "parentTopicSlug": "dagpleje"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvad-koster-det-at-have-et-barn-i-dagpleje",
+      "sortOrder": 1,
+      "parentTopicSlug": "dagpleje"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "boernehave",
+      "sortOrder": 6,
+      "parentTopicSlug": "boern"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvilken-boernehave-skal-man-vaelge",
+      "sortOrder": 0,
+      "parentTopicSlug": "boernehave"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "skole",
+      "sortOrder": 7,
+      "parentTopicSlug": "boern"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvornaar-kan-man-starte-i-sfo",
+      "sortOrder": 0,
+      "parentTopicSlug": "skole"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "er-der-mange-udgifter-til-skole",
+      "sortOrder": 1,
+      "parentTopicSlug": "skole"
     },
     {
       "lifeStageSlug": "familieliv",
       "topicSlug": "barsel",
-      "sortOrder": 1
+      "sortOrder": 1,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvad-er-barsel",
+      "sortOrder": 0,
+      "parentTopicSlug": "barsel"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvor-meget-barsel-har-du-ret-til",
+      "sortOrder": 1,
+      "parentTopicSlug": "barsel"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "oeremaerket-barsel-og-fordeling-mellem-foraeldre",
+      "sortOrder": 2,
+      "parentTopicSlug": "barsel"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "barselsdagpenge-og-oekonomi",
+      "sortOrder": 3,
+      "parentTopicSlug": "barsel"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "overenskomst-og-individuelle-barselsaftaler",
+      "sortOrder": 4,
+      "parentTopicSlug": "barsel"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "saadan-planlaegger-du-din-barsel",
+      "sortOrder": 5,
+      "parentTopicSlug": "barsel"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "tjekliste-foer-barsel",
+      "sortOrder": 6,
+      "parentTopicSlug": "barsel"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "tilbage-paa-arbejde-efter-barsel",
+      "sortOrder": 7,
+      "parentTopicSlug": "barsel"
     },
     {
       "lifeStageSlug": "familieliv",
       "topicSlug": "oekonomi",
-      "sortOrder": 2
+      "sortOrder": 2,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "budget",
+      "sortOrder": 0,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvordan-laegger-du-et-budget",
+      "sortOrder": 0,
+      "parentTopicSlug": "budget"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvad-er-en-budgetkonto",
+      "sortOrder": 1,
+      "parentTopicSlug": "budget"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "faelles-oekonomi",
+      "sortOrder": 1,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "laan",
+      "sortOrder": 2,
+      "parentTopicSlug": "oekonomi"
     },
     {
       "lifeStageSlug": "familieliv",
       "topicSlug": "bolig",
-      "sortOrder": 3
+      "sortOrder": 3,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvornaar-er-det-tid-til-en-stoerre-bolig",
+      "sortOrder": 0,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvad-skal-man-overveje-inden-man-flytter",
+      "sortOrder": 1,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "huskoeb",
+      "sortOrder": 2,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "huslaan",
+      "sortOrder": 0,
+      "parentTopicSlug": "huskoeb"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "flytning",
+      "sortOrder": 3,
+      "parentTopicSlug": "bolig"
     },
     {
       "lifeStageSlug": "familieliv",
       "topicSlug": "forsikringer",
-      "sortOrder": 4
+      "sortOrder": 4,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "ulykkesforsikring",
+      "sortOrder": 0,
+      "parentTopicSlug": "forsikringer"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "indboforsikring",
+      "sortOrder": 1,
+      "parentTopicSlug": "forsikringer"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "husforsikring",
+      "sortOrder": 2,
+      "parentTopicSlug": "forsikringer"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "ansvarsforsikring",
+      "sortOrder": 3,
+      "parentTopicSlug": "forsikringer"
     },
     {
       "lifeStageSlug": "familieliv",
       "topicSlug": "transport",
-      "sortOrder": 5
+      "sortOrder": 5,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "bil",
+      "sortOrder": 0,
+      "parentTopicSlug": "transport"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "hvilke-udgifter-er-der-ved-en-bil",
+      "sortOrder": 0,
+      "parentTopicSlug": "bil"
+    },
+    {
+      "lifeStageSlug": "familieliv",
+      "topicSlug": "offentligt-transport",
+      "sortOrder": 1,
+      "parentTopicSlug": "transport"
     },
     {
       "lifeStageSlug": "parforhold-og-samliv",
       "topicSlug": "parforhold-og-samliv",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "hverdagen-som-par",
+      "sortOrder": 1,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "kommunikation-konflikter-og-graenser",
+      "sortOrder": 0,
+      "parentTopicSlug": "hverdagen-som-par"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "gift-eller-bare-samlevende-hvad-er-forskellen",
+      "sortOrder": 1,
+      "parentTopicSlug": "hverdagen-som-par"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "aegteskab-og-bryllup",
+      "sortOrder": 2,
+      "parentTopicSlug": "hverdagen-som-par"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "arv-testamente-og-pension",
+      "sortOrder": 3,
+      "parentTopicSlug": "hverdagen-som-par"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "naar-i-gaar-fra-hinanden",
+      "sortOrder": 4,
+      "parentTopicSlug": "hverdagen-som-par"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "hvis-i-har-boern-sammen-og-gaar-fra-hinanden",
+      "sortOrder": 0,
+      "parentTopicSlug": "naar-i-gaar-fra-hinanden"
     },
     {
       "lifeStageSlug": "parforhold-og-samliv",
       "topicSlug": "oekonomi",
-      "sortOrder": 1
+      "sortOrder": 2,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "faelles-oekonomi",
+      "sortOrder": 0,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "faelles-budget-og-konti",
+      "sortOrder": 1,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "faelles-laan-og-gaeld",
+      "sortOrder": 2,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "budget",
+      "sortOrder": 3,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "hvordan-laegger-du-et-budget",
+      "sortOrder": 0,
+      "parentTopicSlug": "budget"
     },
     {
       "lifeStageSlug": "parforhold-og-samliv",
       "topicSlug": "bolig",
-      "sortOrder": 2
+      "sortOrder": 3,
+      "parentTopicSlug": null
     },
     {
       "lifeStageSlug": "parforhold-og-samliv",
-      "topicSlug": "forsikringer",
-      "sortOrder": 3
+      "topicSlug": "flytte-sammen-for-foerste-gang",
+      "sortOrder": 0,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "hvem-ejer-hvad",
+      "sortOrder": 1,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "samlivskontrakt",
+      "sortOrder": 2,
+      "parentTopicSlug": "bolig"
     },
     {
       "lifeStageSlug": "parforhold-og-samliv",
       "topicSlug": "huskoeb",
-      "sortOrder": 4
+      "sortOrder": 3,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "huslaan",
+      "sortOrder": 0,
+      "parentTopicSlug": "huskoeb"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "lejekontrakt-og-udlejer",
+      "sortOrder": 4,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "boligstoette",
+      "sortOrder": 5,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "forsikringer",
+      "sortOrder": 4,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "forsikringer-som-par",
+      "sortOrder": 0,
+      "parentTopicSlug": "forsikringer"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "indboforsikring",
+      "sortOrder": 1,
+      "parentTopicSlug": "forsikringer"
+    },
+    {
+      "lifeStageSlug": "parforhold-og-samliv",
+      "topicSlug": "ulykkesforsikring",
+      "sortOrder": 2,
+      "parentTopicSlug": "forsikringer"
     },
     {
       "lifeStageSlug": "senior",
       "topicSlug": "pension",
-      "sortOrder": 0
+      "sortOrder": 0,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "hvornaar-skal-man-taenke-paa-pension",
+      "sortOrder": 0,
+      "parentTopicSlug": "pension"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "hvilke-former-for-pension-er-der",
+      "sortOrder": 1,
+      "parentTopicSlug": "pension"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "hvad-er-godt-at-vide-i-forhold-til-pensionen",
+      "sortOrder": 2,
+      "parentTopicSlug": "pension"
     },
     {
       "lifeStageSlug": "senior",
       "topicSlug": "oekonomi",
-      "sortOrder": 1
+      "sortOrder": 1,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "budget",
+      "sortOrder": 0,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "hvordan-laegger-du-et-budget",
+      "sortOrder": 0,
+      "parentTopicSlug": "budget"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "hvad-er-en-budgetkonto",
+      "sortOrder": 1,
+      "parentTopicSlug": "budget"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "investering",
+      "sortOrder": 1,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "hvordan-investerer-man",
+      "sortOrder": 0,
+      "parentTopicSlug": "investering"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "risikoen-ved-investering",
+      "sortOrder": 1,
+      "parentTopicSlug": "investering"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "bank",
+      "sortOrder": 2,
+      "parentTopicSlug": "oekonomi"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "hvordan-ved-man-hvilken-bank-man-skal-vaelge",
+      "sortOrder": 0,
+      "parentTopicSlug": "bank"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "laan",
+      "sortOrder": 3,
+      "parentTopicSlug": "oekonomi"
     },
     {
       "lifeStageSlug": "senior",
       "topicSlug": "bolig",
-      "sortOrder": 2
+      "sortOrder": 2,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "vedligeholdelse-af-boligen",
+      "sortOrder": 0,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "boligstoette",
+      "sortOrder": 1,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "huskoeb",
+      "sortOrder": 2,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "huslaan",
+      "sortOrder": 0,
+      "parentTopicSlug": "huskoeb"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "flytning",
+      "sortOrder": 3,
+      "parentTopicSlug": "bolig"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "energi-og-stroem",
+      "sortOrder": 4,
+      "parentTopicSlug": "bolig"
     },
     {
       "lifeStageSlug": "senior",
       "topicSlug": "forsikringer",
-      "sortOrder": 3
+      "sortOrder": 3,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "indboforsikring",
+      "sortOrder": 0,
+      "parentTopicSlug": "forsikringer"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "ulykkesforsikring",
+      "sortOrder": 1,
+      "parentTopicSlug": "forsikringer"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "husforsikring",
+      "sortOrder": 2,
+      "parentTopicSlug": "forsikringer"
     },
     {
       "lifeStageSlug": "senior",
       "topicSlug": "rejser-udland",
-      "sortOrder": 4
+      "sortOrder": 4,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "pas-og-visum",
+      "sortOrder": 0,
+      "parentTopicSlug": "rejser-udland"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "det-blaa-sygesikringskort",
+      "sortOrder": 1,
+      "parentTopicSlug": "rejser-udland"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "medicin-og-vaccinationer",
+      "sortOrder": 2,
+      "parentTopicSlug": "rejser-udland"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "rejseforsikring",
+      "sortOrder": 3,
+      "parentTopicSlug": "rejser-udland"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "tjekliste-inden-du-rejser",
+      "sortOrder": 4,
+      "parentTopicSlug": "rejser-udland"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "pakkeliste",
+      "sortOrder": 5,
+      "parentTopicSlug": "rejser-udland"
     },
     {
       "lifeStageSlug": "senior",
       "topicSlug": "transport",
-      "sortOrder": 5
+      "sortOrder": 5,
+      "parentTopicSlug": null
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "offentligt-transport",
+      "sortOrder": 0,
+      "parentTopicSlug": "transport"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "bil",
+      "sortOrder": 1,
+      "parentTopicSlug": "transport"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "hvilke-udgifter-er-der-ved-en-bil",
+      "sortOrder": 0,
+      "parentTopicSlug": "bil"
+    },
+    {
+      "lifeStageSlug": "senior",
+      "topicSlug": "hvordan-vedligeholder-jeg-en-bil",
+      "sortOrder": 1,
+      "parentTopicSlug": "bil"
     }
   ],
   "contents": [
