@@ -1,0 +1,93 @@
+<script setup>
+import { ref } from 'vue'
+
+defineProps({
+  topic: {
+    type: Object,
+    required: true,
+  },
+
+  level: {
+    type: Number,
+    default: 0,
+  },
+})
+
+const isOpen = ref(false)
+
+function toggleTopic() {
+  isOpen.value = !isOpen.value
+}
+</script>
+
+<template>
+  <section
+    class="topic-accordion"
+    :class="{ 'topic-accordion--nested': level > 0 }"
+  >
+    <button
+      type="button"
+      class="topic-accordion__button"
+      :aria-expanded="isOpen"
+      @click="toggleTopic"
+    >
+      <span>{{ topic.title }}</span>
+
+      <span
+        class="topic-accordion__arrow"
+        :class="{ 'topic-accordion__arrow--open': isOpen }"
+        aria-hidden="true"
+      >
+        <img src="../assets/Vector.svg" alt="">
+      </span>
+    </button>
+
+    <div
+      v-if="isOpen"
+      class="topic-accordion__content"
+    >
+      <p v-if="topic.description">
+        {{ topic.description }}
+      </p>
+
+      <article
+        v-for="content in topic.contents || []"
+        :key="content.id"
+        class="topic-accordion__article"
+      >
+        <h3>{{ content.title }}</h3>
+
+        <p v-if="content.description">
+          {{ content.description }}
+        </p>
+
+        <div class="topic-accordion__body">
+          {{ content.body }}
+        </div>
+      </article>
+
+      <div
+        v-if="topic.children?.length"
+        class="topic-accordion__children"
+      >
+        <TopicAccordion
+          v-for="child in topic.children"
+          :key="child.id"
+          :topic="child"
+          :level="level + 1"
+        />
+      </div>
+
+      <p
+        v-if="
+          !topic.description &&
+          !topic.contents?.length &&
+          !topic.children?.length
+        "
+        class="topic-accordion__empty"
+      >
+        Der er endnu ikke tilføjet information til dette emne.
+      </p>
+    </div>
+  </section>
+</template>

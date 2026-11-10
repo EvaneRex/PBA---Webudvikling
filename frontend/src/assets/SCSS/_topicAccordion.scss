@@ -1,0 +1,128 @@
+@use './variables' as *;
+
+.life-stage {
+  &__subtopics {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+  }
+}
+
+.topic-accordion {
+  overflow: hidden;
+  border: 1px solid $bg;
+  border-radius: $br10;
+
+  &__button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    padding: 12px 18px;
+
+    border: none;
+    background-color: $secondary;
+    color: $white;
+
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $primary;
+    }
+  }
+
+  &__arrow {
+    color: $cta;
+    font-size: 24px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+
+    &--open {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__panel {
+    padding: 20px;
+    background-color: $white;
+    color: $primary;
+  }
+
+  &__description {
+    margin: 0 0 15px;
+    line-height: 1.6;
+  }
+
+  &__article {
+    padding: 15px 0;
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    p {
+      line-height: 1.7;
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid $bg;
+    }
+  }
+
+  &__text {
+    white-space: pre-line;
+  }
+
+  &__children {
+    display: grid;
+    gap: 10px;
+
+    margin-top: 16px;
+    padding-left: 20px;
+
+    border-left: 2px solid $cta;
+  }
+  &--nested {
+
+    border-radius: 10px;
+    overflow: hidden;
+
+    > .topic-accordion__button {
+      background-color: #456c72;
+
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 500;
+
+      padding: 14px 20px;
+    }
+
+     &__body {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+}
+
+  
+}
+
+@media only screen and (max-width: 600px) {
+  .topic-accordion {
+    &__button {
+      padding: 12px;
+      font-size: 15px;
+    }
+
+    &__panel {
+      padding: 15px;
+    }
+  }
+}
