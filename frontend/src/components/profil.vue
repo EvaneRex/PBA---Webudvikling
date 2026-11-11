@@ -4,12 +4,13 @@ import { ref, watch } from 'vue'
 import RedigerProfilModal from './redigerProfilModal.vue'
 import SletKontoModal from './sletKontoModal.vue'
 
-const emit = defineEmits(['life-stages-updated'])
+const emit = defineEmits(['life-stages-updated', 'profile-updated'])
 const showEditModal = ref(false)
 const showDeleteModal = ref(false)
 const selectedLifeStages = ref([])
 const isSaving = ref(false)
 const saveError = ref('')
+const profileMessage = ref('')
 
 const props = defineProps({
   user: {
@@ -63,6 +64,19 @@ async function saveLifeStages() {
   } finally {
     isSaving.value = false
   }
+}
+
+let profileMessageTimeout
+
+function handleProfileUpdated() {
+  profileMessage.value = 'Dine oplysninger er opdateret'
+  emit('profile-updated')
+
+  clearTimeout(profileMessageTimeout)
+
+  profileMessageTimeout = setTimeout(() => {
+    profileMessage.value = ''
+  }, 3000)
 }
 </script>
 
@@ -127,6 +141,9 @@ async function saveLifeStages() {
         <h3>Konto oplysninger</h3>
         <p>Navn: {{ props.user?.name || 'Ikke indlæst' }}</p>
         <p>E-mail: {{ props.user?.email || 'Ikke indlæst' }}</p>
+        <p v-if="profileMessage" class="successMessage">
+          {{ profileMessage }}
+        </p>
         <button type="button" @click="showEditModal = true">Ret oplysninger</button>
       </div>
       <div>
@@ -136,8 +153,17 @@ async function saveLifeStages() {
       </div>
     </div>
 
-    <RedigerProfilModal v-if="showEditModal" :user="props.user" @close="showEditModal = false" />
+    <RedigerProfilModal
+      v-if="showEditModal"
+      :user="props.user"
+      @close="showEditModal = false"
+      @profile-updated="handleProfileUpdated"
+    />
 
-    <SletKontoModal v-if="showDeleteModal" @close="showDeleteModal = false" />
+    <SletKontoModal
+      v-if="showDeleteModal"
+      @close="showDeleteModal = false"
+      @account-deleted="handleAccountDeleted"
+    />
   </section>
 </template>

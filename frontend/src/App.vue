@@ -97,6 +97,19 @@ function closeModals() {
   showLogin.value = false
   showRegister.value = false
 }
+
+async function handleProfileUpdated() {
+  await checkLogin()
+}
+
+function handleAccountDeleted() {
+  isLoggedIn.value = false
+  currentUser.value = null
+  selectedLifeStages.value = []
+
+  window.alert('Din konto er blevet slettet.')
+  router.push('/dashboard')
+}
 </script>
 
 <template>
@@ -110,10 +123,12 @@ function closeModals() {
   />
   <main>
     <RouterView v-slot="{ Component, route }">
-      <!--Opdatere dashboardet, når livsfaserne ændres inde på profil-->
+      <!--Opdatere dashboardet, når der laves ændringer inde på profil siden-->
       <component
         :is="Component"
         @life-stages-updated="checkLogin"
+        @profile-updated="handleProfileUpdated"
+        @account-deleted="handleAccountDeleted"
         v-bind="
           route.name === 'dashboard'
             ? {

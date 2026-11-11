@@ -16,6 +16,7 @@ import {
 
 const router = Router();
 
+// Når en bruger opretter en profil
 router.post(
   "/users",
   registerRatelimit,
@@ -58,6 +59,7 @@ router.post(
   },
 );
 
+// Login
 router.post("/login", loginRatelimit, validateLogin, async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -102,6 +104,7 @@ router.post("/login", loginRatelimit, validateLogin, async (req, res, next) => {
   }
 });
 
+// Henter brugeroplysninger
 router.get("/me", requireAuth, async (req, res, next) => {
   try {
     const user = await prisma.user.findUnique({
@@ -147,6 +150,7 @@ router.get("/me", requireAuth, async (req, res, next) => {
   }
 });
 
+// Når brugeren logger ud
 router.post("/logout", async (req, res, next) => {
   try {
     const token = req.cookies?.[SESSION_COOKIE_NAME];
@@ -169,6 +173,7 @@ router.post("/logout", async (req, res, next) => {
   }
 });
 
+// Når livsfaserene opdateres af brugeren under 'min profil'
 router.put("/me/life-stages", requireAuth, async (req, res, next) => {
   try {
     const { lifeStages } = req.body;
@@ -217,6 +222,127 @@ router.put("/me/life-stages", requireAuth, async (req, res, next) => {
 
     res.json({
       message: "Livsfaser gemt",
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Når brugerne opdatere oplysninger som navn/email/adgangskode
+router.put("/me", requireAuth, async (req, res, next) => {
+  try {
+    const { name, email, currentPassword, newPassword } = req.body;
+
+    const trimmedName = typeof name === "string" ? name.trim() : "";
+    const normalizedEmail =
+      typeof email === "string" ? email.trim().toLowerCase() : "";
+
+    const nameRegex = /^[\p{L}\p{M} .'-]+$/u;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const passwordRegex =
+      /^(?=.*[a-zæøå])(?=.*[A-ZÆØÅ])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/;
+
+    if (
+      trimmedName.length < 2 ||
+      trimmedName.length > 100 ||
+      !nameRegex.test(trimmedName) ||
+      !emailRegex.test(normalizedEmail)
+    ) {
+      return res.status(400).json({
+        message: "Navn eller email er ugyldig",
+      });
+    }
+
+    if (newPassword && !passwordRegex.test(newPassword)) {
+      return res.status(400).json({
+        message:
+          "Adgangskoden skal have mindst 8 tegn, stort og lille bogstav, et tal og et specialtegn.",
+      });
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { id: req.user.id },
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        message: "Profilen kunne ikke opdateres",
+      });
+    }
+
+    const emailChanged = normalizedEmail !== user.email;
+    const passwordChanged = Boolean(newPassword);
+
+    if ((emailChanged || passwordChanged) && !currentPassword) {
+      return res.status(400).json({
+        message: "Indtast din nuværende adgangskode",
+      });
+    }
+
+    if (emailChanged || passwordChanged) {
+      const currentPasswordIsValid = await verifyPassword(
+        user.passwordHash,
+        currentPassword,
+      );
+
+      if (!currentPasswordIsValid) {
+        return res.status(400).json({
+          message: "Den nuværende adgangskode er forkert, prøv igen",
+        });
+      }
+    }
+
+    const updatedUser = await prisma.user.update({
+      where: { id: req.user.id },
+      data: {
+        name: trimmedName,
+        email: normalizedEmail,
+        ...(newPassword && {
+          passwordHash: await hashPassword(newPassword),
+        }),
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+      },
+    });
+
+    res.json(updatedUser);
+  } catch (error) {
+    if (error.code === "P2002") {
+      return res.status(400).json({
+        message: "Profilen kunne ikke opdateres",
+      });
+    }
+
+    next(error);
+  }
+});
+
+// Når brugeren sletter sin konto
+router.delete("/me", requireAuth, async (req, res, next) => {
+  try {
+    const { password } = req.body;
+
+    const user = await prisma.user.findUnique({
+      where: { id: req.user.id },
+    });
+
+    if (!user || !(await verifyPassword(user.passwordHash, password))) {
+      return res.status(400).json({
+        message: "Forkert adgangskode",
+      });
+    }
+
+    await prisma.user.delete({
+      where: { id: req.user.id },
+    });
+
+    res.clearCookie(SESSION_COOKIE_NAME, sessionCookieOptions);
+
+    res.json({
+      message: "Kontoen er slettet",
     });
   } catch (error) {
     next(error);
