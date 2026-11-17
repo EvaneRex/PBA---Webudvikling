@@ -46,7 +46,7 @@ async function deleteAccount() {
 <template>
   <div class="modal-overlay" @click="emit('close')"></div>
   <dialog open class="modal slet">
-    <button type="button" aria-label="Luk" @click="emit('close')">
+    <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
       <img :src="closeIcon" alt="" />
     </button>
 
@@ -55,7 +55,7 @@ async function deleteAccount() {
     <p>Kontoen slettes permanent og kan ikke genskabes.</p>
 
     <form @submit.prevent="deleteAccount">
-      <label for="delete-password">Adgangskode</label>
+      <label for="delete-password">Indtast din adgangskode</label>
       <input
         id="delete-password"
         v-model="password"
@@ -68,9 +68,10 @@ async function deleteAccount() {
         {{ errorMessage }}
       </p>
 
-      <button type="button" @click="emit('close')">Annuller</button>
-
-      <button type="submit">Slet konto</button>
+      <div class="sletAnullerKnap">
+        <button type="submit">Slet konto</button>
+        <button type="button" @click="emit('close')">Annuller</button>
+      </div>
     </form>
   </dialog>
 </template>

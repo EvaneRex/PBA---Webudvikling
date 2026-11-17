@@ -71,7 +71,7 @@ async function updateProfile() {
   <div class="modal-overlay" @click="emit('close')"></div>
 
   <dialog open class="modal opdater">
-    <button type="button" aria-label="Luk" @click="emit('close')">
+    <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
       <img :src="closeIcon" alt="" />
     </button>
 

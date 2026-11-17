@@ -160,6 +160,10 @@
     display: flex;
     flex-direction: column;
 
+    label {
+      margin-bottom: 5px;
+    }
+
     input {
       padding: 10px;
       border-radius: $br10;
@@ -169,6 +173,42 @@
 
     .errorMessage {
       color: $cta;
+    }
+
+    button {
+      border: none;
+      border-radius: $br10;
+      padding: 10px 0;
+      font-weight: bold;
+      color: $white;
+      background-color: $cta;
+
+      &:hover {
+        background-color: $ctaHover;
+      }
+    }
+  }
+}
+.sletAnullerKnap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 10px;
+
+  button {
+    margin: 0;
+  }
+}
+.slet {
+  form {
+    button:first-of-type {
+      background-color: $primary;
+      color: $white;
+
+      &:hover {
+        background-color: $bg;
+        color: $primary;
+      }
     }
   }
 }
@@ -183,6 +223,9 @@
 @media only screen and (min-width: 900px) {
   .modal {
     width: 40vw;
+  }
+  .sletAnullerKnap {
+    grid-template-columns: 1fr 1fr;
   }
 }
 

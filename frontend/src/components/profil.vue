@@ -3,12 +3,10 @@ import { API_BASE_URL } from '@/api.js'
 import { ref, watch } from 'vue'
 import RedigerProfilModal from './redigerProfilModal.vue'
 import SletKontoModal from './sletKontoModal.vue'
+import binIcon from '../assets/bin.svg'
+import editIcon from '../assets/edit.svg'
 
-const emit = defineEmits([
-  'life-stages-updated',
-  'profile-updated',
-  'account-deleted',
-])
+const emit = defineEmits(['life-stages-updated', 'profile-updated', 'account-deleted'])
 const showEditModal = ref(false)
 const showDeleteModal = ref(false)
 const selectedLifeStages = ref([])
@@ -153,12 +151,18 @@ function handleAccountDeleted() {
         <p v-if="profileMessage" class="successMessage">
           {{ profileMessage }}
         </p>
-        <button type="button" @click="showEditModal = true">Ret oplysninger</button>
+        <button type="button" @click="showEditModal = true">
+          <span class="button-icon edit-icon" aria-hidden="true"></span>
+          Ret oplysninger
+        </button>
       </div>
       <div>
         <h3>Slet konto</h3>
         <p>Kontoen slettes permanent og kan ikke genskabes, hvis du senere fortryder</p>
-        <button type="button" @click="showDeleteModal = true">Slet konto</button>
+        <button type="button" @click="showDeleteModal = true">
+          <span class="button-icon bin-icon" aria-hidden="true"></span>
+          Slet konto
+        </button>
       </div>
     </div>
 

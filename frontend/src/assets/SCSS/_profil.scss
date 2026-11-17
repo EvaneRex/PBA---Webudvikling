@@ -86,7 +86,33 @@
       }
     }
   }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    .button-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      background-color: currentColor;
+
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+    }
+
+    .edit-icon {
+      mask-image: url('../edit.svg');
+    }
+
+    .bin-icon {
+      mask-image: url('../bin.svg');
+    }
+  }
 }
+
 @media only screen and (min-width: 900px) {
   .profil {
     .livsfaserOpret {
