@@ -188,9 +188,7 @@ router.put("/me/life-stages", requireAuth, async (req, res, next) => {
       lifeStages.length > 10 ||
       !lifeStages.every(
         (slug) =>
-          typeof slug === "string" &&
-          slug.length > 0 &&
-          slug.length <= 100,
+          typeof slug === "string" && slug.length > 0 && slug.length <= 100,
       )
     ) {
       return res.status(400).json({
