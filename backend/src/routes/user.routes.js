@@ -321,6 +321,23 @@ router.put("/me", requireAuth, async (req, res, next) => {
       },
     });
 
+    if (passwordChanged) {
+      const currentSessionToken = req.cookies?.[SESSION_COOKIE_NAME];
+
+      if (!isValidSessionToken(currentSessionToken)) {
+        throw new Error("Den aktuelle session er ugyldig");
+      }
+
+      await prisma.session.deleteMany({
+        where: {
+          userId: req.user.id,
+          tokenHash: {
+            not: hashSessionToken(currentSessionToken),
+          },
+        },
+      });
+    }
+
     res.json(updatedUser);
   } catch (error) {
     if (error.code === "P2002") {
