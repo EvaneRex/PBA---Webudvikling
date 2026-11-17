@@ -185,7 +185,11 @@ router.put("/me/life-stages", requireAuth, async (req, res, next) => {
 
     if (
       !Array.isArray(lifeStages) ||
-      !lifeStages.every((slug) => typeof slug === "string")
+      lifeStages.length > 10 ||
+      !lifeStages.every(
+        (slug) =>
+          typeof slug === "string" && slug.length > 0 && slug.length <= 100,
+      )
     ) {
       return res.status(400).json({
         message: "Ugyldige livsfaser",
@@ -248,13 +252,17 @@ router.put("/me", requireAuth, async (req, res, next) => {
       /^(?=.*[a-zæøå])(?=.*[A-ZÆØÅ])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/;
 
     if (
-      trimmedName.length < 2 ||
-      trimmedName.length > 100 ||
-      !nameRegex.test(trimmedName) ||
-      !emailRegex.test(normalizedEmail)
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      (currentPassword !== undefined && typeof currentPassword !== "string") ||
+      (newPassword !== undefined && typeof newPassword !== "string") ||
+      name.length > 100 ||
+      email.length > 254 ||
+      currentPassword?.length > 200 ||
+      newPassword?.length > 200
     ) {
       return res.status(400).json({
-        message: "Navn eller email er ugyldig",
+        message: "Profiloplysningerne er ugyldige",
       });
     }
 
@@ -313,6 +321,23 @@ router.put("/me", requireAuth, async (req, res, next) => {
       },
     });
 
+    if (passwordChanged) {
+      const currentSessionToken = req.cookies?.[SESSION_COOKIE_NAME];
+
+      if (!isValidSessionToken(currentSessionToken)) {
+        throw new Error("Den aktuelle session er ugyldig");
+      }
+
+      await prisma.session.deleteMany({
+        where: {
+          userId: req.user.id,
+          tokenHash: {
+            not: hashSessionToken(currentSessionToken),
+          },
+        },
+      });
+    }
+
     res.json(updatedUser);
   } catch (error) {
     if (error.code === "P2002") {
@@ -329,6 +354,16 @@ router.put("/me", requireAuth, async (req, res, next) => {
 router.delete("/me", requireAuth, async (req, res, next) => {
   try {
     const { password } = req.body;
+
+    if (
+      typeof password !== "string" ||
+      password.length === 0 ||
+      password.length > 200
+    ) {
+      return res.status(400).json({
+        message: "Adgangskoden skal udfyldes korrekt",
+      });
+    }
 
     const user = await prisma.user.findUnique({
       where: { id: req.user.id },

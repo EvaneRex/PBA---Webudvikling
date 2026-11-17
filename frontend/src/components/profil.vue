@@ -4,7 +4,11 @@ import { ref, watch } from 'vue'
 import RedigerProfilModal from './redigerProfilModal.vue'
 import SletKontoModal from './sletKontoModal.vue'
 
-const emit = defineEmits(['life-stages-updated', 'profile-updated'])
+const emit = defineEmits([
+  'life-stages-updated',
+  'profile-updated',
+  'account-deleted',
+])
 const showEditModal = ref(false)
 const showDeleteModal = ref(false)
 const selectedLifeStages = ref([])
@@ -77,6 +81,11 @@ function handleProfileUpdated() {
   profileMessageTimeout = setTimeout(() => {
     profileMessage.value = ''
   }, 3000)
+}
+
+function handleAccountDeleted() {
+  showDeleteModal.value = false
+  emit('account-deleted')
 }
 </script>
 
