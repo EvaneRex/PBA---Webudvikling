@@ -70,8 +70,17 @@ router.post("/login", loginRatelimit, validateLogin, async (req, res, next) => {
       },
     });
 
+    const verificationStartedAt = performance.now();
+
     const passwordIsValid =
       user && (await verifyPassword(user.passwordHash, password));
+
+    const verificationTime = performance.now() - verificationStartedAt;
+
+    console.log({
+      verificationTime: `${verificationTime.toFixed(2)} ms`,
+      userExists: Boolean(user),
+    });
 
     if (!passwordIsValid) {
       return res.status(401).json({
