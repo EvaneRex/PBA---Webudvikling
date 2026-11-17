@@ -45,7 +45,7 @@ async function deleteAccount() {
 
 <template>
   <div class="modal-overlay" @click="emit('close')"></div>
-  <dialog open class="modal">
+  <dialog open class="modal slet">
     <button type="button" aria-label="Luk" @click="emit('close')">
       <img :src="closeIcon" alt="" />
     </button>

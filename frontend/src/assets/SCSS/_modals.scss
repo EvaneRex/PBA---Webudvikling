@@ -154,6 +154,24 @@
   }
 }
 
+.slet,
+.opdater {
+  form {
+    display: flex;
+    flex-direction: column;
+
+    input {
+      padding: 10px;
+      border-radius: $br10;
+      margin-bottom: 15px;
+      border: solid $primary 1px;
+    }
+
+    .errorMessage {
+      color: $cta;
+    }
+  }
+}
 .modal-overlay {
   position: fixed;
   inset: 0;
