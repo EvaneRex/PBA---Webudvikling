@@ -15,7 +15,14 @@ const validateRegistration = (req, res, next) => {
     typeof password !== "string" ||
     !passwordRegex.test(password) ||
     !Array.isArray(lifeStages) ||
-    lifeStages.length === 0
+    lifeStages.length === 0 ||
+    lifeStages.length > 10 ||
+    !lifeStages.every(
+      (slug) =>
+        typeof slug === "string" &&
+        slug.length > 0 &&
+        slug.length <= 100,
+    )
   ) {
     return res.status(400).json({
       message:
