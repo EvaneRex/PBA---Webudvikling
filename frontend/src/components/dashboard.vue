@@ -1,6 +1,7 @@
 <script setup>
 import { API_BASE_URL } from '@/api.js'
 import { ref, computed, onMounted } from 'vue'
+import { lifeStageIcons } from '@/utils/icons.js'
 
 const props = defineProps({
   isLoggedIn: {
@@ -102,11 +103,20 @@ onMounted(fetchLifeStages)
           class="life-stage-card"
         >
           <div class="life-stage-card-header">
-            <h2>
+            <div>
+             <img
+                v-if="lifeStageIcons[lifeStage.slug]"
+                :src="lifeStageIcons[lifeStage.slug]"
+                alt=""
+                class="life-stage-card-icon"
+              />
+              
+               <h2>
               {{ lifeStage.title }}
             </h2>
 
             <span class="life-stage-arrow" aria-hidden="true"> ↗ </span>
+            </div>
           </div>
 
           <p>

@@ -388,6 +388,37 @@
     &:hover {
       background-color: $bg;
     }
+    &__category-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      min-width: 0;
+    }
+
+    // KATEGORI-IKON
+    &__category-icon {
+      display: block;
+
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+
+      object-fit: contain;
+    }
+
+    // OVERSKRIFT I ÅBEN KATEGORI
+    &__details-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      margin-bottom: 20px;
+
+      h3 {
+        margin: 0;
+      }
+    }
   }
 
   // KATEGORIENS INDHOLD

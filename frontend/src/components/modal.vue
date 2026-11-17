@@ -3,6 +3,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { API_BASE_URL } from '@/api.js'
 import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
 import arrowIcon from '../assets/Vector.svg'
+import { categoryIcons } from '@/utils/icons.js'
 
 // Emnerne skal senere komme fra backend
 const props = defineProps({
@@ -445,7 +446,18 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
             class="search-modal__topic"
             @click="selectTopic(topic)"
           >
-            <span>{{ topic.title }}</span>
+            <span class="search-modal__category-label">
+
+              <img
+                v-if="categoryIcons[topic.slug]"
+                :src="categoryIcons[topic.slug]"
+                alt=""
+                class="search-modal__category-icon"
+              />
+
+              <span>{{ topic.title }}</span>
+
+            </span>
 
             <span
               class="search-modal__arrow"
@@ -478,7 +490,18 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
     </section>
     <section v-else class="search-modal__details">
 
-      <h3>{{ currentTopic.title }}</h3>
+      <div class="search-modal__details-heading">
+
+        <img
+          v-if="categoryIcons[currentTopic.slug]"
+          :src="categoryIcons[currentTopic.slug]"
+          alt=""
+          class="search-modal__category-icon"
+        />
+
+        <h3>{{ currentTopic.title }}</h3>
+
+      </div>
 
       <p v-if="currentTopic.description">
         {{ currentTopic.description }}
