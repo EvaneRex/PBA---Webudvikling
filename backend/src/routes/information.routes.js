@@ -279,6 +279,7 @@ router.get("/contents", async (req, res, next) => {
             OR: [
               { title: { contains: q, mode: "insensitive" } },
               { description: { contains: q, mode: "insensitive" } },
+              { body: {contains: q, mode: "insensitive"}},
             ],
           }
         : {}),

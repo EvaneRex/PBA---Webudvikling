@@ -15,6 +15,39 @@ const showLogin = ref(false)
 const showRegister = ref(false)
 const showSearch = ref(false)
 const topics = ref([])
+const categorySlugs = [
+  'barsel',
+  'oekonomi',
+  'bolig',
+  'boern',
+  'forsikringer',
+  'kaeledyr',
+  'rejser-udland',
+  'transport',
+]
+
+async function loadTopics() {
+  try{
+    const response = await fetch(`${API_BASE_URL}/api/topics`)
+
+    if (!response.ok) {
+      throw new error('Kunne ikke hente kategorier')
+    }
+
+    const result = await response.json()
+
+    const topicBySlug = new Map(
+      result.data.map((topic) => [topic.slug, topic])
+    )
+
+    topics.value = categorySlugs
+      .map((slug) => topicBySlug.get(slug))
+      .filter(Boolean)
+  } catch (error) {
+    console.error('Fejl ved hentning af kategorier:', error)
+  }
+
+}
 const bookmarks = ref([])
 
 async function checkLogin() {
@@ -41,6 +74,7 @@ async function checkLogin() {
 }
 onMounted(() => {
   checkLogin()
+  loadTopics()
 })
 
 function handleShowPage(page) {

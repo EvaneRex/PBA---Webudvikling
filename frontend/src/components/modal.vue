@@ -1,5 +1,8 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
+import { API_BASE_URL } from '@/api.js'
+import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
+import arrowIcon from '../assets/Vector.svg'
 
 // Emnerne skal senere komme fra backend
 const props = defineProps({
@@ -17,6 +20,26 @@ const emit = defineEmits([
 const modal = ref(null)
 const searchInput = ref(null)
 const searchQuery = ref('')
+const searchResults = ref([])
+const searchLoading = ref(false)
+const searchError = ref('')
+const topicHistory = ref([])
+const expandedArticle = ref(null)
+const expandedSubtopic = ref(null)
+const subtopicArticles = ref([])
+const loadingSubtopic = ref(false)
+const subtopicError = ref('')
+
+let subtopicRequest = 0
+
+
+const loadingTopic = ref(false)
+const loadingArticle = ref(false)
+const detailError = ref('')
+
+const currentTopic = computed(() => {
+  return topicHistory.value.at(-1) ?? null
+})
 
 // Filtrer emner efter brugerens søgning
 const filteredTopics = computed(() => {
@@ -42,10 +65,204 @@ function closeModal() {
 }
 
 
-function selectTopic(topic) {
-  emit('select-topic', topic)
-  closeModal()
+async function selectTopic(topic) {
+  loadingTopic.value = true
+  detailError.value = ''
+  expandedArticle.value = null
+  subtopicRequest++
+  expandedSubtopic.value = null
+  subtopicArticles.value = []
+
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/api/topics/${encodeURIComponent(topic.slug)}`
+    )
+
+    if (!response.ok) {
+      throw new Error('Kunne ikke hente emnet')
+    }
+
+    const result = await response.json()
+
+    topicHistory.value.push(result.data)
+
+  } catch (error) {
+    console.error(error)
+    detailError.value = error.message
+  } finally {
+    loadingTopic.value = false
+  }
 }
+
+function goBack() {
+  topicHistory.value.pop()
+  expandedArticle.value = null
+  subtopicRequest++
+  expandedSubtopic.value = null
+  subtopicArticles.value = []
+  detailError.value = ''
+}
+
+async function toggleArticle(content) {
+  if (expandedArticle.value?.id === content.id) {
+    expandedArticle.value = null
+    return
+  }
+
+  loadingArticle.value = true
+  detailError.value = ''
+
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/api/contents/${encodeURIComponent(content.slug)}`
+    )
+
+    if (!response.ok) {
+      throw new Error('Kunne ikke hente artiklen')
+    }
+
+    const result = await response.json()
+
+    expandedArticle.value = result.data
+
+  } catch (error) {
+    console.error(error)
+    detailError.value = error.message
+  } finally {
+    loadingArticle.value = false
+  }
+}
+
+function formatArticleBody(body) {
+  if (!body) return []
+
+  return body
+    .replace(/\s*•\s*/g, '\n• ')
+    .split(/\n+/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+}
+
+async function collectArticles(topic, visited = new Set()) {
+  if (visited.has(topic.slug)) return []
+
+  visited.add(topic.slug)
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/topics/${encodeURIComponent(topic.slug)}`
+  )
+
+  if (!response.ok) {
+    throw new Error('Kunne ikke hente underemnet')
+  }
+
+  const result = await response.json()
+  const data = result.data
+
+  const nestedArticles = await Promise.all(
+    (data.subtopics ?? []).map((child) =>
+      collectArticles(child, visited)
+    )
+  )
+
+  return [
+    ...(data.articles ?? []),
+    ...nestedArticles.flat(),
+  ]
+}
+
+async function toggleSubtopic(topic) {
+  if (expandedSubtopic.value?.id === topic.id) {
+    subtopicRequest++
+    expandedSubtopic.value = null
+    subtopicArticles.value = []
+    expandedArticle.value = null
+    return
+  }
+
+  const requestId = ++subtopicRequest
+
+  expandedSubtopic.value = topic
+  expandedArticle.value = null
+  subtopicArticles.value = []
+  subtopicError.value = ''
+  loadingSubtopic.value = true
+
+  try {
+    const articles = await collectArticles(topic)
+
+    if (requestId !== subtopicRequest) return
+
+    subtopicArticles.value = [
+      ...new Map(
+        articles.map((article) => [article.id, article])
+      ).values(),
+    ]
+
+    if (subtopicArticles.value.length === 1) {
+      await toggleArticle(subtopicArticles.value[0])
+    }
+  } catch (error) {
+    if (requestId === subtopicRequest) {
+      subtopicError.value = error.message
+    }
+  } finally {
+    if (requestId === subtopicRequest) {
+      loadingSubtopic.value = false
+    }
+  }
+}
+
+watch(searchQuery, (value, oldValue, onCleanup) => {
+  const query = value.trim()
+
+  searchResults.value = []
+  searchError.value = ''
+  searchLoading.value = Boolean(query)
+  expandedArticle.value = null
+
+  if (!query) {
+    return
+  }
+
+  const controller = new AbortController()
+
+  const timeout = setTimeout(async () => {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/contents?q=${encodeURIComponent(query)}`,
+        {
+          signal: controller.signal,
+        }
+      )
+
+      if (!response.ok) {
+        throw new Error('Kunne ikke gennemføre søgningen')
+      }
+
+      const result = await response.json()
+
+      if (!controller.signal.aborted) {
+        searchResults.value = result.data || []
+      }
+
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        console.error(error)
+        searchError.value = error.message
+      }
+    } finally {
+      if (!controller.signal.aborted) {
+        searchLoading.value = false
+      }
+    }
+  }, 300)
+
+  onCleanup(() => {
+    clearTimeout(timeout)
+    controller.abort()
+  })
+})
 </script>
 
 <template>
@@ -55,6 +272,15 @@ function selectTopic(topic) {
     aria-labelledby="search-modal-title"
     @close="emit('close')"
   >
+
+  <button
+        v-if="currentTopic"
+        type="button"
+        class="search-modal__back"
+        @click="goBack"
+      >
+        ← 
+      </button>
 
     <!-- HEADER -->
     <div class="search-modal__header">
@@ -82,6 +308,7 @@ function selectTopic(topic) {
 
     <!-- SØGEFELT -->
     <form
+    v-if="!currentTopic"
       class="search-modal__form"
       role="search"
       @submit.prevent
@@ -100,19 +327,111 @@ function selectTopic(topic) {
           placeholder="Søg efter information..."
           autocomplete="off"
         />
-
+        <img
+          :src="magnifyingGlassIcon"
+          alt=""
+          class="search-modal__input-icon"
+        />
       </div>
 
     </form>
 
-    <!-- EMNER -->
-    <section class="search-modal__topics">
+    <section v-if="!currentTopic" class="search-modal__topics">
 
-      <h3>Emner</h3>
+      <h3>{{ searchQuery.trim() ? 'Søgeresultater' : 'Se overemner' }}</h3>
+      <div
+        v-if="searchQuery.trim()"
+        class="search-modal__results"
+      >
+
+        <p v-if="searchLoading">
+          Søger efter information...
+        </p>
+
+        <p v-else-if="searchError" role="alert">
+          {{ searchError }}
+        </p>
+
+        <p v-else-if="searchResults.length === 0">
+          Ingen artikler matcher din søgning.
+        </p>
+
+        <div
+          v-for="content in searchResults"
+          :key="content.id"
+          class="search-modal__result-item"
+        >
+
+          <button
+            type="button"
+            class="search-modal__result"
+            :aria-expanded="expandedArticle?.id === content.id"
+            @click="toggleArticle(content)"
+          >
+            <span>{{ content.title }}</span>
+
+            <img
+            :src="arrowIcon"
+            alt=""
+            class="search-modal__chevron"
+            :class="{
+              'search-modal__chevron--open': expandedArticle?.id === content.id
+            }"
+          />
+          </button>
+
+          <!-- ARTIKELINDHOLD -->
+          <div
+            v-if="expandedArticle?.id === content.id"
+            class="search-modal__article-content"
+          >
+
+            <p v-if="expandedArticle.description">
+              {{ expandedArticle.description }}
+            </p>
+
+            <div class="search-modal__article-body">
+
+              <p
+                v-for="(paragraph, index) in formatArticleBody(expandedArticle.body)"
+                :key="index"
+                :class="{
+                  'search-modal__article-bullet': paragraph.startsWith('•')
+                }"
+              >
+                {{ paragraph }}
+              </p>
+
+            </div>
+
+            <div v-if="expandedArticle.sources?.length">
+              <h4>Kilder</h4>
+
+              <ul>
+                <li
+                  v-for="source in expandedArticle.sources"
+                  :key="source.url"
+                >
+                  <a
+                    :href="source.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ source.title || source.url }}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
 
       <!-- DYNAMISKE EMNER -->
       <ul
-        v-if="filteredTopics.length > 0"
+        v-if="!searchQuery.trim() && filteredTopics.length > 0"
         class="search-modal__topic-list"
       >
 
@@ -142,7 +461,7 @@ function selectTopic(topic) {
 
       <!-- INGEN EMNER INDLÆST -->
       <p
-        v-else-if="props.topics.length === 0"
+        v-else-if="!searchQuery.trim() && props.topics.length === 0"
         class="search-modal__empty"
       >
         Emnerne vises her, når de er hentet fra databasen.
@@ -153,7 +472,233 @@ function selectTopic(topic) {
         v-else
         class="search-modal__empty"
       >
-        Ingen emner matcher din søgning.
+        Ingen kategorier fundet.
+      </p>
+
+    </section>
+    <section v-else class="search-modal__details">
+
+      <h3>{{ currentTopic.title }}</h3>
+
+      <p v-if="currentTopic.description">
+        {{ currentTopic.description }}
+      </p>
+
+      <p v-if="detailError" role="alert">
+        {{ detailError }}
+      </p>
+
+      <p v-if="loadingTopic">
+        Henter underemne...
+      </p>
+
+      <!-- UNDEREMNER -->
+  <div class="search-modal__subtopics">
+
+    <div
+      v-for="subtopic in currentTopic.subtopics"
+      :key="subtopic.id"
+      class="search-modal__subtopic-item"
+    >
+
+      <button
+        type="button"
+        class="search-modal__subtopic"
+        :aria-expanded="expandedSubtopic?.id === subtopic.id"
+        @click="toggleSubtopic(subtopic)"
+      >
+        <span>{{ subtopic.title }}</span>
+
+        <img
+          :src="arrowIcon"
+          alt=""
+          class="search-modal__chevron"
+          :class="{
+            'search-modal__chevron--open':
+              expandedSubtopic?.id === subtopic.id
+          }"
+        />
+      </button>
+
+      <!-- FOLD UD -->
+      <div
+        v-if="expandedSubtopic?.id === subtopic.id"
+        class="search-modal__subtopic-content"
+      >
+
+        <p v-if="loadingSubtopic">
+          Henter information...
+        </p>
+
+        <p v-else-if="subtopicError" role="alert">
+          {{ subtopicError }}
+        </p>
+
+        <p v-else-if="subtopicArticles.length === 0">
+          Der er endnu ingen artikler under emnet.
+        </p>
+
+        <template v-else>
+
+          <div
+            v-for="content in subtopicArticles"
+            :key="content.id"
+          >
+
+            <button
+              v-if="subtopicArticles.length > 1"
+              type="button"
+              class="search-modal__article-toggle"
+              :aria-expanded="expandedArticle?.id === content.id"
+              @click="toggleArticle(content)"
+            >
+              <span>{{ content.title }}</span>
+
+              <img
+                :src="arrowIcon"
+                alt=""
+                class="search-modal__chevron"
+                :class="{
+                  'search-modal__chevron--open':
+                    expandedArticle?.id === content.id
+                }"
+              />
+            </button>
+
+            <div
+              v-if="expandedArticle?.id === content.id"
+              class="search-modal__article-content"
+            >
+              <div class="search-modal__article-body">
+
+                <p
+                  v-for="(paragraph, index) in formatArticleBody(expandedArticle.body)"
+                  :key="index"
+                  :class="{
+                    'search-modal__article-bullet': paragraph.startsWith('•')
+                  }"
+                >
+                  {{ paragraph }}
+                </p>
+
+              </div>
+
+              <div v-if="expandedArticle.sources?.length">
+                <h4>Kilder</h4>
+
+                <ul>
+                  <li
+                    v-for="source in expandedArticle.sources"
+                    :key="source.url"
+                  >
+                    <a
+                      :href="source.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {{ source.title || source.url }}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+        </template>
+
+      </div>
+
+    </div>
+
+  </div>
+
+      <!-- ARTIKLER -->
+      <div class="search-modal__articles">
+
+        <div
+          v-for="content in currentTopic.articles"
+          :key="content.id"
+          class="search-modal__article"
+        >
+
+          <button
+            type="button"
+            class="search-modal__article-toggle"
+            :aria-expanded="expandedArticle?.id === content.id"
+            :disabled="loadingArticle"
+            @click="toggleArticle(content)"
+          >
+            <span>{{ content.title }}</span>
+
+            <img
+              :src="arrowIcon"
+              alt=""
+              class="search-modal__chevron"
+              :class="{
+                'search-modal__chevron--open': expandedArticle?.id === content.id
+              }"
+            />
+          </button>
+
+          <!-- ARTIKELINDHOLD -->
+          <div
+            v-if="expandedArticle?.id === content.id"
+            class="search-modal__article-content"
+          >
+
+            <p v-if="expandedArticle.description">
+              {{ expandedArticle.description }}
+            </p>
+
+            <div class="search-modal__article-body">
+
+              <p
+                v-for="(paragraph, index) in formatArticleBody(expandedArticle.body)"
+                :key="index"
+                :class="{
+                  'search-modal__article-bullet': paragraph.startsWith('•')
+                }"
+              >
+                {{ paragraph }}
+              </p>
+
+            </div>
+
+            <div v-if="expandedArticle.sources?.length">
+
+              <h4>Kilder</h4>
+
+              <ul>
+                <li
+                  v-for="source in expandedArticle.sources"
+                  :key="source.url"
+                >
+                  <a
+                    :href="source.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ source.title }}
+                  </a>
+                </li>
+              </ul>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <p
+        v-if="
+          !currentTopic.subtopics?.length &&
+          !currentTopic.articles?.length
+        "
+      >
+        Der er endnu ikke information under dette emne.
       </p>
 
     </section>
