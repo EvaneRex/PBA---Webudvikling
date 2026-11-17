@@ -18,6 +18,7 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
+app.use(requireSameOrigin);
 
 // Ratelimiting til backend, login+opret profil har sine egne lidt strammere ratelimiting
 app.use(
@@ -31,7 +32,6 @@ app.use(
 );
 app.use("/api", informationRoutes);
 app.use("/api", userRoutes);
-app.use(requireSameOrigin);
 app.use((error, req, res, next) => {
   console.error(error);
 
