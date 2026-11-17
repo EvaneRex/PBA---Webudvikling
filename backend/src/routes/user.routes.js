@@ -70,10 +70,15 @@ router.post("/login", loginRatelimit, validateLogin, async (req, res, next) => {
       },
     });
 
+    const passwordHash = user?.passwordHash ?? process.env.DUMMY_PASSWORD_HASH; // Bruger en dummy hash hvis brugeren ikke findes, så adgangskode verifikationen stadig bliver kørt.
+
+    if (!passwordHash) {
+      throw new Error("Dummy hash mangler");
+    }
+
     const verificationStartedAt = performance.now();
 
-    const passwordIsValid =
-      user && (await verifyPassword(user.passwordHash, password));
+    const passwordIsValid = await verifyPassword(passwordHash, password);
 
     const verificationTime = performance.now() - verificationStartedAt;
 
@@ -82,7 +87,7 @@ router.post("/login", loginRatelimit, validateLogin, async (req, res, next) => {
       userExists: Boolean(user),
     });
 
-    if (!passwordIsValid) {
+    if (!user || !passwordIsValid) {
       return res.status(401).json({
         message: "Forkert email eller adgangskode",
       });
