@@ -57,15 +57,13 @@ function toggleTopic() {
           :key="content.id"
           class="topic-accordion__article"
         >
-          <h3>{{ content.title }}</h3>
+          <h3 v-if="content.title !== topic.title">
+            {{ content.title }}
+          </h3>
 
-          <p v-if="content.description">
-            {{ content.description }}
-          </p>
-
-          <div class="topic-accordion__body">
+          <p class="topic-accordion__body">
             {{ content.body }}
-          </div>
+          </p>
         </article>
 
         <div
