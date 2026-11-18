@@ -1,0 +1,69 @@
+import { Router } from "express";
+import { prisma } from "../lib/prisma.js";
+import { requireAuth, requireAdmin } from "../middleware/auth.middleware.js";
+
+const router = Router();
+
+router.get(
+  "/admin/users",
+  requireAuth,
+  requireAdmin,
+  async (req, res, next) => {
+    try {
+      const users = await prisma.user.findMany({
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          mustChangePassword: true,
+          createdAt: true,
+        },
+      });
+
+      res.json({ data: users });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+router.patch(
+  "/admin/users/:id/force-password-change",
+  requireAuth,
+  requireAdmin,
+  async (req, res, next) => {
+    try {
+      const user = await prisma.user.findUnique({
+        where: { id: req.params.id },
+        select: { role: true },
+      });
+
+      if (!user) {
+        return res.status(404).json({
+          message: "Brugeren blev ikke fundet",
+        });
+      }
+
+      if (user.role === "ADMIN") {
+        return res.status(403).json({
+          message: "Adgangskodeskift kan ikke kræves for administratorer",
+        });
+      }
+
+      await prisma.user.update({
+        where: { id: req.params.id },
+        data: { mustChangePassword: true },
+      });
+
+      res.json({
+        message: "Brugeren skal skifte adgangskode ved næste login",
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+export default router;

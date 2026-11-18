@@ -11,7 +11,6 @@ const props = defineProps({
   isLoggedIn: {
     type: Boolean,
     default: false,
-    
   },
 
   bookmarks: {
@@ -22,7 +21,7 @@ const props = defineProps({
   user: {
     type: Object,
     default: null,
-  }
+  },
 })
 
 const emit = defineEmits(['open-register', 'open-login', 'show-page', 'open-search', 'logout'])

@@ -46,3 +46,12 @@ export async function requireAuth(req, res, next) {
     next(error);
   }
 }
+
+export function requireAdmin(req, res, next) {
+  if (req.user.role !== "ADMIN") {
+    return res.status(403).json({
+      message: "Adgang nægtet",
+    });
+  }
+  next();
+}

@@ -4,6 +4,8 @@ import Dashboard from '../components/dashboard.vue'
 import Profil from '../components/profil.vue'
 import LifeStage from '../components/lifeStage.vue'
 import TvingAdganskodeSkift from '../components/tvingAdganskodeSkift.vue'
+import AdminDashboard from '../components/adminDashboard.vue'
+import Users from '../components/users.vue'
 
 const routes = [
   {
@@ -26,8 +28,18 @@ const routes = [
     component: LifeStage,
   },
   {
-    path: '/tving-adganskode-skift',
-    name: 'tvingAdganskodeSkift',
+    path: '/admin-dashboard',
+    name: 'adminDashboard',
+    component: AdminDashboard,
+  },
+  {
+    path: '/admin-dashboard/users',
+    name: 'adminUsers',
+    component: Users,
+  },
+  {
+    path: '/skift-adgangskode',
+    name: 'changePassword',
     component: TvingAdganskodeSkift,
   },
 ]

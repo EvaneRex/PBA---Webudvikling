@@ -5,6 +5,7 @@ import rateLimit from "express-rate-limit";
 import cookieParser from "cookie-parser";
 import informationRoutes from "./routes/information.routes.js";
 import userRoutes from "./routes/user.routes.js";
+import adminRoutes from "./routes/admin.routes.js";
 import { requireSameOrigin } from "./middleware/csrf.js";
 
 const app = express();
@@ -32,6 +33,7 @@ app.use(
 );
 app.use("/api", informationRoutes);
 app.use("/api", userRoutes);
+app.use("/api", adminRoutes);
 app.use((error, req, res, next) => {
   console.error(error);
 

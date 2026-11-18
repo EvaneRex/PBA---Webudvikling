@@ -21,7 +21,7 @@ async function changePassword() {
     return
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/me`, {
+  const response = await fetch(`${API_BASE_URL}/api/me/password`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',

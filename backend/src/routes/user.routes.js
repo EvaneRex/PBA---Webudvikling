@@ -13,6 +13,7 @@ import {
   hashSessionToken,
   isValidSessionToken,
 } from "../lib/session.js";
+import { formatName } from "../lib/formatName.js";
 
 const router = Router();
 
@@ -28,7 +29,7 @@ router.post(
 
       const user = await prisma.user.create({
         data: {
-          name: name.trim(),
+          name: formatName(name),
           email: email.trim().toLowerCase(),
           passwordHash,
           lifeStages: {
@@ -242,12 +243,103 @@ router.put("/me/life-stages", requireAuth, async (req, res, next) => {
   }
 });
 
+// Når brugeren ændrer sin adgangskode
+router.put("/me/password", requireAuth, async (req, res, next) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+
+    const passwordRegex =
+      /^(?=.*[a-zæøå])(?=.*[A-ZÆØÅ])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/;
+
+    if (
+      typeof currentPassword !== "string" ||
+      typeof newPassword !== "string" ||
+      currentPassword.length > 200 ||
+      newPassword.length > 200
+    ) {
+      return res.status(400).json({
+        message: "Adgangskodeoplysningerne er ugyldige",
+      });
+    }
+
+    if (!passwordRegex.test(newPassword)) {
+      return res.status(400).json({
+        message:
+          "Adgangskoden skal have mindst 8 tegn, stort og lille bogstav, et tal og et specialtegn.",
+      });
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { id: req.user.id },
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        message: "Brugeren blev ikke fundet",
+      });
+    }
+
+    const currentPasswordIsValid = await verifyPassword(
+      user.passwordHash,
+      currentPassword,
+    );
+
+    if (!currentPasswordIsValid) {
+      return res.status(400).json({
+        message: "Den nuværende adgangskode er forkert, prøv igen",
+      });
+    }
+
+    const isSamePassword = await verifyPassword(user.passwordHash, newPassword);
+
+    if (isSamePassword) {
+      return res.status(400).json({
+        message: "Adgangskoden har været anvendt tidligere, lav en ny",
+      });
+    }
+
+    const updatedUser = await prisma.user.update({
+      where: { id: req.user.id },
+      data: {
+        passwordHash: await hashPassword(newPassword),
+        mustChangePassword: false,
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        mustChangePassword: true,
+      },
+    });
+
+    const currentSessionToken = req.cookies?.[SESSION_COOKIE_NAME];
+
+    if (!isValidSessionToken(currentSessionToken)) {
+      throw new Error("Den aktuelle session er ugyldig");
+    }
+
+    await prisma.session.deleteMany({
+      where: {
+        userId: req.user.id,
+        tokenHash: {
+          not: hashSessionToken(currentSessionToken),
+        },
+      },
+    });
+
+    res.json(updatedUser);
+  } catch (error) {
+    next(error);
+  }
+});
+
 // Når brugerne opdatere oplysninger som navn/email/adgangskode
 router.put("/me", requireAuth, async (req, res, next) => {
   try {
     const { name, email, currentPassword, newPassword } = req.body;
 
-    const trimmedName = typeof name === "string" ? name.trim() : "";
+    const trimmedName = typeof name === "string" ? formatName(name) : "";
 
     if (trimmedName.length < 2) {
       return res.status(400).json({

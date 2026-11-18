@@ -1,6 +1,8 @@
+import { formatName } from "../lib/formatName.js";
+
 const validateRegistration = (req, res, next) => {
   const { name, email, password, lifeStages } = req.body;
-  const trimmedName = typeof name === "string" ? name.trim() : "";
+  const trimmedName = typeof name === "string" ? formatName(name) : "";
   const nameRegex = /^[\p{L}\p{M} .'-]+$/u;
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const passwordRegex =
@@ -19,9 +21,7 @@ const validateRegistration = (req, res, next) => {
     lifeStages.length > 10 ||
     !lifeStages.every(
       (slug) =>
-        typeof slug === "string" &&
-        slug.length > 0 &&
-        slug.length <= 100,
+        typeof slug === "string" && slug.length > 0 && slug.length <= 100,
     )
   ) {
     return res.status(400).json({

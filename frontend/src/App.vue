@@ -6,6 +6,7 @@ import Login from './components/login.vue'
 import OpretProfil from './components/opretProfil.vue'
 import Modal from './components/modal.vue'
 import { useRouter } from 'vue-router'
+import AdminSidebar from './components/adminSidebar.vue'
 
 const router = useRouter()
 const isLoggedIn = ref(false)
@@ -52,6 +53,7 @@ async function checkLogin() {
     })
 
     if (!response.ok) {
+      currentUser.value = null
       isLoggedIn.value = false
       selectedLifeStages.value = []
       return
@@ -61,10 +63,6 @@ async function checkLogin() {
     currentUser.value = user
     isLoggedIn.value = response.ok
     selectedLifeStages.value = user.lifeStages || []
-
-    if (user.mustChangePassword && router.currentRoute.value.name !== 'changePassword') {
-      router.push('/skift-adgangskode')
-    }
   } catch (error) {
     console.error('Kunne ikke kontrollere login:', error)
     isLoggedIn.value = false
@@ -84,6 +82,18 @@ function handleShowPage(page) {
   if (page === 'dashboard') {
     router.push('/dashboard')
   }
+
+  if (page === 'admin-users') {
+    router.push('/admin-dashboard/users')
+  }
+
+  if (page === 'admin-content') {
+    router.push('/admin-dashboard?section=content')
+  }
+
+  if (page === 'admin-dashboard') {
+    router.push('/admin-dashboard')
+  }
 }
 
 function handleUserCreated() {
@@ -101,8 +111,11 @@ function openRegister() {
 
 async function handleLoginSuccess() {
   showLogin.value = false
-
   await checkLogin()
+
+  if (currentUser.value?.role === 'ADMIN') {
+    await router.push('/admin-dashboard')
+  }
 }
 
 async function handleLogout() {
@@ -117,7 +130,6 @@ async function handleLogout() {
     }
 
     isLoggedIn.value = false
-    currentUser.value = null
     bookmarks.value = []
     selectedLifeStages.value = []
 
@@ -139,6 +151,7 @@ async function handleProfileUpdated() {
 function handleAccountDeleted() {
   isLoggedIn.value = false
   currentUser.value = null
+  bookmarks.value = []
   selectedLifeStages.value = []
 
   window.alert('Din konto er blevet slettet.')
@@ -147,7 +160,8 @@ function handleAccountDeleted() {
 </script>
 
 <template>
-  <Sidebar
+  <component
+    :is="currentUser?.role === 'ADMIN' ? AdminSidebar : Sidebar"
     :isLoggedIn="isLoggedIn"
     :user="currentUser"
     @open-login="openLogin"

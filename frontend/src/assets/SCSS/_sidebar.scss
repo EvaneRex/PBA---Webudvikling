@@ -417,6 +417,18 @@
     font-family: $fontBold;
     font-size: 20px;
   }
+
+  // ADMIN FOOTER
+
+  .menu-footer-admin {
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: auto;
+
+    .sidebar-divider {
+      margin: 30px 0 22px;
+    }
+  }
 }
 
 // MOBIL
