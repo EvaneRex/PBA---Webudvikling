@@ -3,6 +3,7 @@ import { API_BASE_URL } from '@/api.js'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import TopicAccordion from './topicAccordion.vue'
+import ExpandTransition from './ExpandTransition.vue'
 
 const route = useRoute()
 const lifeStage = ref(null)
@@ -106,47 +107,49 @@ watch(
             </span>
           </button>
 
-          <div
-            v-if="openTopicId === topic.id"
-            :id="`topic-panel-${topic.id}`"
-            class="life-stage__panel"
-            role="region"
-            :aria-labelledby="`topic-button-${topic.id}`"
-          >
-            <p v-if="topic.description">
-              {{ topic.description }}
-            </p>
-
-            <article
-              v-for="content in topic.contents || []"
-              :key="content.id"
-              class="life-stage__content"
+          <ExpandTransition>
+            <div
+              v-if="openTopicId === topic.id"
+              :id="`topic-panel-${topic.id}`"
+              class="life-stage__panel"
+              role="region"
+              :aria-labelledby="`topic-button-${topic.id}`"
             >
-              <h2>{{ content.title }}</h2>
-
-              <p class="life-stage__article-body">
-                {{ content.body }}
+              <p v-if="topic.description">
+                {{ topic.description }}
               </p>
-            </article>
 
-            <div v-if="topic.children?.length" class="life-stage__subtopics">
-              <p class="life-stage__subtopics-label">Underemner i {{ topic.title }}</p>
+              <article
+                v-for="content in topic.contents || []"
+                :key="content.id"
+                class="life-stage__content"
+              >
+                <h2>{{ content.title }}</h2>
 
-              <TopicAccordion
-                v-for="child in topic.children"
-                :key="child.id"
-                :topic="child"
-                :level="1"
-              />
+                <p class="life-stage__article-body">
+                  {{ content.body }}
+                </p>
+              </article>
+
+              <div v-if="topic.children?.length" class="life-stage__subtopics">
+                <p class="life-stage__subtopics-label">Underemner i {{ topic.title }}</p>
+
+                <TopicAccordion
+                  v-for="child in topic.children"
+                  :key="child.id"
+                  :topic="child"
+                  :level="1"
+                />
+              </div>
+
+              <p
+                v-if="!topic.description && !topic.contents?.length && !topic.children?.length"
+                class="life-stage__empty"
+              >
+                Der er endnu ikke tilføjet information til dette emne.
+              </p>
             </div>
-
-            <p
-              v-if="!topic.description && !topic.contents?.length && !topic.children?.length"
-              class="life-stage__empty"
-            >
-              Der er endnu ikke tilføjet information til dette emne.
-            </p>
-          </div>
+          </ExpandTransition>
         </section>
       </div>
 

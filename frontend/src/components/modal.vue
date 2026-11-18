@@ -4,6 +4,7 @@ import { API_BASE_URL } from '@/api.js'
 import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
 import arrowIcon from '../assets/Vector.svg'
 import { categoryIcons } from '@/utils/icons.js'
+import ExpandTransition from './ExpandTransition.vue'
 
 // Emnerne skal senere komme fra backend
 const props = defineProps({
@@ -337,6 +338,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
 
     </form>
 
+    <Transition name="modal-page" mode="out-in">
     <section v-if="!currentTopic" class="search-modal__topics">
 
       <h3>{{ searchQuery.trim() ? 'Søgeresultater' : 'Se overemner' }}</h3>
@@ -542,7 +544,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
           }"
         />
       </button>
-
+    <ExpandTransition>
       <!-- FOLD UD -->
       <div
         v-if="expandedSubtopic?.id === subtopic.id"
@@ -631,14 +633,14 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
         </template>
 
       </div>
-
+    </ExpandTransition>
     </div>
 
   </div>
 
       <!-- ARTIKLER -->
       <div class="search-modal__articles">
-
+      <ExpandTransition>
         <div
           v-for="content in currentTopic.articles"
           :key="content.id"
@@ -712,7 +714,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
           </div>
 
         </div>
-
+      </ExpandTransition>
       </div>
 
       <p
@@ -725,6 +727,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
       </p>
 
     </section>
+  </Transition>
 
   </dialog>
 </template>

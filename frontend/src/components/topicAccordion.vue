@@ -1,5 +1,7 @@
 <script setup>
 import { ref } from 'vue'
+import ExpandTransition from './ExpandTransition.vue';
+
 
 defineProps({
   topic: {
@@ -41,53 +43,54 @@ function toggleTopic() {
         <img src="../assets/Vector.svg" alt="">
       </span>
     </button>
-
-    <div
-      v-if="isOpen"
-      class="topic-accordion__content"
-    >
-      <p v-if="topic.description">
-        {{ topic.description }}
-      </p>
-
-      <article
-        v-for="content in topic.contents || []"
-        :key="content.id"
-        class="topic-accordion__article"
+    <ExpandTransition>
+      <div
+        v-if="isOpen"
+        class="topic-accordion__content"
       >
-        <h3>{{ content.title }}</h3>
-
-        <p v-if="content.description">
-          {{ content.description }}
+        <p v-if="topic.description">
+          {{ topic.description }}
         </p>
 
-        <div class="topic-accordion__body">
-          {{ content.body }}
+        <article
+          v-for="content in topic.contents || []"
+          :key="content.id"
+          class="topic-accordion__article"
+        >
+          <h3>{{ content.title }}</h3>
+
+          <p v-if="content.description">
+            {{ content.description }}
+          </p>
+
+          <div class="topic-accordion__body">
+            {{ content.body }}
+          </div>
+        </article>
+
+        <div
+          v-if="topic.children?.length"
+          class="topic-accordion__children"
+        >
+          <TopicAccordion
+            v-for="child in topic.children"
+            :key="child.id"
+            :topic="child"
+            :level="level + 1"
+          />
         </div>
-      </article>
 
-      <div
-        v-if="topic.children?.length"
-        class="topic-accordion__children"
-      >
-        <TopicAccordion
-          v-for="child in topic.children"
-          :key="child.id"
-          :topic="child"
-          :level="level + 1"
-        />
+        <p
+          v-if="
+            !topic.description &&
+            !topic.contents?.length &&
+            !topic.children?.length
+          "
+          class="topic-accordion__empty"
+        >
+          Der er endnu ikke tilføjet information til dette emne.
+        </p>
       </div>
-
-      <p
-        v-if="
-          !topic.description &&
-          !topic.contents?.length &&
-          !topic.children?.length
-        "
-        class="topic-accordion__empty"
-      >
-        Der er endnu ikke tilføjet information til dette emne.
-      </p>
-    </div>
+    </ExpandTransition>
   </section>
 </template>

@@ -662,6 +662,32 @@
   }
 }
 
+// ANIMATION MELLEM KATEGORIER
+
+.modal-page-enter-active,
+.modal-page-leave-active {
+  transition:
+    opacity 0.33s ease,
+    transform 0.33s ease;
+}
+
+.modal-page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.modal-page-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-page-enter-active,
+  .modal-page-leave-active {
+    transition: none;
+  }
+}
+
 // RESPONSIVE
 @media (max-width: 650px) {
   .search-modal {
