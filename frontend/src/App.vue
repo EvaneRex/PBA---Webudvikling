@@ -113,6 +113,7 @@ async function handleLogout() {
     }
 
     isLoggedIn.value = false
+    currentUser.value = null
     bookmarks.value = []
     selectedLifeStages.value = []
 
@@ -144,6 +145,7 @@ function handleAccountDeleted() {
 <template>
   <Sidebar
     :isLoggedIn="isLoggedIn"
+    :user="currentUser"
     @open-login="openLogin"
     @open-register="openRegister"
     @open-search="showSearch = true"

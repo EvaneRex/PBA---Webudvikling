@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 import barsIcon from '../assets/bars.svg'
 import bookmarkIcon from '../assets/bookmark.svg'
@@ -11,18 +11,32 @@ const props = defineProps({
   isLoggedIn: {
     type: Boolean,
     default: false,
+    
   },
 
   bookmarks: {
     type: Array,
     default: () => [],
   },
+
+  user: {
+    type: Object,
+    default: null,
+  }
 })
 
 const emit = defineEmits(['open-register', 'open-login', 'show-page', 'open-search', 'logout'])
 
 const menuOpen = ref(false)
 const openBookmark = ref(null)
+
+const userInitial = computed(() => {
+  if (!props.isLoggedIn || !props.user?.name) {
+    return ''
+  }
+
+  return props.user.name.trim().charAt(0).toUpperCase()
+})
 
 function toggleMenu() {
   menuOpen.value = !menuOpen.value
@@ -183,7 +197,9 @@ function openSearch() {
           <!-- LOGGET IND -->
           <button v-if="props.isLoggedIn" class="logout" type="button" @click="emit('logout')">
             <!-- USER SKAL OPDAteres så den får fra bruger -->
-            <span class="user-avatar"> S </span>
+            <span class="user-avatar">
+              {{ userInitial }}
+            </span>
 
             <span>Log ud</span>
           </button>
