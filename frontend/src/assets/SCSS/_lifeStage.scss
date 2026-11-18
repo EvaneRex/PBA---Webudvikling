@@ -112,7 +112,7 @@
     }
 
     &:not(:last-child) {
-      padding-bottom: 25px;
+      padding: 25px;
       margin-bottom: 25px;
       border-bottom: 1px solid $bg;
     }
