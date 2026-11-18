@@ -20,6 +20,18 @@ const isOpen = ref(false)
 function toggleTopic() {
   isOpen.value = !isOpen.value
 }
+
+function formatArticleBody(body) {
+  if (!body) return []
+
+  return body
+    .replace(/\s*•\s*/g, '\n• ')
+    .replace(/\s+–\s+/g, '\n– ')
+    .split(/\n+/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+}
+
 </script>
 
 <template>
@@ -61,9 +73,18 @@ function toggleTopic() {
             {{ content.title }}
           </h3>
 
-          <p class="topic-accordion__body">
-            {{ content.body }}
-          </p>
+          <div class="topic-accordion__body">
+            <p
+              v-for="(paragraph, index) in formatArticleBody(content.body)"
+              :key="index"
+              :class="{
+                'topic-accordion__bullet':
+                  paragraph.startsWith('•') || paragraph.startsWith('–')
+              }"
+            >
+              {{ paragraph }}
+            </p>
+          </div>
         </article>
 
         <div
