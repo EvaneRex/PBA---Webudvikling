@@ -1,5 +1,7 @@
 <script setup>
 import { ref } from 'vue'
+import ExpandTransition from './ExpandTransition.vue';
+
 
 defineProps({
   topic: {
@@ -18,6 +20,18 @@ const isOpen = ref(false)
 function toggleTopic() {
   isOpen.value = !isOpen.value
 }
+
+function formatArticleBody(body) {
+  if (!body) return []
+
+  return body
+    .replace(/\s*•\s*/g, '\n• ')
+    .replace(/\s+–\s+/g, '\n– ')
+    .split(/\n+/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+}
+
 </script>
 
 <template>
@@ -41,53 +55,61 @@ function toggleTopic() {
         <img src="../assets/Vector.svg" alt="">
       </span>
     </button>
-
-    <div
-      v-if="isOpen"
-      class="topic-accordion__content"
-    >
-      <p v-if="topic.description">
-        {{ topic.description }}
-      </p>
-
-      <article
-        v-for="content in topic.contents || []"
-        :key="content.id"
-        class="topic-accordion__article"
+    <ExpandTransition>
+      <div
+        v-if="isOpen"
+        class="topic-accordion__content"
       >
-        <h3>{{ content.title }}</h3>
-
-        <p v-if="content.description">
-          {{ content.description }}
+        <p v-if="topic.description">
+          {{ topic.description }}
         </p>
 
-        <div class="topic-accordion__body">
-          {{ content.body }}
+        <article
+          v-for="content in topic.contents || []"
+          :key="content.id"
+          class="topic-accordion__article"
+        >
+          <h3 v-if="content.title !== topic.title">
+            {{ content.title }}
+          </h3>
+
+          <div class="topic-accordion__body">
+            <p
+              v-for="(paragraph, index) in formatArticleBody(content.body)"
+              :key="index"
+              :class="{
+                'topic-accordion__bullet':
+                  paragraph.startsWith('•') || paragraph.startsWith('–')
+              }"
+            >
+              {{ paragraph }}
+            </p>
+          </div>
+        </article>
+
+        <div
+          v-if="topic.children?.length"
+          class="topic-accordion__children"
+        >
+          <TopicAccordion
+            v-for="child in topic.children"
+            :key="child.id"
+            :topic="child"
+            :level="level + 1"
+          />
         </div>
-      </article>
 
-      <div
-        v-if="topic.children?.length"
-        class="topic-accordion__children"
-      >
-        <TopicAccordion
-          v-for="child in topic.children"
-          :key="child.id"
-          :topic="child"
-          :level="level + 1"
-        />
+        <p
+          v-if="
+            !topic.description &&
+            !topic.contents?.length &&
+            !topic.children?.length
+          "
+          class="topic-accordion__empty"
+        >
+          Der er endnu ikke tilføjet information til dette emne.
+        </p>
       </div>
-
-      <p
-        v-if="
-          !topic.description &&
-          !topic.contents?.length &&
-          !topic.children?.length
-        "
-        class="topic-accordion__empty"
-      >
-        Der er endnu ikke tilføjet information til dette emne.
-      </p>
-    </div>
+    </ExpandTransition>
   </section>
 </template>
