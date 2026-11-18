@@ -91,7 +91,7 @@ onMounted(fetchLifeStages)
       <p v-else-if="errorMessage">
         {{ errorMessage }}
       </p>
-
+      
       <div v-else-if="visibleLifeStages.length" class="life-stage-grid">
         <RouterLink
           v-for="lifeStage in visibleLifeStages"
@@ -103,20 +103,19 @@ onMounted(fetchLifeStages)
           class="life-stage-card"
         >
           <div class="life-stage-card-header">
-            <div>
-             <img
-                v-if="lifeStageIcons[lifeStage.slug]"
-                :src="lifeStageIcons[lifeStage.slug]"
-                alt=""
-                class="life-stage-card-icon"
-              />
-              
-               <h2>
-              {{ lifeStage.title }}
-            </h2>
-
-            <span class="life-stage-arrow" aria-hidden="true"> ↗ </span>
+            <div class="life-stage-card-heading">
+              <img
+                  v-if="lifeStageIcons[lifeStage.slug]"
+                  :src="lifeStageIcons[lifeStage.slug]"
+                  alt=""
+                  class="life-stage-card-icon"
+                />
+                
+                <h2>
+                {{ lifeStage.title }}
+              </h2>
             </div>
+              <span class="life-stage-arrow" aria-hidden="true"> ↗ </span>
           </div>
 
           <p>

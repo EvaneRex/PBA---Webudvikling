@@ -86,9 +86,18 @@
 
     .life-stage-card-header {
       display: flex;
-      align-items: center;
+      flex-direction: row;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 15px;
+    }
+
+    .life-stage-card-heading{
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 15px;
+      min-width: none;
     }
 
     h2 {
@@ -113,6 +122,10 @@
       font-size: 28px;
       font-weight: bold;
       line-height: 1;
+    }
+    .life-stage-card-icon{
+      display: block;
+      object-fit: contain;
     }
   }
 }
