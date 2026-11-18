@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Dashboard from '../components/dashboard.vue'
 import Profil from '../components/profil.vue'
 import LifeStage from '../components/lifeStage.vue'
+import TvingAdganskodeSkift from '../components/tvingAdganskodeSkift.vue'
 
 const routes = [
   {
@@ -23,6 +24,11 @@ const routes = [
     path: '/livsfase/:slug',
     name: 'lifeStage',
     component: LifeStage,
+  },
+  {
+    path: '/tving-adganskode-skift',
+    name: 'tvingAdganskodeSkift',
+    component: TvingAdganskodeSkift,
   },
 ]
 
