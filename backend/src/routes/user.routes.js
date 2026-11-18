@@ -104,6 +104,7 @@ router.post("/login", loginRatelimit, validateLogin, async (req, res, next) => {
       name: user.name,
       email: user.email,
       role: user.role,
+      mustChangePassword: user.mustChangePassword,
     });
   } catch (error) {
     next(error);
@@ -123,6 +124,7 @@ router.get("/me", requireAuth, async (req, res, next) => {
         name: true,
         email: true,
         role: true,
+        mustChangePassword: true,
 
         lifeStages: {
           select: {
@@ -151,6 +153,7 @@ router.get("/me", requireAuth, async (req, res, next) => {
       email: user.email,
       role: user.role,
       lifeStages: user.lifeStages.map((item) => item.lifeStage),
+      mustChangePassword: user.mustChangePassword,
     });
   } catch (error) {
     next(error);
@@ -245,6 +248,13 @@ router.put("/me", requireAuth, async (req, res, next) => {
     const { name, email, currentPassword, newPassword } = req.body;
 
     const trimmedName = typeof name === "string" ? name.trim() : "";
+
+    if (trimmedName.length < 2) {
+      return res.status(400).json({
+        message: "Navnet skal være mindst 2 tegn",
+      });
+    }
+
     const normalizedEmail =
       typeof email === "string" ? email.trim().toLowerCase() : "";
 
@@ -252,6 +262,19 @@ router.put("/me", requireAuth, async (req, res, next) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const passwordRegex =
       /^(?=.*[a-zæøå])(?=.*[A-ZÆØÅ])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/;
+
+    if (!nameRegex.test(trimmedName)) {
+      return res.status(400).json({
+        message:
+          "Navnet må kun indeholde bogstaver, mellemrum, punktum, bindestreger og apostrof",
+      });
+    }
+
+    if (!emailRegex.test(normalizedEmail)) {
+      return res.status(400).json({
+        message: "Indtast en gyldig emailadresse",
+      });
+    }
 
     if (
       typeof name !== "string" ||
@@ -307,13 +330,27 @@ router.put("/me", requireAuth, async (req, res, next) => {
       }
     }
 
+    if (passwordChanged) {
+      const isSamePassword = await verifyPassword(
+        user.passwordHash,
+        newPassword,
+      );
+
+      if (isSamePassword) {
+        return res.status(400).json({
+          message: "Adgangskoden har været anvendt tidligere, lav en ny",
+        });
+      }
+    }
+
     const updatedUser = await prisma.user.update({
       where: { id: req.user.id },
       data: {
         name: trimmedName,
         email: normalizedEmail,
-        ...(newPassword && {
+        ...(passwordChanged && {
           passwordHash: await hashPassword(newPassword),
+          mustChangePassword: false,
         }),
       },
       select: {

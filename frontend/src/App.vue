@@ -61,6 +61,10 @@ async function checkLogin() {
     currentUser.value = user
     isLoggedIn.value = response.ok
     selectedLifeStages.value = user.lifeStages || []
+
+    if (user.mustChangePassword && router.currentRoute.value.name !== 'changePassword') {
+      router.push('/skift-adgangskode')
+    }
   } catch (error) {
     console.error('Kunne ikke kontrollere login:', error)
     isLoggedIn.value = false
