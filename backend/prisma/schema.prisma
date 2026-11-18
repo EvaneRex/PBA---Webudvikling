@@ -13,6 +13,7 @@ model User {
   name         String
   email        String   @unique
   passwordHash String
+  role         UserRole @default(USER)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -200,4 +201,9 @@ model UserActiveTopic {
 
   @@id([userId, topicId])
   @@index([topicId])
+}
+
+enum UserRole {
+  USER
+  ADMIN
 }

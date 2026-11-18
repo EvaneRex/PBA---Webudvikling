@@ -6,7 +6,6 @@ import bookmarkIcon from '../assets/bookmark.svg'
 import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
 import logo from '../assets/logo.png'
 
-// Opdateres senere, når backend er klar.
 // Data modtages fra App.vue.
 const props = defineProps({
   isLoggedIn: {
@@ -20,13 +19,7 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits([
-  'open-register',
-  'open-login',
-  'show-page',
-  'open-search',
-  'logout',
-])
+const emit = defineEmits(['open-register', 'open-login', 'show-page', 'open-search', 'logout'])
 
 const menuOpen = ref(false)
 const openBookmark = ref(null)
@@ -106,16 +99,8 @@ function openSearch() {
       <div class="menu-content">
         <!-- SØGNING -->
         <!-- SØGNING -->
-        <button
-          type="button"
-          class="search-link"
-          @click="openSearch"
-        >
-          <img
-            :src="magnifyingGlassIcon"
-            alt=""
-            class="search-icon"
-          />
+        <button type="button" class="search-link" @click="openSearch">
+          <img :src="magnifyingGlassIcon" alt="" class="search-icon" />
 
           <span>Søg efter information</span>
         </button>
@@ -124,11 +109,12 @@ function openSearch() {
         <div class="sidebar-divider"></div>
 
         <!-- BOGMÆRKER -->
-        <section 
+        <section
           class="bookmarks"
           :class="{
             'bookmarks-guest': !props.isLoggedIn,
-          }">
+          }"
+        >
           <div
             class="bookmarks-heading"
             :class="{
@@ -194,43 +180,18 @@ function openSearch() {
         <div class="sidebar-divider"></div>
 
         <div class="menu-footer">
-
           <!-- LOGGET IND -->
-          <button
-            v-if="props.isLoggedIn"
-            class="logout"
-            type="button"
-            @click="emit('logout')"
-          >
+          <button v-if="props.isLoggedIn" class="logout" type="button" @click="emit('logout')">
             <!-- USER SKAL OPDAteres så den får fra bruger -->
-            <span class="user-avatar">
-              S
-            </span>
+            <span class="user-avatar"> S </span>
 
             <span>Log ud</span>
-
           </button>
-
 
           <!-- IKKE LOGGET IND -->
-          <button
-            v-else
-            class="login"
-            type="button"
-            @click="emit('open-login')"
-          >
-            Login
-          </button>
-
+          <button v-else class="login" type="button" @click="emit('open-login')">Login</button>
         </div>
-
-
-        </div>
-
-
-        
-
       </div>
-
+    </div>
   </aside>
 </template>

@@ -103,6 +103,7 @@ router.post("/login", loginRatelimit, validateLogin, async (req, res, next) => {
       id: user.id,
       name: user.name,
       email: user.email,
+      role: user.role,
     });
   } catch (error) {
     next(error);
@@ -121,6 +122,7 @@ router.get("/me", requireAuth, async (req, res, next) => {
         id: true,
         name: true,
         email: true,
+        role: true,
 
         lifeStages: {
           select: {
@@ -147,7 +149,7 @@ router.get("/me", requireAuth, async (req, res, next) => {
       id: user.id,
       name: user.name,
       email: user.email,
-
+      role: user.role,
       lifeStages: user.lifeStages.map((item) => item.lifeStage),
     });
   } catch (error) {
@@ -318,6 +320,7 @@ router.put("/me", requireAuth, async (req, res, next) => {
         id: true,
         name: true,
         email: true,
+        role: true,
       },
     });
 

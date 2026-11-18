@@ -27,6 +27,7 @@ export async function requireAuth(req, res, next) {
             id: true,
             name: true,
             email: true,
+            role: true,
           },
         },
       },
@@ -37,7 +38,7 @@ export async function requireAuth(req, res, next) {
         message: "Din session er udløbet eller ugyldig",
       });
     }
-    
+
     req.user = session.user;
 
     next();
