@@ -33,11 +33,6 @@ const routes = [
     component: AdminDashboard,
   },
   {
-    path: '/admin-dashboard/users',
-    name: 'adminUsers',
-    component: Users,
-  },
-  {
     path: '/skift-adgangskode',
     name: 'changePassword',
     component: TvingAdganskodeSkift,

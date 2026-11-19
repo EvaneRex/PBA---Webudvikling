@@ -1,7 +1,17 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import Users from './users.vue'
 
+const route = useRoute()
+const router = useRouter()
 const showPasswordModal = ref(false)
+
+const showUsers = computed(() => route.query.dialog === 'users')
+
+function closeUsers() {
+  router.push('/admin-dashboard')
+}
 </script>
 
 <template>
@@ -15,4 +25,6 @@ const showPasswordModal = ref(false)
       <button type="button" @click="showPasswordModal = true">Skift adgangskode</button>
     </section>
   </section>
+
+  <Users v-if="showUsers" @close="closeUsers" />
 </template>
