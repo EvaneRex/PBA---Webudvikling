@@ -108,6 +108,10 @@
     display: flex;
     flex-direction: column;
 
+    label {
+      margin-bottom: 5px;
+    }
+
     input {
       padding: 10px;
       border-radius: $br10;
@@ -149,6 +153,20 @@
           background: $bg;
           color: $primary;
         }
+      }
+    }
+    .tving {
+      background-color: $primary;
+      color: $white;
+      border-radius: $br10;
+      padding: 10px 0;
+      border: none;
+
+      @include asideHeading;
+
+      &:hover {
+        background-color: $secondary;
+        color: $white;
       }
     }
   }
@@ -431,47 +449,45 @@
     &:hover {
       background: transparent;
 
-    .search-modal__category-label {
-      transform: scale(1.05);
-      transition: ease-in-out 0.2s;
-    }
+      .search-modal__category-label {
+        transform: scale(1.05);
+        transition: ease-in-out 0.2s;
+      }
     }
   }
 
-    &__category-label {
-      display: flex;
-      align-items: center;
-      gap: 15px;
+  &__category-label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 
-      min-width: 0;
-      span {
-        line-height: 1.3;
-      }
-      
+    min-width: 0;
+    span {
+      line-height: 1.3;
     }
+  }
 
-    // KATEGORI-IKON
-    &__category-icon {
-      display: block;
+  // KATEGORI-IKON
+  &__category-icon {
+    display: block;
 
-      width: 25px;
-      height: 25px;
-      object-fit: contain;
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+  }
+
+  // OVERSKRIFT I ÅBEN KATEGORI
+  &__details-heading {
+    display: flex;
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+    h3 {
+      margin: 0 0 20px;
+      font-size: 18px;
     }
-
-    // OVERSKRIFT I ÅBEN KATEGORI
-    &__details-heading {
-      display: flex;
-      gap: 12px;
-
-      margin-bottom: 20px;
-
-      h3 {
-        margin: 0 0 20px;
-        font-size: 18px;
-      }
-    }
-  
+  }
 
   // KATEGORIENS INDHOLD
   &__details {

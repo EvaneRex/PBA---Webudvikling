@@ -7,6 +7,7 @@ import OpretProfil from './components/opretProfil.vue'
 import Modal from './components/modal.vue'
 import { useRouter } from 'vue-router'
 import AdminSidebar from './components/adminSidebar.vue'
+import TvingAdganskodeSkift from './components/tvingAdganskodeSkift.vue'
 
 const router = useRouter()
 const isLoggedIn = ref(false)
@@ -165,6 +166,8 @@ function handleAccountDeleted() {
   window.alert('Din konto er blevet slettet.')
   router.push('/dashboard')
 }
+
+const emit = defineEmits(['password-changed'])
 </script>
 
 <template>
@@ -213,5 +216,6 @@ function handleAccountDeleted() {
     <OpretProfil v-if="showRegister" @close="closeModals" @user-created="handleUserCreated" />
 
     <Modal v-if="showSearch" :topics="topics" @close="showSearch = false" />
+    <TvingAdganskodeSkift v-if="currentUser?.mustChangePassword" @password-changed="checkLogin" />
   </main>
 </template>

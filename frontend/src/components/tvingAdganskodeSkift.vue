@@ -67,7 +67,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="password-change">
+  <dialog open class="modal login">
     <h1>Skift adgangskode</h1>
     <p>Af sikkerhedsmæssige årsager skal du ændre din adgangskode.</p>
 
@@ -84,7 +84,7 @@ onMounted(() => {
       <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
       <p v-if="successMessage">{{ successMessage }}</p>
 
-      <button type="submit">Skift adgangskode</button>
+      <button type="submit" class="tving">Skift adgangskode</button>
     </form>
-  </section>
+  </dialog>
 </template>
