@@ -22,6 +22,7 @@ router.get(
           role: true,
           mustChangePassword: true,
           createdAt: true,
+          lastLoginAt: true,
         },
       });
 
@@ -69,4 +70,33 @@ router.patch(
   },
 );
 
+router.delete(
+  "/admin/users/:id",
+  requireAuth,
+  requireAdmin,
+  async (req, res, next) => {
+    try {
+      const user = await prisma.user.findUnique({
+        where: { id: req.params.id },
+        select: { role: true },
+      });
+
+      if (!user) {
+        return res.status(404).json({
+          message: "Brugeren blev ikke fundet",
+        });
+      }
+
+      await prisma.user.delete({
+        where: { id: req.params.id },
+      });
+
+      res.json({
+        message: "Brugeren er slettet",
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 export default router;
