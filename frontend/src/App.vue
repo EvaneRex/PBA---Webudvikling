@@ -63,6 +63,10 @@ async function checkLogin() {
     currentUser.value = user
     isLoggedIn.value = response.ok
     selectedLifeStages.value = user.lifeStages || []
+
+    if (user.mustChangePassword && router.currentRoute.value.name !== 'changePassword') {
+      await router.push('/skift-adgangskode')
+    }
   } catch (error) {
     console.error('Kunne ikke kontrollere login:', error)
     isLoggedIn.value = false
@@ -113,6 +117,10 @@ async function handleLoginSuccess() {
   showLogin.value = false
   await checkLogin()
 
+  if (currentUser.value?.mustChangePassword) {
+    return
+  }
+
   if (currentUser.value?.role === 'ADMIN') {
     await router.push('/admin-dashboard')
   }
@@ -128,7 +136,7 @@ async function handleLogout() {
     if (!response.ok) {
       throw new Error('Kunne ikke logge ud')
     }
-
+    currentUser.value = null
     isLoggedIn.value = false
     bookmarks.value = []
     selectedLifeStages.value = []
