@@ -171,3 +171,50 @@ router.post("/bookmarks", async (req, res, next) => {
   }
 });
 
+router.delete("/bookmarks", async (req, res, next) => {
+  try {
+    const userId = req.user.id;
+    const { type, id, categoryId } = req.body;
+
+    if (
+      !["topic", "article"].includes(type) ||
+      typeof id !== "string" ||
+      !id.trim()
+    ) {
+      return res.status(400).json({
+        message: "Ugyldige bogmærkeoplysninger.",
+      });
+    }
+
+    if (type === "topic") {
+      if (typeof categoryId !== "string" || !categoryId.trim()) {
+        return res.status(400).json({
+          message: "Kategori mangler.",
+        });
+      }
+
+      await prisma.favoriteTopic.deleteMany({
+        where: {
+          userId,
+          topicId: id,
+          categoryId,
+        },
+      });
+    }
+
+    if (type === "article") {
+      await prisma.favorite.deleteMany({
+        where: {
+          userId,
+          contentId: id,
+        },
+      });
+    }
+
+    res.status(204).send();
+  } catch (error) {
+    next(error);
+  }
+});
+
+export default router;
