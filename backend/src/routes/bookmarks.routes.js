@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { Prisma } from "../lib/primsa.js"
+import { prisma } from "../lib/prisma.js"
 import { requireAuth } from "../middleware/auth.middleware.js"
 
 const router = Router();
@@ -10,14 +10,14 @@ router.get("/bookmarks", async (req,res,next) => {
     try {
         const userId = req.user.id;
 
-        const [savedTopics, savedArticles] = await Promise.all({
+        const [savedTopics, savedArticles] = await Promise.all([
             prisma.favoriteTopic.findMany({
-                where: {user.id},
+                where: { userId },
                 include: {
                     topic: {
                         select: {
                             id: true,
-                            titile: true,
+                            title: true,
                             slug: true,
                         },
                     },
@@ -34,7 +34,7 @@ router.get("/bookmarks", async (req,res,next) => {
 
             prisma.favorite.findMany({
                 where: {userId},
-                include, {
+                include: {
                     content: {
                         select: {
                             id: true,
@@ -51,7 +51,7 @@ router.get("/bookmarks", async (req,res,next) => {
                     },
                 },
             }),
-        });
+        ]);
 
         res.json({
             data: {

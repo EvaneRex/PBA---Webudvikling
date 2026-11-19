@@ -7,7 +7,7 @@ import informationRoutes from "./routes/information.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
 import { requireSameOrigin } from "./middleware/csrf.js";
-Import bookmarkRoutes from "../routes.bookmarks.routes.js"
+import bookmarkRoutes from "./routes/bookmarks.routes.js";
 
 const app = express();
 
