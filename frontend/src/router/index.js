@@ -5,7 +5,6 @@ import Profil from '../components/profil.vue'
 import LifeStage from '../components/lifeStage.vue'
 import TvingAdganskodeSkift from '../components/tvingAdganskodeSkift.vue'
 import AdminDashboard from '../components/adminDashboard.vue'
-import Users from '../components/users.vue'
 
 const routes = [
   {

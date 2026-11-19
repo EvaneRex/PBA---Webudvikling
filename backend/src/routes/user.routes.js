@@ -85,6 +85,11 @@ router.post("/login", loginRatelimit, validateLogin, async (req, res, next) => {
       });
     }
 
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { lastLoginAt: new Date() },
+    });
+
     const token = generateSessionToken();
 
     await prisma.session.create({
