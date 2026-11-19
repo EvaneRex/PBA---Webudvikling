@@ -20,6 +20,7 @@ model User {
 
   sessions     Session[]
   favorites    Favorite[]
+  topicFavorite FavoriteTopic[]
   lifeStages   UserLifeStage[]
   activeTopics UserActiveTopic[]
 }
@@ -73,6 +74,10 @@ model Topic {
   childRelations  TopicRelation[] @relation("ParentTopic")
 
   activeUsers UserActiveTopic[]
+
+  favoritedTopics    FavoriteTopic[] @relation("FavoriteTopicTarget")
+  favoriteCategories FavoriteTopic[] @relation("FavoriteTopicCategory")
+  favoriteContents   Favorite[]      @relation("FavoriteContentCategory")
 }
 
 // RELATIONER MELLEM EMNER OG UNDEREMNER
@@ -162,14 +167,17 @@ model Source {
 model Favorite {
   userId    String
   contentId String
+  categoryId String?
 
   createdAt DateTime @default(now())
 
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  category Topic? @relation("FavoriteContentCategory", fields: [categoryId], references: [id], onDelete: SetNull)
 
   @@id([userId, contentId])
   @@index([contentId])
+  @@index([categoryId])
 }
 
 // BRUGERENS VALGTE LIVSFASER
@@ -206,4 +214,20 @@ model UserActiveTopic {
 enum UserRole {
   USER
   ADMIN
+}
+
+model FavoriteTopic {
+  userId     String
+  topicId    String
+  categoryId String
+
+  createdAt DateTime @default(now())
+
+  user     User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic    Topic @relation("FavoriteTopicTarget", fields: [topicId], references: [id], onDelete: Cascade)
+  category Topic @relation("FavoriteTopicCategory", fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([userId, topicId, categoryId])
+  @@index([topicId])
+  @@index([categoryId])
 }
