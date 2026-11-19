@@ -5,6 +5,7 @@ import barsIcon from '../assets/bars.svg'
 import bookmarkIcon from '../assets/bookmark.svg'
 import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
 import logo from '../assets/logo.png'
+import { categoryIcons } from '@/utils/icons.js'
 
 // Data modtages fra App.vue.
 const props = defineProps({
@@ -24,7 +25,7 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['open-register', 'open-login', 'show-page', 'open-search', 'logout'])
+const emit = defineEmits(['open-register', 'open-login', 'show-page', 'open-search', 'open-bookmark', 'logout'])
 
 const menuOpen = ref(false)
 const openBookmark = ref(null)
@@ -37,6 +38,32 @@ const userInitial = computed(() => {
   return props.user.name.trim().charAt(0).toUpperCase()
 })
 
+const groupedBookmarks = computed(() => {
+  const groups = new Map()
+
+  for (const bookmark of props.bookmarks) {
+    const category = bookmark.category
+
+    const categoryId = category?.id || 'other'
+
+    if (!groups.has(categoryId)) {
+      groups.set(categoryId, {
+        id: categoryId,
+        title: category?.title || 'Andre',
+        slug: category?.slug || '',
+        iconUrl: categoryIcons[category?.slug] || bookmarkIcon,
+        items: [],
+      })
+    }
+
+    groups.get(categoryId).items.push(bookmark)
+  }
+
+  return Array.from(groups.values()).sort((a, b) =>
+    a.title.localeCompare(b.title, 'da'),
+  )
+})
+
 function toggleMenu() {
   menuOpen.value = !menuOpen.value
 }
@@ -47,6 +74,11 @@ function closeMenu() {
 
 function toggleBookmark(id) {
   openBookmark.value = openBookmark.value === id ? null : id
+}
+
+function openSavedBookmark(bookmark) {
+  emit('open-bookmark', bookmark)
+  closeMenu()
 }
 
 function showPage(page) {
@@ -140,53 +172,76 @@ function openSearch() {
           </div>
 
           <!-- KUN LOGGET IND -->
-          <div v-if="props.isLoggedIn" class="bookmarks-list">
-            <!-- INGEN BOGMÆRKER -->
-            <p v-if="props.bookmarks.length === 0" class="bookmarks-empty">
-              Du har endnu ingen bogmærker.
-            </p>
+            <div v-if="props.isLoggedIn" class="bookmarks-list">
 
-            <!-- DYNAMISKE BOGMÆRKER -->
-            <div v-for="bookmark in props.bookmarks" :key="bookmark.id" class="bookmark-item">
-              <button
-                class="bookmark-button"
-                type="button"
-                :aria-expanded="openBookmark === bookmark.id"
-                @click="toggleBookmark(bookmark.id)"
+              <!-- INGEN BOGMÆRKER -->
+              <p
+                v-if="groupedBookmarks.length === 0"
+                class="bookmarks-empty"
               >
-                <!-- EMNEIKON -->
-                <img :src="bookmark.iconUrl || bookmarkIcon" alt="" class="topic-icon" />
+                Du har endnu ingen bogmærker.
+              </p>
 
-                <!-- EMNENAVN -->
-                <span class="bookmark-title">
-                  {{ bookmark.title }}
-                </span>
+              <!-- KATEGORIER MED GEMTE BOGMÆRKER -->
+              <div
+                v-for="category in groupedBookmarks"
+                :key="category.id"
+                class="bookmark-item"
+              >
 
-                <!-- DROPDOWN PIL -->
-                <span
-                  class="bookmark-chevron"
-                  :class="{
-                    'bookmark-chevron--open': openBookmark === bookmark.id,
-                  }"
-                  aria-hidden="true"
-                ></span>
-              </button>
-
-              <!-- GEMTE ARTIKLER -->
-              <div v-if="openBookmark === bookmark.id" class="bookmark-dropdown">
-                <RouterLink
-                  v-for="article in bookmark.articles || []"
-                  :key="article.id"
-                  :to="`/artikler/${article.slug}`"
-                  @click="closeMenu"
+                <!-- KATEGORIKNAP -->
+                <button
+                  type="button"
+                  class="bookmark-button"
+                  :aria-expanded="openBookmark === category.id"
+                  @click="toggleBookmark(category.id)"
                 >
-                  {{ article.title }}
-                </RouterLink>
 
-                <p v-if="!bookmark.articles?.length">Ingen gemte artikler her endnu.</p>
+                  <!-- KATEGORIENS IKON -->
+                  <img
+                    :src="category.iconUrl"
+                    alt=""
+                    class="topic-icon"
+                  />
+
+                  <!-- KATEGORIENS NAVN -->
+                  <span class="bookmark-title">
+                    {{ category.title }}
+                  </span>
+
+                  <!-- PIL -->
+                  <span
+                    class="bookmark-chevron"
+                    :class="{
+                      'bookmark-chevron--open': openBookmark === category.id,
+                    }"
+                    aria-hidden="true"
+                  ></span>
+
+                </button>
+
+                <!-- GEMTE UNDEREMNER OG ARTIKLER -->
+                <div
+                  v-if="openBookmark === category.id"
+                  class="bookmark-dropdown"
+                >
+
+                  <button
+                    v-for="item in category.items"
+                    :key="`${item.type}-${item.id}`"
+                    type="button"
+                    class="bookmark-entry"
+                    @click="openSavedBookmark(item)"
+                  >
+                    {{ item.title }}
+                  </button>
+
+                </div>
+
               </div>
+
             </div>
-          </div>
+          
         </section>
 
         <!-- DIVIDER -->
