@@ -64,10 +64,7 @@ async function loadBookmarks() {
 
     const result = await response.json()
 
-    bookmarks.value = [
-      ...(result.data?.topics || []),
-      ...(result.data?.articles || []),
-    ]
+    bookmarks.value = [...(result.data?.topics || []), ...(result.data?.articles || [])]
   } catch (error) {
     console.error('Fejl ved hentning af bogmærker:', error)
     bookmarks.value = []
@@ -120,7 +117,7 @@ function handleShowPage(page) {
   }
 
   if (page === 'admin-users') {
-    router.push('/admin-dashboard/users')
+    router.push('/admin-dashboard?dialog=users')
   }
 
   if (page === 'admin-content') {
