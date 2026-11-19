@@ -11,6 +11,9 @@ router.get(
   async (req, res, next) => {
     try {
       const users = await prisma.user.findMany({
+        where: {
+          role: "USER",
+        },
         orderBy: { createdAt: "desc" },
         select: {
           id: true,

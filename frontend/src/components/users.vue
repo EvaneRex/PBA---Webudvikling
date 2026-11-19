@@ -43,19 +43,23 @@ onMounted(loadUsers)
     <h1>Bruger oversigt</h1>
     <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
 
-    <div v-for="user in users" :key="user.id">
-      <h2>{{ user.name }}</h2>
-      <p>{{ user.email }}</p>
+    <table>
+      <tr>
+        <th>Navn</th>
+        <th>Email</th>
+        <th>Handling</th>
+      </tr>
+      <tr v-for="user in users" :key="user.id">
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>
+          <span v-if="user.mustChangePassword">Afventer</span>
 
-      <p v-if="user.mustChangePassword">Skal skifte adgangskode ved næste login</p>
-
-      <button
-        v-if="user.role === 'USER' && !user.mustChangePassword"
-        type="button"
-        @click="forcePasswordChange(user)"
-      >
-        Kræv adgangskodeskift
-      </button>
-    </div>
+          <button v-else type="button" @click="forcePasswordChange(user)">
+            Kræv adgangskodeskift
+          </button>
+        </td>
+      </tr>
+    </table>
   </section>
 </template>
