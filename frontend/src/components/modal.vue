@@ -5,10 +5,20 @@ import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
 import arrowIcon from '../assets/Vector.svg'
 import { categoryIcons } from '@/utils/icons.js'
 import ExpandTransition from './ExpandTransition.vue'
+import bookmarkIcon from '../assets/bookmark.svg'
 
 // Emnerne skal senere komme fra backend
 const props = defineProps({
   topics: {
+    type: Array,
+    default: () => [],
+  },
+   isLoggedIn: {
+    type: Boolean,
+    default: false,
+  },
+
+  bookmarks: {
     type: Array,
     default: () => [],
   },
@@ -17,6 +27,8 @@ const props = defineProps({
 const emit = defineEmits([
   'close',
   'select-topic',
+  'bookmarks-changed',
+  'login-required',
 ])
 
 const modal = ref(null)
@@ -33,6 +45,8 @@ const loadingSubtopic = ref(false)
 const subtopicError = ref('')
 
 let subtopicRequest = 0
+const bookmarkError = ref('')
+const savingBookmarkId = ref(null)
 
 
 const loadingTopic = ref(false)
@@ -132,6 +146,65 @@ async function toggleArticle(content) {
     detailError.value = error.message
   } finally {
     loadingArticle.value = false
+  }
+}
+
+function isSubtopicSaved(subtopic) {
+  if (!currentTopic.value) return false
+
+  return props.bookmarks.some(
+    (bookmark) =>
+      bookmark.type === 'topic' &&
+      bookmark.id === subtopic.id &&
+      bookmark.category?.id === currentTopic.value.id
+  )
+}
+
+async function toggleSubtopicBookmark(subtopic) {
+  if (!props.isLoggedIn) {
+    emit('login-required')
+    return
+  }
+
+  if (!currentTopic.value || savingBookmarkId.value) {
+    return
+  }
+
+  const alreadySaved = isSubtopicSaved(subtopic)
+
+  savingBookmarkId.value = subtopic.id
+  bookmarkError.value = ''
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/bookmarks`, {
+      method: alreadySaved ? 'DELETE' : 'POST',
+      credentials: 'include',
+
+      headers: {
+        'Content-Type': 'application/json',
+      },
+
+      body: JSON.stringify({
+        type: 'topic',
+        id: subtopic.id,
+        categoryId: currentTopic.value.id,
+      }),
+    })
+
+    if (!response.ok) {
+      throw new Error(
+        alreadySaved
+          ? 'Kunne ikke fjerne bogmærket'
+          : 'Kunne ikke gemme bogmærket'
+      )
+    }
+
+    emit('bookmarks-changed')
+  } catch (error) {
+    console.error('Bogmærkefejl:', error)
+    bookmarkError.value = error.message
+  } finally {
+    savingBookmarkId.value = null
   }
 }
 
@@ -512,6 +585,9 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
       <p v-if="detailError" role="alert">
         {{ detailError }}
       </p>
+      <p v-if="bookmarkError" role="alert">
+        {{ bookmarkError }}
+      </p>
 
       <p v-if="loadingTopic">
         Henter underemne...
@@ -526,6 +602,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
       class="search-modal__subtopic-item"
     >
 
+    <div class="search-modal__subtopic-row">
       <button
         type="button"
         class="search-modal__subtopic"
@@ -544,6 +621,28 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
           }"
         />
       </button>
+
+      <button
+        type="button"
+        class="search-modal__bookmark"
+        :class="{
+          'search-modal__bookmark--active': isSubtopicSaved(subtopic),
+        }"
+        :disabled="savingBookmarkId === subtopic.id"
+        :aria-pressed="isSubtopicSaved(subtopic)"
+        :aria-label="
+          isSubtopicSaved(subtopic)
+            ? `Fjern ${subtopic.title} fra bogmærker`
+            : `Gem ${subtopic.title} som bogmærke`
+        "
+        @click="toggleSubtopicBookmark(subtopic)"
+      >
+        <img
+          :src="bookmarkIcon"
+          alt=""
+        />
+      </button>
+    </div>
     <ExpandTransition>
       <!-- FOLD UD -->
       <div

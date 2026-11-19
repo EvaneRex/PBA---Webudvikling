@@ -489,3 +489,37 @@
     }
   }
 }
+
+.bookmark-dropdown {
+  .bookmark-entry {
+    display: block;
+    width: 100%;
+
+    padding: 10px 15px;
+
+    border: none;
+    background: transparent;
+
+    color: $white;
+    font: inherit;
+    text-align: left;
+
+    cursor: pointer;
+
+    transform-origin: left center;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+  }
+}
+
+.bookmark-button {
+  .topic-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+}

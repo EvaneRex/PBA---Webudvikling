@@ -676,6 +676,58 @@
     color: $secondary;
     font-size: 14px;
   }
+  &__subtopic-row {
+  display: flex;
+  align-items: stretch;
+
+  border-bottom: 1px solid $bg;
+
+  .search-modal__subtopic {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+
+    border-bottom: none;
+  }
+}
+
+&__bookmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 48px;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+
+    opacity: 0.45;
+
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+
+  &--active img {
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: wait;
+  }
+}
 }
 
 // ANIMATION MELLEM KATEGORIER
