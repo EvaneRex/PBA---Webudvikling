@@ -33,7 +33,7 @@ async function loadTopics() {
     const response = await fetch(`${API_BASE_URL}/api/topics`)
 
     if (!response.ok) {
-      throw new error('Kunne ikke hente kategorier')
+      throw new Error('Kunne ikke hente kategorier')
     }
 
     const result = await response.json()
@@ -47,6 +47,33 @@ async function loadTopics() {
 }
 const bookmarks = ref([])
 
+async function loadBookmarks() {
+  if (!isLoggedIn.value) {
+    bookmarks.value = []
+    return
+  }
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/bookmarks`, {
+      credentials: 'include',
+    })
+
+    if (!response.ok) {
+      throw new Error('Kunne ikke hente bogmærker')
+    }
+
+    const result = await response.json()
+
+    bookmarks.value = [
+      ...(result.data?.topics || []),
+      ...(result.data?.articles || []),
+    ]
+  } catch (error) {
+    console.error('Fejl ved hentning af bogmærker:', error)
+    bookmarks.value = []
+  }
+}
+
 async function checkLogin() {
   try {
     const response = await fetch(`${API_BASE_URL}/api/me`, {
@@ -57,13 +84,16 @@ async function checkLogin() {
       currentUser.value = null
       isLoggedIn.value = false
       selectedLifeStages.value = []
+      bookmarks.value = []
       return
     }
 
     const user = await response.json()
     currentUser.value = user
-    isLoggedIn.value = response.ok
+    isLoggedIn.value = true
     selectedLifeStages.value = user.lifeStages || []
+
+    await loadBookmarks()
 
     if (user.mustChangePassword && router.currentRoute.value.name !== 'changePassword') {
       await router.push('/skift-adgangskode')
@@ -72,6 +102,7 @@ async function checkLogin() {
     console.error('Kunne ikke kontrollere login:', error)
     isLoggedIn.value = false
     selectedLifeStages.value = []
+    bookmarks.value = []
   }
 }
 onMounted(() => {
