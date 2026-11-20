@@ -46,6 +46,7 @@ async function loadTopics() {
   }
 }
 const bookmarks = ref([])
+const selectedBookmark = ref(null)
 
 async function loadBookmarks() {
   if (!isLoggedIn.value) {
@@ -70,6 +71,7 @@ async function loadBookmarks() {
     bookmarks.value = []
   }
 }
+
 
 async function checkLogin() {
   try {
@@ -142,6 +144,16 @@ function openRegister() {
   showRegister.value = true
 }
 
+function handleOpenBookmark(bookmark) {
+  selectedBookmark.value = bookmark
+  showSearch.value = true
+}
+
+function handleBookmarkLoginRequired() {
+  showSearch.value = false
+  openLogin()
+}
+
 async function handleLoginSuccess() {
   showLogin.value = false
   await checkLogin()
@@ -203,9 +215,11 @@ const emit = defineEmits(['password-changed'])
     :is="currentUser?.role === 'ADMIN' ? AdminSidebar : Sidebar"
     :isLoggedIn="isLoggedIn"
     :user="currentUser"
+    :bookmarks="bookmarks"
     @open-login="openLogin"
     @open-register="openRegister"
     @open-search="showSearch = true"
+    @open-bookmark="handleOpenBookmark"
     @show-page="handleShowPage"
     @logout="handleLogout"
   />
@@ -243,7 +257,14 @@ const emit = defineEmits(['password-changed'])
 
     <OpretProfil v-if="showRegister" @close="closeModals" @user-created="handleUserCreated" />
 
-    <Modal v-if="showSearch" :topics="topics" @close="showSearch = false" />
+    <Modal 
+      v-if="showSearch" 
+      :topics="topics" 
+      :is-logged-in="isLoggedIn"
+      :bookmarks="bookmarks"
+      @bookmarks-changed="loadBookmarks"
+      @login-required="handleBookmarkLoginRequired"
+      @close="showSearch = false" />
     <TvingAdganskodeSkift v-if="currentUser?.mustChangePassword" @password-changed="checkLogin" />
   </main>
 </template>
