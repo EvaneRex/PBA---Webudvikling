@@ -91,15 +91,13 @@ onMounted(loadUsers)
         <tr v-for="user in users" :key="user.id">
           <td>{{ user.name }}</td>
           <td>{{ user.email }}</td>
-          {{
-            user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString('da-DK') : 'Ukendt'
-          }}
+          <td>
+            {{ user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString('da-DK') : 'Ukendt' }}
+          </td>
           <td>
             <span v-if="user.mustChangePassword">Afventer</span>
 
-            <button v-else type="button" @click="forcePasswordChange(user)">
-              Kræv adgangskodeskift
-            </button>
+            <button v-else type="button" @click="forcePasswordChange(user)">Tving skift</button>
           </td>
           <td><button type="button" @click="deleteUser(user)">Slet konto</button></td>
         </tr>

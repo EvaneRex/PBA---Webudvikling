@@ -238,12 +238,194 @@
   backdrop-filter: blur(4px);
 }
 
+.brugeroversigt {
+  width: calc(100vw - 40px);
+  max-height: 90vh;
+  padding: 20px 16px;
+
+  h2 {
+    margin-right: 35px;
+  }
+
+  table,
+  tbody {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid $dividerLight;
+    border-radius: $br10;
+  }
+
+  th,
+  td {
+    width: auto !important;
+    padding: 5px;
+  }
+
+  td {
+    text-align: left;
+  }
+
+  td:nth-child(1),
+  td:nth-child(2),
+  td:nth-child(3) {
+    grid-column: span 2;
+  }
+
+  td:nth-child(4),
+  td:nth-child(5) {
+    align-self: center;
+  }
+
+  td button {
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 14px;
+    background-color: $secondary;
+    color: $white;
+    white-space: normal;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background-color: $primary;
+    }
+  }
+
+  td:last-child button {
+    background-color: $bg;
+    color: $primary;
+
+    &:hover {
+      background-color: $secondary;
+      color: $white;
+    }
+  }
+}
+
 @media only screen and (min-width: 900px) {
   .modal {
     width: 40vw;
   }
   .sletAnullerKnap {
     grid-template-columns: 1fr 1fr;
+  }
+  .brugeroversigt {
+    width: 70vw;
+    max-height: 85vh;
+    padding: 33px;
+    overflow: hidden;
+
+    h2 {
+      margin-right: 0;
+    }
+
+    table {
+      display: table;
+      width: 100%;
+      max-height: 65vh;
+      border-collapse: collapse;
+      table-layout: fixed;
+      overflow-y: scroll;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tbody {
+      display: table-row-group;
+    }
+
+    tbody tr {
+      display: table-row;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px dashed $secondary;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    th,
+    td {
+      display: table-cell;
+      width: auto !important;
+      padding: 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      font-family: $heading;
+    }
+
+    th:nth-child(1),
+    td:nth-child(1) {
+      width: 10%;
+    }
+
+    th:nth-child(2),
+    td:nth-child(2) {
+      width: 20%;
+    }
+
+    th:nth-child(3),
+    td:nth-child(3) {
+      width: 15%;
+    }
+
+    th:nth-child(4),
+    td:nth-child(4) {
+      width: 25%;
+    }
+
+    th:nth-child(5),
+    td:nth-child(5) {
+      width: 15%;
+    }
+
+    td button {
+      width: auto;
+      border: none;
+      border-radius: 20px;
+      padding: 7px 14px;
+      background-color: $secondary;
+      color: $white;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        background-color: $primary;
+      }
+    }
+
+    td:last-child button {
+      background-color: $bg;
+      color: $primary;
+
+      &:hover {
+        background-color: $secondary;
+        color: $white;
+      }
+    }
   }
 }
 
