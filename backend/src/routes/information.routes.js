@@ -36,22 +36,22 @@ function presentStage(stage) {
     slug: stage.slug,
     description: stage.description,
     topics: stage.topics
-    .map(({ topic }) => topic)
-    .filter((topic) => topic.slug !== stage.slug),
+      .map(({ topic }) => topic)
+      .filter((topic) => topic.slug !== stage.slug),
   };
 }
 
-router.get('/life-stages', async (_req, res, next) => {
+router.get("/life-stages", async (_req, res, next) => {
   try {
     const stages = await prisma.lifeStage.findMany({
-      orderBy: { title: 'asc' },
+      orderBy: { title: "asc" },
       select: stageSelect,
-    })
-    res.json({ data: stages.map(presentStage) })
+    });
+    res.json({ data: stages.map(presentStage) });
   } catch (error) {
-    next(error)
+    next(error);
   }
-})
+});
 
 router.get("/life-stages/:slug", async (req, res, next) => {
   try {
@@ -64,7 +64,7 @@ router.get("/life-stages/:slug", async (req, res, next) => {
         description: true,
 
         topics: {
-          orderBy: [{ sortOrder: 'asc' }, { topicId: 'asc' }],
+          orderBy: [{ sortOrder: "asc" }, { topicId: "asc" }],
           select: {
             topicId: true,
             parentTopicId: true,
@@ -80,60 +80,60 @@ router.get("/life-stages/:slug", async (req, res, next) => {
       });
     }
 
-   const hasScopedHierarchy = lifeStage.topics.some(
-    (link) => link.parentTopicId !== null
-   )
+    const hasScopedHierarchy = lifeStage.topics.some(
+      (link) => link.parentTopicId !== null,
+    );
 
-    const childrenByParent = new Map()
-    let allTopicIds
-    let rootTopicIds
+    const childrenByParent = new Map();
+    let allTopicIds;
+    let rootTopicIds;
 
     function addChild(parentId, childId, sortOrder) {
-      if (!childrenByParent.has(parentId)) childrenByParent.set(parentId, [])
-      childrenByParent.get(parentId).push({ childId, sortOrder })
+      if (!childrenByParent.has(parentId)) childrenByParent.set(parentId, []);
+      childrenByParent.get(parentId).push({ childId, sortOrder });
     }
 
     if (hasScopedHierarchy) {
-      allTopicIds = lifeStage.topics.map((link) => link.topicId)
-      const selectedIds = new Set(allTopicIds)
+      allTopicIds = lifeStage.topics.map((link) => link.topicId);
+      const selectedIds = new Set(allTopicIds);
 
       rootTopicIds = lifeStage.topics
-      .filter((link) => link.parentTopicId === null)
-      .map((link) => link.topicId)
+        .filter((link) => link.parentTopicId === null)
+        .map((link) => link.topicId);
 
       for (const link of lifeStage.topics) {
-        if (link.parentTopicId === null) continue
-        if (!selectedIds.has(link.parentTopicId)) continue
+        if (link.parentTopicId === null) continue;
+        if (!selectedIds.has(link.parentTopicId)) continue;
 
-        addChild(link.parentTopicId, link.topicId, link.sortOrder)
+        addChild(link.parentTopicId, link.topicId, link.sortOrder);
       }
     } else {
-      rootTopicIds = lifeStage.topics.map((link) => link.topicId)
+      rootTopicIds = lifeStage.topics.map((link) => link.topicId);
       const globalLinks = await prisma.topicRelation.findMany({
-        select: {parentId: true, childId: true, sortOrder: true},
-        orderBy: [{ sortOrder: 'asc' }, { childId: 'asc' }],
-    })
+        select: { parentId: true, childId: true, sortOrder: true },
+        orderBy: [{ sortOrder: "asc" }, { childId: "asc" }],
+      });
 
-    for (const link of globalLinks) {
-      addChild(link.parentId, link.childId, link.sortOrder)
-    }
-    const reachableIds = new Set(rootTopicIds)
-    const queue = [...rootTopicIds]
-
-    for (let index = 0; index < queue.length; index++) {
-      const children = childrenByParent.get(queue[index]) || []
-
-      for (const { childId } of children) {
-        if (reachableIds.has(childId)) continue
-        reachableIds.add(childId)
-        queue.push(childId)
+      for (const link of globalLinks) {
+        addChild(link.parentId, link.childId, link.sortOrder);
       }
+      const reachableIds = new Set(rootTopicIds);
+      const queue = [...rootTopicIds];
+
+      for (let index = 0; index < queue.length; index++) {
+        const children = childrenByParent.get(queue[index]) || [];
+
+        for (const { childId } of children) {
+          if (reachableIds.has(childId)) continue;
+          reachableIds.add(childId);
+          queue.push(childId);
+        }
+      }
+
+      allTopicIds = [...reachableIds];
     }
 
-    allTopicIds = [...reachableIds]
-  }
-
-   const [topics, topicContents] = await Promise.all([
+    const [topics, topicContents] = await Promise.all([
       prisma.topic.findMany({
         where: { id: { in: allTopicIds } },
         select: topicSummary,
@@ -156,31 +156,32 @@ router.get("/life-stages/:slug", async (req, res, next) => {
             },
           },
         },
-        orderBy: [{ sortOrder: 'asc' }, { contentId: 'asc' }],
+        orderBy: [{ sortOrder: "asc" }, { contentId: "asc" }],
       }),
-    ])
+    ]);
 
-    const topicsById = new Map(topics.map((topic) => [topic.id, topic]))
-    const contentsByTopic = new Map()
+    const topicsById = new Map(topics.map((topic) => [topic.id, topic]));
+    const contentsByTopic = new Map();
 
     for (const link of topicContents) {
-      if (!contentsByTopic.has(link.topicId)) contentsByTopic.set(link.topicId, [])
-      contentsByTopic.get(link.topicId).push(link.content)
+      if (!contentsByTopic.has(link.topicId))
+        contentsByTopic.set(link.topicId, []);
+      contentsByTopic.get(link.topicId).push(link.content);
     }
 
     for (const children of childrenByParent.values()) {
-      children.sort((a, b) =>
-        a.sortOrder - b.sortOrder ||
-        (topicsById.get(a.childId)?.title ?? '').localeCompare(
-          topicsById.get(b.childId)?.title ?? '',
-          'da',
-        ),
-      )
+      children.sort(
+        (a, b) =>
+          a.sortOrder - b.sortOrder ||
+          (topicsById.get(a.childId)?.title ?? "").localeCompare(
+            topicsById.get(b.childId)?.title ?? "",
+            "da",
+          ),
+      );
     }
 
-    
     function buildTopic(topicId, ancestors = new Set()) {
-      if (ancestors.has(topicId)) return null 
+      if (ancestors.has(topicId)) return null;
       const topic = topicsById.get(topicId);
       if (!topic) return null;
 
@@ -188,19 +189,23 @@ router.get("/life-stages/:slug", async (req, res, next) => {
       nextAncestors.add(topicId);
 
       const children = (childrenByParent.get(topicId) || [])
-        .map(({childId}) => buildTopic(childId, nextAncestors))
-      .filter(Boolean);
+        .map(({ childId }) => buildTopic(childId, nextAncestors))
+        .filter(Boolean);
 
       return {
         ...topic,
         contents: contentsByTopic.get(topicId) || [],
         children,
-      }
+      };
     }
-      const topicTree = rootTopicIds
-      .filter((topicId) => !hasScopedHierarchy || topicsById.get(topicId)?.slug !== lifeStage.slug)
+    const topicTree = rootTopicIds
+      .filter(
+        (topicId) =>
+          !hasScopedHierarchy ||
+          topicsById.get(topicId)?.slug !== lifeStage.slug,
+      )
       .map((topicId) => buildTopic(topicId))
-      .filter(Boolean)
+      .filter(Boolean);
 
     res.json({
       data: {
@@ -210,23 +215,23 @@ router.get("/life-stages/:slug", async (req, res, next) => {
         description: lifeStage.description,
         topics: topicTree,
       },
-    })
+    });
   } catch (error) {
-    next(error)
+    next(error);
   }
-})
+});
 
 router.get("/topics", async (_req, res, next) => {
   try {
     const topics = await prisma.topic.findMany({
       orderBy: { title: "asc" },
       select: topicSummary,
-    })
-    res.json({ data: topics })
+    });
+    res.json({ data: topics });
   } catch (error) {
-    next(error)
+    next(error);
   }
-})
+});
 
 router.get("/topics/:slug", async (req, res, next) => {
   try {
@@ -247,7 +252,7 @@ router.get("/topics/:slug", async (req, res, next) => {
           select: { content: { select: articleSummary } },
         },
       },
-    })
+    });
 
     if (!topic)
       return res.status(404).json({ message: "Emnet blev ikke fundet" });
@@ -262,32 +267,46 @@ router.get("/topics/:slug", async (req, res, next) => {
         parents: topic.parentRelations.map(({ parent }) => parent),
         articles: topic.contents.map(({ content }) => content),
       },
-    })
+    });
   } catch (error) {
-    next(error)
+    next(error);
   }
 });
 
 router.get("/contents", async (req, res, next) => {
   try {
-  const q = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 100) : "";
-  const contents = await prisma.content.findMany({
-    where: {
-      published: true,
-      ...(q
-        ? {
-            OR: [
-              { title: { contains: q, mode: "insensitive" } },
-              { description: { contains: q, mode: "insensitive" } },
-              { body: {contains: q, mode: "insensitive"}},
-            ],
-          }
-        : {}),
-    },
-    orderBy: { title: "asc" },
-    take: 50,
-    select: articleSummary,
-  })
+    const q =
+      typeof req.query.q === "string" ? req.query.q.trim().slice(0, 100) : "";
+
+    const contents = await prisma.content.findMany({
+      where: {
+        published: true,
+        ...(q
+          ? {
+              OR: [
+                { title: { contains: q, mode: "insensitive" } },
+                { description: { contains: q, mode: "insensitive" } },
+                { body: { contains: q, mode: "insensitive" } },
+              ],
+            }
+          : {}),
+      },
+      orderBy: { title: "asc" },
+      take: 50,
+      select: articleSummary,
+    });
+
+    const shouldLog = req.query.log === "true";
+
+    if (q.length >= 3 && shouldLog) {
+      await prisma.searchLog.create({
+        data: {
+          query: q,
+          resultCount: contents.length,
+        },
+      });
+    }
+
     res.json({ data: contents });
   } catch (error) {
     next(error);
@@ -305,7 +324,7 @@ router.get("/contents/:slug", async (req, res, next) => {
         sources: { select: { title: true, url: true } },
         topics: { select: { topic: { select: topicSummary } } },
       },
-    })
+    });
 
     if (!content)
       return res.status(404).json({ message: "Artiklen blev ikke fundet" });
@@ -321,9 +340,9 @@ router.get("/contents/:slug", async (req, res, next) => {
         sources: content.sources,
         topics: content.topics.map(({ topic }) => topic),
       },
-    })
+    });
   } catch (error) {
-    next(error)
+    next(error);
   }
 });
 

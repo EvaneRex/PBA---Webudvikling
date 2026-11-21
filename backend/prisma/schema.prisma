@@ -231,3 +231,13 @@ model FavoriteTopic {
   @@index([topicId])
   @@index([categoryId])
 }
+
+model SearchLog {
+  id          String   @id @default(uuid())
+  query       String
+  resultCount Int
+  searchedAt  DateTime @default(now())
+
+  @@index([searchedAt])
+  @@index([resultCount])
+}

@@ -99,4 +99,58 @@ router.delete(
     }
   },
 );
+
+router.get(
+  "/admin/dashboard",
+  requireAuth,
+  requireAdmin,
+  async (req, res, next) => {
+    try {
+      const userCount = await prisma.user.count({
+        where: { role: "USER" },
+      });
+
+      // Søgeordne bliver slettet fra db, når de er en måned gammel.
+      const oneMonthAgo = new Date();
+      oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+
+      await prisma.searchLog.deleteMany({
+        where: {
+          searchedAt: {
+            lt: oneMonthAgo,
+          },
+        },
+      });
+
+      const unsuccessfulSearches = await prisma.searchLog.groupBy({
+        by: ["query"],
+        where: {
+          resultCount: 0,
+        },
+        _count: {
+          query: true,
+        },
+        orderBy: {
+          _count: {
+            query: "desc",
+          },
+        },
+        take: 10,
+      });
+
+      res.json({
+        data: {
+          userCount,
+          unsuccessfulSearches: unsuccessfulSearches.map((item) => ({
+            query: item.query,
+            count: item._count.query,
+          })),
+        },
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
 export default router;
