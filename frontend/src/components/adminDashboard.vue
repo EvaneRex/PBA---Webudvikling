@@ -42,7 +42,10 @@ onMounted(loadDashboard)
       admin kodeord. Dertil er der sikkerhedsloggen i bunden som kan hjælpe med at identificere
       mistænksom adfærd bland brugere.
     </p>
-    <section class="search-overview">
+  </section>
+
+  <section class="admin-info">
+    <div class="search-overview">
       <h2>Søgninger uden resultater</h2>
       <button type="button" @click="loadDashboard">Opdatér</button>
       <table>
@@ -59,14 +62,22 @@ onMounted(loadDashboard)
           </tr>
         </tbody>
       </table>
-    </section>
-    <section class="admin-security">
-      <h2>Min sikkerhed</h2>
-      <p>Opdatér din egen adgangskode.</p>
+    </div>
+    <div class="ekstra-info">
+      <div class="users-added">
+        <h3>Brugere oprettet</h3>
+        <p>{{ dashboard.userCount }}</p>
+      </div>
+      <div class="admin-security">
+        <h3>Min sikkerhed</h3>
+        <p>Opdatér din egen adgangskode.</p>
 
-      <button type="button" @click="showPasswordModal = true">Skift adgangskode</button>
-    </section>
+        <button type="button" @click="showPasswordModal = true">Skift adgangskode</button>
+      </div>
+    </div>
   </section>
+
+  <section class="security-logs"></section>
 
   <Users v-if="showUsers" @close="closeUsers" />
 </template>
