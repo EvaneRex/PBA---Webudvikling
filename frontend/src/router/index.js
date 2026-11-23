@@ -5,6 +5,7 @@ import Profil from '../components/profil.vue'
 import LifeStage from '../components/lifeStage.vue'
 import TvingAdganskodeSkift from '../components/tvingAdganskodeSkift.vue'
 import AdminDashboard from '../components/adminDashboard.vue'
+import TopicPage from '../components/topicPage.vue'
 
 const routes = [
   {
@@ -25,6 +26,11 @@ const routes = [
     path: '/livsfase/:slug',
     name: 'lifeStage',
     component: LifeStage,
+  },
+  {
+    path: '/emne/:slug',
+    name: 'topicPage',
+    component: TopicPage,
   },
   {
     path: '/admin-dashboard',

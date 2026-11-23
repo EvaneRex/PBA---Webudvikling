@@ -233,6 +233,134 @@ router.get("/topics", async (_req, res, next) => {
   }
 });
 
+
+router.get("/topics/:slug/tree", async (req, res, next) => {
+  try {
+    const root = await prisma.topic.findUnique({
+      where: { slug: req.params.slug },
+      select: topicSummary,
+    })
+
+    if (!root) {
+      return res.status(404).json({
+        message: "Emnet blev ikke fundet",
+      })
+    }
+
+    const relations = await prisma.topicRelation.findMany({
+      select: {
+        parentId: true,
+        childId: true,
+        sortOrder: true,
+      },
+      orderBy: [
+        { sortOrder: "asc" },
+        { childId: "asc" },
+      ],
+    })
+
+    const childrenByParent = new Map()
+
+    for (const relation of relations) {
+      if (!childrenByParent.has(relation.parentId)) {
+        childrenByParent.set(relation.parentId, [])
+      }
+
+      childrenByParent.get(relation.parentId).push(relation.childId)
+    }
+
+    // Find alle underemner, også dem der ligger flere niveauer nede
+    const reachableIds = new Set([root.id])
+    const queue = [root.id]
+
+    for (let index = 0; index < queue.length; index++) {
+      const children = childrenByParent.get(queue[index]) || []
+
+      for (const childId of children) {
+        if (reachableIds.has(childId)) continue
+
+        reachableIds.add(childId)
+        queue.push(childId)
+      }
+    }
+
+    const ids = [...reachableIds]
+
+    const [topics, topicContents] = await Promise.all([
+      prisma.topic.findMany({
+        where: { id: { in: ids } },
+        select: topicSummary,
+      }),
+
+      prisma.topicContent.findMany({
+        where: {
+          topicId: { in: ids },
+          content: {
+            is: { published: true },
+          },
+        },
+        select: {
+          topicId: true,
+          content: {
+            select: {
+              id: true,
+              title: true,
+              slug: true,
+              description: true,
+              body: true,
+            },
+          },
+        },
+        orderBy: [
+          { sortOrder: "asc" },
+          { contentId: "asc" },
+        ],
+      }),
+    ])
+
+    const topicsById = new Map(
+      topics.map((topic) => [topic.id, topic])
+    )
+
+    const contentsByTopic = new Map()
+
+    for (const link of topicContents) {
+      if (!contentsByTopic.has(link.topicId)) {
+        contentsByTopic.set(link.topicId, [])
+      }
+
+      contentsByTopic.get(link.topicId).push(link.content)
+    }
+
+    function buildTopic(topicId, ancestors = new Set()) {
+      if (ancestors.has(topicId)) return null
+
+      const topic = topicsById.get(topicId)
+      if (!topic) return null
+
+      const nextAncestors = new Set(ancestors)
+      nextAncestors.add(topicId)
+
+      const children = (childrenByParent.get(topicId) || [])
+        .map((childId) => buildTopic(childId, nextAncestors))
+        .filter(Boolean)
+
+      return {
+        ...topic,
+        contents: contentsByTopic.get(topicId) || [],
+        children,
+      }
+    }
+
+    res.json({
+      data: buildTopic(root.id),
+    })
+  } catch (error) {
+    next(error)
+  }
+})
+
+
 router.get("/topics/:slug", async (req, res, next) => {
   try {
     const topic = await prisma.topic.findUnique({

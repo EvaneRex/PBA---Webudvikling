@@ -6,6 +6,7 @@ import arrowIcon from '../assets/Vector.svg'
 import { categoryIcons } from '@/utils/icons.js'
 import ExpandTransition from './ExpandTransition.vue'
 import bookmarkIcon from '../assets/bookmark.svg'
+import plusIcon from "../assets/plus.svg"
 
 // Emnerne skal senere komme fra backend
 const props = defineProps({
@@ -26,9 +27,13 @@ const props = defineProps({
     type: Object,
     default: null,
   },
+  activeTopics: {
+    type: Array,
+    default: () => [],
+  },
 })
 
-const emit = defineEmits(['close', 'select-topic', 'bookmarks-changed', 'login-required'])
+const emit = defineEmits(['close', 'select-topic', 'bookmarks-changed', 'active-topics-changed', 'login-required'])
 
 const modal = ref(null)
 const searchInput = ref(null)
@@ -54,6 +59,62 @@ const detailError = ref('')
 const currentTopic = computed(() => {
   return topicHistory.value.at(-1) ?? null
 })
+
+const savingActiveTopic = ref(false)
+const activeTopicError = ref('')
+
+const isCurrentTopicActive = computed(() => {
+  if (!currentTopic.value) return false
+
+  return props.activeTopics.some(
+    (topic) => topic.id === currentTopic.value.id,
+  )
+})
+
+async function toggleActiveTopic() {
+  if (!props.isLoggedIn) {
+    emit('login-required')
+    return
+  }
+
+  if (!currentTopic.value || savingActiveTopic.value) return
+
+  savingActiveTopic.value = true
+  activeTopicError.value = ''
+
+  const topicId = currentTopic.value.id
+  const wasActive = isCurrentTopicActive.value
+
+  try {
+    const response = await fetch(
+      wasActive
+        ? `${API_BASE_URL}/api/me/active-topics/${encodeURIComponent(topicId)}`
+        : `${API_BASE_URL}/api/me/active-topics`,
+      {
+        method: wasActive ? 'DELETE' : 'POST',
+        credentials: 'include',
+        ...(!wasActive && {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ topicId }),
+        }),
+      },
+    )
+
+    if (!response.ok) {
+      throw new Error('Kunne ikke opdatere dashboardet')
+    }
+
+    emit('active-topics-changed')
+    console.log('POST lykkedes – aktivt emne:', topicId)
+  } catch (error) {
+    console.error('Fejl ved aktivt emne:', error)
+    activeTopicError.value = error.message
+  } finally {
+    savingActiveTopic.value = false
+  }
+}
 
 // Filtrer emner efter brugerens søgning
 const filteredTopics = computed(() => {
@@ -508,7 +569,8 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
         <p v-else class="search-modal__empty">Ingen kategorier fundet.</p>
       </section>
       <section v-else class="search-modal__details">
-        <div class="search-modal__details-heading">
+       <div class="search-modal__details-heading">
+        <div class="search-modal__category-title">
           <img
             v-if="categoryIcons[currentTopic.slug]"
             :src="categoryIcons[currentTopic.slug]"
@@ -518,6 +580,34 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
 
           <h3>{{ currentTopic.title }}</h3>
         </div>
+
+        <button
+          type="button"
+          class="search-modal__dashboard-button"
+          :class="{
+            'search-modal__dashboard-button--active': isCurrentTopicActive,
+          }"
+          :disabled="savingActiveTopic"
+          :aria-pressed="isCurrentTopicActive"
+          @click="toggleActiveTopic"
+        >
+          <img :src="plusIcon" alt="" />
+
+          <span>
+            {{
+              savingActiveTopic
+                ? 'Gemmer...'
+                : isCurrentTopicActive
+                  ? 'Fjern fra dashboard'
+                  : 'Tilføj til dashboard'
+            }}
+          </span>
+        </button>
+      </div>
+
+      <p v-if="activeTopicError" role="alert">
+        {{ activeTopicError }}
+      </p>
 
         <p v-if="currentTopic.description">
           {{ currentTopic.description }}

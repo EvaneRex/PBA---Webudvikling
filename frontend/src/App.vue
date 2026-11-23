@@ -13,6 +13,7 @@ const router = useRouter()
 const isLoggedIn = ref(false)
 const currentUser = ref(null)
 const selectedLifeStages = ref([])
+const activeTopics = ref([])
 const showLogin = ref(false)
 const showRegister = ref(false)
 const showSearch = ref(false)
@@ -45,6 +46,31 @@ async function loadTopics() {
     console.error('Fejl ved hentning af kategorier:', error)
   }
 }
+
+async function loadActiveTopics() {
+  if (!isLoggedIn.value) {
+    activeTopics.value = []
+    return
+  }
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/me/active-topics`, {
+      credentials: 'include',
+    })
+
+    if (!response.ok) {
+      throw new Error('Kunne ikke hente aktive emner')
+    }
+
+    const result = await response.json()
+    activeTopics.value = result.data || []
+    console.log('Aktive emner fra backend:', result)
+  } catch (error) {
+    console.error('Fejl ved aktive emner:', error)
+    activeTopics.value = []
+  }
+}
+
 const bookmarks = ref([])
 const selectedBookmark = ref(null)
 
@@ -93,6 +119,7 @@ async function checkLogin() {
     selectedLifeStages.value = user.lifeStages || []
 
     await loadBookmarks()
+    await loadActiveTopics()
 
     if (user.mustChangePassword && router.currentRoute.value.name !== 'changePassword') {
       await router.push('/skift-adgangskode')
@@ -181,6 +208,7 @@ async function handleLogout() {
     isLoggedIn.value = false
     bookmarks.value = []
     selectedLifeStages.value = []
+    activeTopics.value = []
 
     router.push('/dashboard')
   } catch (error) {
@@ -231,13 +259,21 @@ const emit = defineEmits(['password-changed'])
         @life-stages-updated="checkLogin"
         @profile-updated="handleProfileUpdated"
         @account-deleted="handleAccountDeleted"
+        @active-topics-changed="loadActiveTopics"
+        @login-required="openLogin"
         v-bind="
           route.name === 'dashboard'
             ? {
                 isLoggedIn,
                 selectedLifeStages,
+                activeTopics,
                 user: currentUser,
               }
+            : route.name === 'topicPage'
+              ? {
+                isLoggedIn,
+                activeTopics,
+              }  
             : route.name === 'profil'
               ? {
                   user: currentUser,
@@ -263,6 +299,8 @@ const emit = defineEmits(['password-changed'])
       :is-logged-in="isLoggedIn"
       :bookmarks="bookmarks"
       :initial-bookmark="selectedBookmark"
+      :active-topics="activeTopics"
+      @active-topics-changed="loadActiveTopics"
       @bookmarks-changed="loadBookmarks"
       @login-required="handleBookmarkLoginRequired"
       @close="

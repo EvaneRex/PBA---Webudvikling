@@ -166,6 +166,107 @@ router.get("/me", requireAuth, async (req, res, next) => {
   }
 });
 
+// Hent brugerens aktive emner
+router.get("/me/active-topics", requireAuth, async (req, res, next) => {
+  try {
+    const activeTopics = await prisma.userActiveTopic.findMany({
+      where: {
+        userId: req.user.id,
+      },
+      orderBy: [
+        { sortOrder: "asc" },
+        { activatedAt: "asc" },
+      ],
+      select: {
+        topic: {
+          select: {
+            id: true,
+            title: true,
+            slug: true,
+            description: true,
+          },
+        },
+      },
+    })
+
+    res.json({
+      data: activeTopics.map((item) => item.topic),
+    })
+  } catch (error) {
+    next(error)
+  }
+})
+
+
+// Tilføj et emne til dashboardet
+router.post("/me/active-topics", requireAuth, async (req, res, next) => {
+  try {
+    const { topicId } = req.body ?? {}
+
+    if (typeof topicId !== "string" || !topicId.trim()) {
+      return res.status(400).json({
+        message: "Ugyldigt emne",
+      })
+    }
+
+    const topic = await prisma.topic.findUnique({
+      where: { id: topicId },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        description: true,
+      },
+    })
+
+    if (!topic) {
+      return res.status(404).json({
+        message: "Emnet blev ikke fundet",
+      })
+    }
+
+    await prisma.userActiveTopic.upsert({
+      where: {
+        userId_topicId: {
+          userId: req.user.id,
+          topicId: topic.id,
+        },
+      },
+      update: {},
+      create: {
+        userId: req.user.id,
+        topicId: topic.id,
+      },
+    })
+
+    res.json({
+      message: "Emnet er tilføjet til dashboardet",
+      data: topic,
+    })
+  } catch (error) {
+    next(error)
+  }
+})
+
+
+// Fjern et emne fra dashboardet
+router.delete("/me/active-topics/:topicId", requireAuth, async (req, res, next) => {
+  try {
+    await prisma.userActiveTopic.deleteMany({
+      where: {
+        userId: req.user.id,
+        topicId: req.params.topicId,
+      },
+    })
+
+    res.json({
+      message: "Emnet er fjernet fra dashboardet",
+    })
+  } catch (error) {
+    next(error)
+  }
+})
+
 // Når brugeren logger ud
 router.post("/logout", async (req, res, next) => {
   try {

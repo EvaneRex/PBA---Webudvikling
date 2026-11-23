@@ -1,7 +1,8 @@
 <script setup>
 import { API_BASE_URL } from '@/api.js'
 import { ref, computed, onMounted } from 'vue'
-import { lifeStageIcons } from '@/utils/icons.js'
+import { lifeStageIcons, categoryIcons } from '@/utils/icons.js'
+
 
 const props = defineProps({
   isLoggedIn: {
@@ -17,6 +18,10 @@ const props = defineProps({
   user: {
     type: Object,
     default: null,
+  },
+  activeTopics: {
+    type: Array,
+    default: () => [],
   },
 })
 
@@ -128,7 +133,48 @@ onMounted(fetchLifeStages)
 
       <p v-else>Der er endnu ingen livsfaser at vise.</p>
     </section>
+    
+    <section
+      v-if="props.isLoggedIn && props.activeTopics.length"
+      class="dashboard-active-topics"
+    >
+      <h2>Mine aktive emner</h2>
 
-    <!-- AKTIVE EMNER OG TJEKLISTER TILFØJES SENERE -->
+      <div class="life-stage-grid">
+        <RouterLink
+          v-for="topic in props.activeTopics"
+          :key="topic.id"
+          :to="{
+            name: 'topicPage',
+            params: { slug: topic.slug },
+          }"
+          class="life-stage-card"
+        >
+          <div class="life-stage-card-header">
+            <div class="life-stage-card-heading">
+              <img
+                v-if="categoryIcons[topic.slug]"
+                :src="categoryIcons[topic.slug]"
+                alt=""
+                class="life-stage-card-icon"
+              />
+
+              <h2>{{ topic.title }}</h2>
+            </div>
+
+            <span class="life-stage-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </div>
+
+          <p>
+            {{
+              topic.description ||
+              `Find information om ${topic.title.toLowerCase()}.`
+            }}
+          </p>
+        </RouterLink>
+      </div>
+    </section>
   </section>
 </template>
