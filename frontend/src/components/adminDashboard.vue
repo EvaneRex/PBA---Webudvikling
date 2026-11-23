@@ -2,13 +2,14 @@
 import { computed, ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Users from './users.vue'
-
+import refreshIcon from '../assets/refresh.svg'
+import usersIcon from '../assets/users.svg'
 import { API_BASE_URL } from '../api.js'
 
 const route = useRoute()
 const router = useRouter()
 const showPasswordModal = ref(false)
-
+const isRefreshing = ref(false)
 const showUsers = computed(() => route.query.dialog === 'users')
 const dashboard = ref({
   userCount: 0,
@@ -20,14 +21,20 @@ function closeUsers() {
 }
 
 async function loadDashboard() {
-  const response = await fetch(`${API_BASE_URL}/api/admin/dashboard`, {
-    credentials: 'include',
-  })
+  isRefreshing.value = true
 
-  const data = await response.json()
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/admin/dashboard`, {
+      credentials: 'include',
+    })
 
-  if (response.ok) {
-    dashboard.value = data.data
+    const data = await response.json()
+
+    if (response.ok) {
+      dashboard.value = data.data
+    }
+  } finally {
+    isRefreshing.value = false
   }
 }
 
@@ -42,12 +49,24 @@ onMounted(loadDashboard)
       admin kodeord. Dertil er der sikkerhedsloggen i bunden som kan hjælpe med at identificere
       mistænksom adfærd bland brugere.
     </p>
+    <hr />
   </section>
 
   <section class="admin-info">
     <div class="search-overview">
-      <h2>Søgninger uden resultater</h2>
-      <button type="button" @click="loadDashboard">Opdatér</button>
+      <div class="search-top">
+        <h2>Søgninger uden resultater</h2>
+        <button
+          type="button"
+          class="refresh-button"
+          :class="{ 'refresh-button--loading': isRefreshing }"
+          :disabled="isRefreshing"
+          aria-label="Opdatér dashboard"
+          @click="loadDashboard"
+        >
+          <img :src="refreshIcon" alt="" />
+        </button>
+      </div>
       <table>
         <thead>
           <tr>
@@ -65,8 +84,9 @@ onMounted(loadDashboard)
     </div>
     <div class="ekstra-info">
       <div class="users-added">
-        <h3>Brugere oprettet</h3>
-        <p>{{ dashboard.userCount }}</p>
+        <img :src="usersIcon" alt="" class="users-icon" />
+        <span>Brugere oprettet:</span>
+        <span>{{ dashboard.userCount }}</span>
       </div>
       <div class="admin-security">
         <h3>Min sikkerhed</h3>
@@ -77,7 +97,7 @@ onMounted(loadDashboard)
     </div>
   </section>
 
-  <section class="security-logs"></section>
+  <section class="security-logs"><hr /></section>
 
   <Users v-if="showUsers" @close="closeUsers" />
 </template>
