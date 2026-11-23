@@ -22,6 +22,10 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  initialBookmark: {
+    type: Object,
+    default: null,
+  },
 })
 
 const emit = defineEmits(['close', 'select-topic', 'bookmarks-changed', 'login-required'])
@@ -63,10 +67,15 @@ const filteredTopics = computed(() => {
 })
 
 // Åbn modalen, når komponenten vises
-onMounted(() => {
+onMounted(async () => {
   modal.value?.showModal()
-  searchInput.value?.focus()
-})
+  
+  if (props.initialBookmark) {
+    await openInitialBookmark()
+  } else {
+    searchInput.value?.focus()
+  }
+  })
 
 function closeModal() {
   modal.value?.close()
@@ -255,6 +264,52 @@ async function toggleSubtopic(topic) {
     if (requestId === subtopicRequest) {
       loadingSubtopic.value = false
     }
+  }
+}
+
+async function openInitialBookmark() {
+  const bookmark = props.initialBookmark
+
+  if (!bookmark) return
+
+  if (bookmark.type !== 'topic') {
+    detailError.value = 'Bogmærket er ikke et underemne.'
+    return
+  }
+
+  try {
+    const categorySlug = bookmark.category?.slug
+
+    if (!categorySlug) {
+      throw new Error('Bogmærket mangler en kategori')
+    }
+
+    const response = await fetch(
+      `${API_BASE_URL}/api/topics/${encodeURIComponent(categorySlug)}`
+    )
+
+    if (!response.ok) {
+      throw new Error('Kunne ikke hente kategorien')
+    }
+
+    const result = await response.json()
+    const category = result.data
+
+    topicHistory.value = [category]
+
+    const subtopic = (category.subtopics ?? []).find(
+      (item) => item.id === bookmark.id
+    )
+
+    if (!subtopic) {
+      throw new Error('Kunne ikke finde det gemte underemne i kategorien')
+    }
+
+    await toggleSubtopic(subtopic)
+
+  } catch (error) {
+    console.error('Fejl ved åbning af bogmærke:', error)
+    detailError.value = error.message
   }
 }
 
