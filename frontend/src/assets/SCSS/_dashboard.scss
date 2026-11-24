@@ -136,13 +136,59 @@
   }
 }
 
-.checklist-accordion { background: #f3f7f6; border-radius: 1.25rem; color: #173f45; overflow: hidden; }
-.checklist-accordion__toggle { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; padding: 1rem 1.25rem; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
-.checklist-accordion__content { padding: 0 1.25rem 1rem; }
-.checklist-accordion__item { display: flex; gap: .9rem; align-items: center; padding: .75rem 0; border-bottom: 1px solid #b4cdd0; cursor: pointer; }
-.checklist-accordion__item:last-child { border-bottom: 0; }
-.checklist-accordion__item input { accent-color: #173f45; width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
-.checklist-accordion__done { text-decoration: line-through; opacity: .65; }
+.checklist-accordion__arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+  transform: rotate(0deg);
+
+  &--closed {
+    transform: rotate(180deg);
+  }
+}
+
+.checklist-accordion { 
+  background: #f3f7f6; 
+  border-radius: 1.25rem; 
+  color: $primary; 
+  overflow: hidden; 
+}
+.checklist-accordion__toggle { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  gap: 1rem; width: 100%; 
+  padding: 1rem 1.25rem; 
+  border: 0; background: transparent; 
+  color: inherit; font: inherit; 
+  font-weight: 700; 
+  cursor: pointer; 
+  text-align: left; 
+}
+.checklist-accordion__content { 
+  padding: 0 1.25rem 1rem; 
+}
+.checklist-accordion__item { 
+  display: flex; 
+  gap: .9rem; 
+  align-items: center; 
+  padding: .75rem 0; 
+  border-bottom: 1px solid $dividerLight; 
+  cursor: pointer; 
+}
+.checklist-accordion__item:last-child { 
+  border-bottom: 0; 
+}
+.checklist-accordion__item input { 
+  accent-color: $primary; 
+  width: 1.25rem; 
+  height: 1.25rem; 
+  flex-shrink: 0; 
+}
+.checklist-accordion__done { 
+  text-decoration: line-through; 
+  opacity: .65; 
+}
 
 // TABLET
 
