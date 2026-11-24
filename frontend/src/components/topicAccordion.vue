@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import ExpandTransition from './ExpandTransition.vue';
+import ArticleBody from './ArticleBody.vue'
 
 
 defineProps({
@@ -74,16 +75,7 @@ function formatArticleBody(body) {
           </h3>
 
           <div class="topic-accordion__body">
-            <p
-              v-for="(paragraph, index) in formatArticleBody(content.body)"
-              :key="index"
-              :class="{
-                'topic-accordion__bullet':
-                  paragraph.startsWith('•') || paragraph.startsWith('–')
-              }"
-            >
-              {{ paragraph }}
-            </p>
+            <ArticleBody :body="content.body"/>
           </div>
         </article>
 
