@@ -314,8 +314,57 @@
       color: $white;
     }
   }
+
+  .user-refresh {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    .refresh-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      margin: 0 16px 0 0;
+      padding: 18px;
+      border: none;
+      color: $white;
+      border-radius: 50%;
+      background: $cta;
+      cursor: pointer;
+
+      img {
+        width: 20px;
+        height: 20px;
+      }
+
+      &:hover {
+        background: $ctaHover;
+        color: $white;
+      }
+    }
+  }
 }
 
+.refresh-button--loading img {
+  animation: dashboard-refresh 0.6s linear infinite;
+}
+
+@keyframes dashboard-refresh {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.refresh-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
 .sikkerhedslog {
   width: calc(100vw - 40px);
   max-height: 90vh;

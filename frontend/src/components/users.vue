@@ -2,24 +2,33 @@
 import { onMounted, ref } from 'vue'
 import { API_BASE_URL } from '../api.js'
 import closeIcon from '../assets/close.svg'
+import refreshIcon from '../assets/refresh-hvid.svg'
 
 const emit = defineEmits(['close'])
 const users = ref([])
 const errorMessage = ref('')
+const isRefreshing = ref(false)
 
 async function loadUsers() {
-  const response = await fetch(`${API_BASE_URL}/api/admin/users`, {
-    credentials: 'include',
-  })
+  isRefreshing.value = true
 
-  const data = await response.json()
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/admin/users`, {
+      credentials: 'include',
+    })
 
-  if (!response.ok) {
-    errorMessage.value = data.message || 'Brugerne kunne ikke hentes'
-    return
+    const data = await response.json()
+
+    if (!response.ok) {
+      errorMessage.value = data.message || 'Brugerne kunne ikke hentes'
+      return
+    }
+
+    users.value = data.data
+    errorMessage.value = ''
+  } finally {
+    isRefreshing.value = false
   }
-
-  users.value = data.data
 }
 
 async function forcePasswordChange(user) {
@@ -70,8 +79,19 @@ onMounted(loadUsers)
       <img :src="closeIcon" alt="" />
     </button>
 
-    <h2>Bruger oversigt</h2>
-
+    <div class="user-refresh">
+      <h2>Bruger oversigt</h2>
+      <button
+        type="button"
+        class="refresh-button"
+        :class="{ 'refresh-button--loading': isRefreshing }"
+        :disabled="isRefreshing"
+        aria-label="Opdatér brugeroversigt"
+        @click="loadUsers"
+      >
+        <img :src="refreshIcon" alt="" />
+      </button>
+    </div>
     <p v-if="errorMessage" role="alert">
       {{ errorMessage }}
     </p>
