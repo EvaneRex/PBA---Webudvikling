@@ -102,11 +102,6 @@ function toggleLifeStage(lifeStage) {
     selectedLifeStages.value.push(lifeStage)
   }
 }
-
-function previousStep() {
-  errorMessage.value = ''
-  step.value = 1
-}
 </script>
 
 <template>

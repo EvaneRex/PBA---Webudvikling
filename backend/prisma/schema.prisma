@@ -23,6 +23,7 @@ model User {
   topicFavorite FavoriteTopic[]
   lifeStages   UserLifeStage[]
   activeTopics UserActiveTopic[]
+  securityLogs SecurityLog[]
   checklistProgress UserChecklistItem[]
 }
 
@@ -245,6 +246,23 @@ model SearchLog {
 
   @@index([searchedAt])
   @@index([resultCount])
+}
+
+model SecurityLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  email     String?
+  action    String
+  status    String
+  severity  String   @default("INFO")
+  ipAddress String?
+  route     String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([severity])
 }
 
 model Checklist {

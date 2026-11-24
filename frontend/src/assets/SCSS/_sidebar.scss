@@ -359,6 +359,12 @@
     }
   }
 
+  // Admin sidebars knapper
+  .admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
   // FOOTER
 
   .menu-footer {

@@ -14,6 +14,7 @@ import {
   isValidSessionToken,
 } from "../lib/session.js";
 import { formatName } from "../lib/formatName.js";
+import { createSecurityLog } from "../lib/securityLog.js";
 
 const router = Router();
 
@@ -80,6 +81,14 @@ router.post("/login", loginRatelimit, validateLogin, async (req, res, next) => {
     const passwordIsValid = await verifyPassword(passwordHash, password);
 
     if (!user || !passwordIsValid) {
+      await createSecurityLog({
+        req,
+        email: email.trim().toLowerCase(),
+        action: "LOGIN_FAILED",
+        status: "AFVIST",
+        severity: "WARNING",
+      });
+
       return res.status(401).json({
         message: "Forkert email eller adgangskode",
       });
@@ -103,6 +112,15 @@ router.post("/login", loginRatelimit, validateLogin, async (req, res, next) => {
     res.cookie(SESSION_COOKIE_NAME, token, {
       ...sessionCookieOptions,
       maxAge: SESSION_DURATION,
+    });
+
+    await createSecurityLog({
+      req,
+      userId: user.id,
+      email: user.email,
+      action: "LOGIN_SUCCESS",
+      status: "GENNEMFØRT",
+      severity: "INFO",
     });
 
     res.json({
@@ -173,10 +191,7 @@ router.get("/me/active-topics", requireAuth, async (req, res, next) => {
       where: {
         userId: req.user.id,
       },
-      orderBy: [
-        { sortOrder: "asc" },
-        { activatedAt: "asc" },
-      ],
+      orderBy: [{ sortOrder: "asc" }, { activatedAt: "asc" }],
       select: {
         topic: {
           select: {
@@ -187,26 +202,25 @@ router.get("/me/active-topics", requireAuth, async (req, res, next) => {
           },
         },
       },
-    })
+    });
 
     res.json({
       data: activeTopics.map((item) => item.topic),
-    })
+    });
   } catch (error) {
-    next(error)
+    next(error);
   }
-})
-
+});
 
 // Tilføj et emne til dashboardet
 router.post("/me/active-topics", requireAuth, async (req, res, next) => {
   try {
-    const { topicId } = req.body ?? {}
+    const { topicId } = req.body ?? {};
 
     if (typeof topicId !== "string" || !topicId.trim()) {
       return res.status(400).json({
         message: "Ugyldigt emne",
-      })
+      });
     }
 
     const topic = await prisma.topic.findUnique({
@@ -217,12 +231,12 @@ router.post("/me/active-topics", requireAuth, async (req, res, next) => {
         slug: true,
         description: true,
       },
-    })
+    });
 
     if (!topic) {
       return res.status(404).json({
         message: "Emnet blev ikke fundet",
-      })
+      });
     }
 
     await prisma.userActiveTopic.upsert({
@@ -237,35 +251,38 @@ router.post("/me/active-topics", requireAuth, async (req, res, next) => {
         userId: req.user.id,
         topicId: topic.id,
       },
-    })
+    });
 
     res.json({
       message: "Emnet er tilføjet til dashboardet",
       data: topic,
-    })
+    });
   } catch (error) {
-    next(error)
+    next(error);
   }
-})
-
+});
 
 // Fjern et emne fra dashboardet
-router.delete("/me/active-topics/:topicId", requireAuth, async (req, res, next) => {
-  try {
-    await prisma.userActiveTopic.deleteMany({
-      where: {
-        userId: req.user.id,
-        topicId: req.params.topicId,
-      },
-    })
+router.delete(
+  "/me/active-topics/:topicId",
+  requireAuth,
+  async (req, res, next) => {
+    try {
+      await prisma.userActiveTopic.deleteMany({
+        where: {
+          userId: req.user.id,
+          topicId: req.params.topicId,
+        },
+      });
 
-    res.json({
-      message: "Emnet er fjernet fra dashboardet",
-    })
-  } catch (error) {
-    next(error)
-  }
-})
+      res.json({
+        message: "Emnet er fjernet fra dashboardet",
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 // Når brugeren logger ud
 router.post("/logout", async (req, res, next) => {

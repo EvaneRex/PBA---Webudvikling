@@ -2,6 +2,7 @@
 import { computed, ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Users from './users.vue'
+import SecurityLogs from './securityLog.vue'
 import refreshIcon from '../assets/refresh.svg'
 import usersIcon from '../assets/users.svg'
 import { API_BASE_URL } from '../api.js'
@@ -15,6 +16,11 @@ const dashboard = ref({
   userCount: 0,
   unsuccessfulSearches: [],
 })
+const showSecurityLogs = computed(() => route.query.dialog === 'security-logs')
+
+function closeSecurityLogs() {
+  router.push('/admin-dashboard')
+}
 
 function closeUsers() {
   router.push('/admin-dashboard')
@@ -45,9 +51,9 @@ onMounted(loadDashboard)
   <section class="admin-dashboard">
     <h1>Admin dashboard</h1>
     <p>
-      Se hvilke søgeord der ikke har resultater, hvor mange brugere der er oprettet samt ændring af
-      admin kodeord. Dertil er der sikkerhedsloggen i bunden som kan hjælpe med at identificere
-      mistænksom adfærd bland brugere.
+      Se hvilke søgeord der ikke har resultater, dette er emner der kan undersøges og tilføjes til
+      siden. Derudover er der en oversigt over antallet af brugere der har oprettet sig. I sidebaren
+      finder du en bruger oversigt samt en sikkerhedslog.
     </p>
     <hr />
   </section>
@@ -97,7 +103,6 @@ onMounted(loadDashboard)
     </div>
   </section>
 
-  <section class="security-logs"><hr /></section>
-
   <Users v-if="showUsers" @close="closeUsers" />
+  <SecurityLogs v-if="showSecurityLogs" @close="closeSecurityLogs" />
 </template>

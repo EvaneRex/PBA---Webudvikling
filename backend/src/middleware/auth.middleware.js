@@ -6,6 +6,8 @@ import {
   isValidSessionToken,
 } from "../lib/session.js";
 
+import { createSecurityLog } from "../lib/securityLog.js";
+
 export async function requireAuth(req, res, next) {
   try {
     const token = req.cookies?.[SESSION_COOKIE_NAME];
@@ -47,11 +49,19 @@ export async function requireAuth(req, res, next) {
   }
 }
 
-export function requireAdmin(req, res, next) {
+export async function requireAdmin(req, res, next) {
   if (req.user.role !== "ADMIN") {
+    await createSecurityLog({
+      req,
+      action: "UNAUTHORIZED_API_ACCESS",
+      status: "AFVIST",
+      severity: "DANGER",
+    });
+
     return res.status(403).json({
       message: "Adgang nægtet",
     });
   }
+
   next();
 }
