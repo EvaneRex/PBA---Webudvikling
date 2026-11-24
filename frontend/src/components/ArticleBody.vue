@@ -53,12 +53,27 @@ const blocks = computed(() => {
         continue
     }
 
-    if (line.startsWith('• ')) {
-      flushParagraph()
-      list.push(line.slice(2).trim())
+   const isHeading =
+    /^#{1,6}\s+/.test(line) ||
+    (
+        line.length <= 90 &&
+        line.endsWith('?')
+    )
+
+    if (isHeading) {
+    flushParagraph()
+    flushList()
+
+    result.push({
+        type: 'heading',
+        text: line.replace(/^#{1,6}\s+/, ''),
+    })
+    } else if (line.startsWith('• ')) {
+    flushParagraph()
+    list.push(line.slice(2).trim())
     } else {
-      flushList()
-      paragraph.push(line)
+    flushList()
+    paragraph.push(line)
     }
   }
 
@@ -72,11 +87,15 @@ const blocks = computed(() => {
 <template>
   <div class="article-body-format">
     <template v-for="(block, index) in blocks" :key="index">
-      <p v-if="block.type === 'paragraph'">
+      <h4 v-if="block.type === 'heading'">
         {{ block.text }}
-      </p>
+        </h4>
 
-      <ul v-else>
+        <p v-else-if="block.type === 'paragraph'">
+        {{ block.text }}
+        </p>
+
+        <ul v-else>
         <li v-for="(item, itemIndex) in block.items" :key="itemIndex">
           {{ item }}
         </li>
