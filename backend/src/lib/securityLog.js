@@ -16,7 +16,7 @@ export async function createSecurityLog({
       status,
       severity,
       ipAddress: req.ip,
-      route: req.originalUrl,
+      route: req.path,
     },
   });
 }
