@@ -2,11 +2,13 @@
 import { ref } from 'vue'
 import closeIcon from '../assets/close.svg'
 import { API_BASE_URL } from '../api.js'
+import { useModal } from '@/composables/useModal'
 
 const emit = defineEmits(['close', 'account-deleted'])
 
 const password = ref('')
 const errorMessage = ref('')
+const { modal, closeModal, handleBackdropClick } = useModal()
 
 async function deleteAccount() {
   errorMessage.value = ''
@@ -44,9 +46,8 @@ async function deleteAccount() {
 </script>
 
 <template>
-  <div class="modal-overlay" @click="emit('close')"></div>
-  <dialog open class="modal slet">
-    <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
+  <dialog ref="modal" class="modal slet" @click="handleBackdropClick" @close="emit('close')">
+    <button class="modalClose" type="button" aria-label="Luk" @click="closeModal">
       <img :src="closeIcon" alt="" />
     </button>
 
@@ -70,7 +71,7 @@ async function deleteAccount() {
 
       <div class="sletAnullerKnap">
         <button type="submit">Slet konto</button>
-        <button type="button" @click="emit('close')">Annuller</button>
+        <button type="button" @click="closeModal">Annuller</button>
       </div>
     </form>
   </dialog>

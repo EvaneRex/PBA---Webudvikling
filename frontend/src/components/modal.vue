@@ -6,7 +6,7 @@ import arrowIcon from '../assets/Vector.svg'
 import { categoryIcons } from '@/utils/icons.js'
 import ExpandTransition from './ExpandTransition.vue'
 import bookmarkIcon from '../assets/bookmark.svg'
-import plusIcon from "../assets/plus.svg"
+import plusIcon from '../assets/plus.svg'
 import ArticleBody from './ArticleBody.vue'
 import closeIcon from '../assets/close.svg'
 
@@ -35,7 +35,13 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['close', 'select-topic', 'bookmarks-changed', 'active-topics-changed', 'login-required'])
+const emit = defineEmits([
+  'close',
+  'select-topic',
+  'bookmarks-changed',
+  'active-topics-changed',
+  'login-required',
+])
 
 const modal = ref(null)
 const searchInput = ref(null)
@@ -68,9 +74,7 @@ const activeTopicError = ref('')
 const isCurrentTopicActive = computed(() => {
   if (!currentTopic.value) return false
 
-  return props.activeTopics.some(
-    (topic) => topic.id === currentTopic.value.id,
-  )
+  return props.activeTopics.some((topic) => topic.id === currentTopic.value.id)
 })
 
 async function toggleActiveTopic() {
@@ -132,13 +136,13 @@ const filteredTopics = computed(() => {
 // Åbn modalen, når komponenten vises
 onMounted(async () => {
   modal.value?.showModal()
-  
+
   if (props.initialBookmark) {
     await openInitialBookmark()
   } else {
     searchInput.value?.focus()
   }
-  })
+})
 
 function closeModal() {
   modal.value?.close()
@@ -347,9 +351,7 @@ async function openInitialBookmark() {
       throw new Error('Bogmærket mangler en kategori')
     }
 
-    const response = await fetch(
-      `${API_BASE_URL}/api/topics/${encodeURIComponent(categorySlug)}`
-    )
+    const response = await fetch(`${API_BASE_URL}/api/topics/${encodeURIComponent(categorySlug)}`)
 
     if (!response.ok) {
       throw new Error('Kunne ikke hente kategorien')
@@ -360,16 +362,13 @@ async function openInitialBookmark() {
 
     topicHistory.value = [category]
 
-    const subtopic = (category.subtopics ?? []).find(
-      (item) => item.id === bookmark.id
-    )
+    const subtopic = (category.subtopics ?? []).find((item) => item.id === bookmark.id)
 
     if (!subtopic) {
       throw new Error('Kunne ikke finde det gemte underemne i kategorien')
     }
 
     await toggleSubtopic(subtopic)
-
   } catch (error) {
     console.error('Fejl ved åbning af bogmærke:', error)
     detailError.value = error.message
@@ -429,6 +428,20 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
     controller.abort()
   })
 })
+
+function handleBackdropClick(event) {
+  const rect = modal.value.getBoundingClientRect()
+
+  const clickedOutside =
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom
+
+  if (clickedOutside) {
+    closeModal()
+  }
+}
 </script>
 
 <template>
@@ -436,6 +449,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
     ref="modal"
     class="search-modal"
     aria-labelledby="search-modal-title"
+    @click="handleBackdropClick"
     @close="emit('close')"
   >
     <button v-if="currentTopic" type="button" class="search-modal__back" @click="goBack">←</button>
@@ -448,12 +462,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
         <h2 id="search-modal-title">Hvad søger du efter?</h2>
       </div>
 
-      <button
-        type="button"
-        class="modalClose"
-        aria-label="Luk søgning"
-        @click="closeModal"
-      >
+      <button type="button" class="modalClose" aria-label="Luk søgning" @click="closeModal">
         <img :src="closeIcon" alt="" />
       </button>
     </div>
@@ -508,7 +517,6 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
 
             <!-- ARTIKELINDHOLD -->
             <div v-if="expandedArticle?.id === content.id" class="search-modal__article-content">
-
               <div class="search-modal__article-body">
                 <ArticleBody :body="expandedArticle.body" />
               </div>
@@ -560,45 +568,45 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
         <p v-else class="search-modal__empty">Ingen kategorier fundet.</p>
       </section>
       <section v-else class="search-modal__details">
-       <div class="search-modal__details-heading">
-        <div class="search-modal__category-title">
-          <img
-            v-if="categoryIcons[currentTopic.slug]"
-            :src="categoryIcons[currentTopic.slug]"
-            alt=""
-            class="search-modal__category-icon"
-          />
+        <div class="search-modal__details-heading">
+          <div class="search-modal__category-title">
+            <img
+              v-if="categoryIcons[currentTopic.slug]"
+              :src="categoryIcons[currentTopic.slug]"
+              alt=""
+              class="search-modal__category-icon"
+            />
 
-          <h3>{{ currentTopic.title }}</h3>
+            <h3>{{ currentTopic.title }}</h3>
+          </div>
+
+          <button
+            type="button"
+            class="search-modal__dashboard-button"
+            :class="{
+              'search-modal__dashboard-button--active': isCurrentTopicActive,
+            }"
+            :disabled="savingActiveTopic"
+            :aria-pressed="isCurrentTopicActive"
+            @click="toggleActiveTopic"
+          >
+            <img :src="plusIcon" alt="" />
+
+            <span>
+              {{
+                savingActiveTopic
+                  ? 'Gemmer...'
+                  : isCurrentTopicActive
+                    ? 'Fjern fra dashboard'
+                    : 'Tilføj til dashboard'
+              }}
+            </span>
+          </button>
         </div>
 
-        <button
-          type="button"
-          class="search-modal__dashboard-button"
-          :class="{
-            'search-modal__dashboard-button--active': isCurrentTopicActive,
-          }"
-          :disabled="savingActiveTopic"
-          :aria-pressed="isCurrentTopicActive"
-          @click="toggleActiveTopic"
-        >
-          <img :src="plusIcon" alt="" />
-
-          <span>
-            {{
-              savingActiveTopic
-                ? 'Gemmer...'
-                : isCurrentTopicActive
-                  ? 'Fjern fra dashboard'
-                  : 'Tilføj til dashboard'
-            }}
-          </span>
-        </button>
-      </div>
-
-      <p v-if="activeTopicError" role="alert">
-        {{ activeTopicError }}
-      </p>
+        <p v-if="activeTopicError" role="alert">
+          {{ activeTopicError }}
+        </p>
 
         <p v-if="currentTopic.description">
           {{ currentTopic.description }}

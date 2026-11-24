@@ -2,6 +2,7 @@
 import { API_BASE_URL } from '@/api.js'
 import { ref } from 'vue'
 import closeIcon from '../assets/close.svg'
+import { useModal } from '@/composables/useModal'
 
 const name = ref('')
 const email = ref('')
@@ -12,6 +13,7 @@ const errorMessage = ref('')
 const step = ref(1)
 const emit = defineEmits(['user-created', 'close'])
 const successMessage = ref('')
+const { modal, closeModal, handleBackdropClick } = useModal()
 
 async function createUser() {
   errorMessage.value = ''
@@ -105,8 +107,8 @@ function toggleLifeStage(lifeStage) {
 </script>
 
 <template>
-  <dialog open class="modalOpret modal">
-    <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
+  <dialog ref="modal" class="modalOpret modal" @click="handleBackdropClick" @close="emit('close')">
+    <button class="modalClose" type="button" aria-label="Luk" @click="closeModal">
       <img :src="closeIcon" alt="" />
     </button>
     <form @submit.prevent="createUser">

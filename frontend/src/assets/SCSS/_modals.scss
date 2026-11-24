@@ -11,6 +11,10 @@
   border: 0;
   border-radius: $br20;
   background-color: $white;
+  &::backdrop {
+    background: rgba(32, 62, 69, 0.7);
+    backdrop-filter: blur(4px);
+  }
 }
 
 .modalClose {
@@ -212,6 +216,7 @@
     }
   }
 }
+
 .sletAnullerKnap {
   display: grid;
   grid-template-columns: 1fr;
@@ -222,6 +227,7 @@
     margin: 0;
   }
 }
+
 .slet {
   form {
     button:first-of-type {
@@ -234,13 +240,6 @@
       }
     }
   }
-}
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9;
-  background: rgba(32, 62, 69, 0.7);
-  backdrop-filter: blur(4px);
 }
 
 .brugeroversigt {
@@ -632,7 +631,7 @@
   scrollbar-color: $bg transparent;
 
   &::backdrop {
-    background-color: rgba(20, 50, 55, 0.7);
+    background-color: rgba(32, 62, 69, 0.7);
     backdrop-filter: blur(4px);
   }
 

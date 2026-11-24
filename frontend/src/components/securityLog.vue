@@ -2,10 +2,12 @@
 import { onMounted, ref } from 'vue'
 import { API_BASE_URL } from '../api.js'
 import closeIcon from '../assets/close.svg'
+import { useModal } from '@/composables/useModal'
 
 const emit = defineEmits(['close'])
 const logs = ref([])
 const errorMessage = ref('')
+const { modal, closeModal, handleBackdropClick } = useModal()
 
 async function loadLogs() {
   const response = await fetch(`${API_BASE_URL}/api/admin/security-logs`, {
@@ -26,10 +28,13 @@ onMounted(loadLogs)
 </script>
 
 <template>
-  <div class="modal-overlay" @click="emit('close')"></div>
-
-  <dialog open class="modal sikkerhedslog">
-    <button type="button" class="modalClose" aria-label="Luk sikkerhedslog" @click="emit('close')">
+  <dialog
+    ref="modal"
+    class="modal sikkerhedslog"
+    @click="handleBackdropClick"
+    @close="emit('close')"
+  >
+    <button type="button" class="modalClose" aria-label="Luk sikkerhedslog" @click="closeModal">
       <img :src="closeIcon" alt="" />
     </button>
 

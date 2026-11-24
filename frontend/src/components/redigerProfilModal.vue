@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import closeIcon from '../assets/close.svg'
 import { API_BASE_URL } from '../api.js'
+import { useModal } from '@/composables/useModal'
 
 const props = defineProps({
   user: {
@@ -9,7 +10,7 @@ const props = defineProps({
     default: null,
   },
 })
-const emit = defineEmits(['close', 'profile-updated'])
+const emit = defineEmits(['profile-updated', 'close'])
 const name = ref(props.user?.name ?? '')
 const email = ref(props.user?.email ?? '')
 const newPassword = ref('')
@@ -17,6 +18,7 @@ const repeatPassword = ref('')
 const currentPassword = ref('')
 const errorMessage = ref('')
 const successMessage = ref('')
+const { modal, closeModal, handleBackdropClick } = useModal()
 
 async function updateProfile() {
   errorMessage.value = ''
@@ -63,15 +65,13 @@ async function updateProfile() {
   }
 
   emit('profile-updated', data)
-  emit('close')
+  closeModal()
 }
 </script>
 
 <template>
-  <div class="modal-overlay" @click="emit('close')"></div>
-
-  <dialog open class="modal opdater">
-    <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
+  <dialog ref="modal" class="modal opdater" @click="handleBackdropClick" @close="emit('close')">
+    <button class="modalClose" type="button" aria-label="Luk" @click="closeModal">
       <img :src="closeIcon" alt="" />
     </button>
 
