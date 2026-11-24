@@ -8,6 +8,7 @@ import userRoutes from "./routes/user.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
 import { requireSameOrigin } from "./middleware/csrf.js";
 import bookmarkRoutes from "./routes/bookmarks.routes.js";
+import checklistRoutes from './routes/checklist.routes.js'
 
 const app = express();
 
@@ -36,6 +37,7 @@ app.use("/api", informationRoutes);
 app.use("/api", userRoutes);
 app.use("/api", adminRoutes);
 app.use("/api", bookmarkRoutes);
+app.use('/api', checklistRoutes)
 app.use((error, req, res, next) => {
   console.error(error);
 

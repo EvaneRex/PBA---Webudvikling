@@ -1,7 +1,8 @@
 <script setup>
 import { API_BASE_URL } from '@/api.js'
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { lifeStageIcons, categoryIcons } from '@/utils/icons.js'
+import ChecklistAccordion from './ChecklistAccordion.vue'
 
 
 const props = defineProps({
@@ -28,6 +29,10 @@ const props = defineProps({
 const allLifeStages = ref([])
 const isLoading = ref(true)
 const errorMessage = ref('')
+
+const checklists = ref([])
+const checklistsLoading = ref(false)
+const checklistError = ref('')
 
 async function fetchLifeStages() {
   try {
@@ -69,6 +74,57 @@ const firstName = computed(() => {
   return props.user.name.trim().split(/\s+/)[0]
 })
 
+async function fetchChecklists() {
+  if (!props.isLoggedIn) {
+    checklists.value = []
+    return
+  }
+
+  checklistsLoading.value = true
+  checklistError.value = ''
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/me/checklists`, {
+      credentials: 'include',
+    })
+
+    if (!response.ok) {
+      throw new Error('Kunne ikke hente tjeklister')
+    }
+
+    const result = await response.json()
+    checklists.value = result.data || []
+  } catch (error) {
+    console.error('Fejl ved hentning af tjeklister:', error)
+    checklistError.value = 'Tjeklisterne kunne ikke hentes.'
+  } finally {
+    checklistsLoading.value = false
+  }
+}
+
+function getLifeStageChecklist(lifeStageId) {
+  return checklists.value.find(
+    (checklist) => checklist.lifeStageId === lifeStageId,
+  ) ?? null
+}
+
+function getTopicChecklist(topicId) {
+  return checklists.value.find(
+    (checklist) => checklist.topicId === topicId,
+  ) ?? null
+}
+
+watch(
+  () => [
+    props.isLoggedIn,
+    props.user?.id,
+    JSON.stringify(props.selectedLifeStages),
+    JSON.stringify(props.activeTopics.map((topic) => topic.id)),
+  ],
+  fetchChecklists,
+  { immediate: true },
+)
+
 onMounted(fetchLifeStages)
 </script>
 
@@ -98,42 +154,50 @@ onMounted(fetchLifeStages)
       </p>
       
       <div v-else-if="visibleLifeStages.length" class="life-stage-grid">
-        <RouterLink
+        <div
           v-for="lifeStage in visibleLifeStages"
           :key="lifeStage.id"
-          :to="{
-            name: 'lifeStage',
-            params: { slug: lifeStage.slug },
-          }"
-          class="life-stage-card"
+          class="dashboard-card-group"
         >
-          <div class="life-stage-card-header">
-            <div class="life-stage-card-heading">
-              <img
-                  v-if="lifeStageIcons[lifeStage.slug]"
-                  :src="lifeStageIcons[lifeStage.slug]"
-                  alt=""
-                  class="life-stage-card-icon"
-                />
-                
-                <h2>
-                {{ lifeStage.title }}
-              </h2>
+          <RouterLink
+            :to="{
+              name: 'lifeStage',
+              params: { slug: lifeStage.slug },
+            }"
+            class="life-stage-card"
+          >
+            <div class="life-stage-card-header">
+              <div class="life-stage-card-heading">
+                <img
+                    v-if="lifeStageIcons[lifeStage.slug]"
+                    :src="lifeStageIcons[lifeStage.slug]"
+                    alt=""
+                    class="life-stage-card-icon"
+                  />
+                  
+                  <h2>
+                  {{ lifeStage.title }}
+                </h2>
+              </div>
+                <span class="life-stage-arrow" aria-hidden="true"> ↗ </span>
             </div>
-              <span class="life-stage-arrow" aria-hidden="true"> ↗ </span>
-          </div>
 
-          <p>
-            {{ lifeStage.description || `Find information om ${lifeStage.title.toLowerCase()}.` }}
-          </p>
-        </RouterLink>
+            <p>
+              {{ lifeStage.description || `Find information om ${lifeStage.title.toLowerCase()}.` }}
+            </p>
+          </RouterLink>
+          <ChecklistAccordion
+            v-if="props.isLoggedIn && getLifeStageChecklist(lifeStage.id)"
+            :checklist="getLifeStageChecklist(lifeStage.id)"
+          />
+        </div>
       </div>
 
       <p v-else-if="props.isLoggedIn">Du har endnu ikke valgt nogen livsfaser.</p>
 
       <p v-else>Der er endnu ingen livsfaser at vise.</p>
     </section>
-    
+
     <section
       v-if="props.isLoggedIn && props.activeTopics.length"
       class="dashboard-active-topics"
@@ -141,40 +205,49 @@ onMounted(fetchLifeStages)
       <h2>Mine aktive emner</h2>
 
       <div class="life-stage-grid">
-        <RouterLink
+        <div
           v-for="topic in props.activeTopics"
           :key="topic.id"
-          :to="{
-            name: 'topicPage',
-            params: { slug: topic.slug },
-          }"
-          class="life-stage-card"
+          class="dashboard-card-group"
         >
-          <div class="life-stage-card-header">
-            <div class="life-stage-card-heading">
-              <img
-                v-if="categoryIcons[topic.slug]"
-                :src="categoryIcons[topic.slug]"
-                alt=""
-                class="life-stage-card-icon"
-              />
+          <RouterLink
+            :to="{
+              name: 'topicPage',
+              params: { slug: topic.slug },
+            }"
+            class="life-stage-card"
+          >
+            <div class="life-stage-card-header">
+              <div class="life-stage-card-heading">
+                <img
+                  v-if="categoryIcons[topic.slug]"
+                  :src="categoryIcons[topic.slug]"
+                  alt=""
+                  class="life-stage-card-icon"
+                />
 
-              <h2>{{ topic.title }}</h2>
+                <h2>{{ topic.title }}</h2>
+              </div>
+
+              <span class="life-stage-arrow" aria-hidden="true">
+                ↗
+              </span>
             </div>
 
-            <span class="life-stage-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </div>
+            <p>
+              {{
+                topic.description ||
+                `Find information om ${topic.title.toLowerCase()}.`
+              }}
+            </p>
+          </RouterLink>
 
-          <p>
-            {{
-              topic.description ||
-              `Find information om ${topic.title.toLowerCase()}.`
-            }}
-          </p>
-        </RouterLink>
+          <ChecklistAccordion
+            v-if="getTopicChecklist(topic.id)"
+            :checklist="getTopicChecklist(topic.id)"
+          />
       </div>
-    </section>
+    </div>
+  </section>
   </section>
 </template>

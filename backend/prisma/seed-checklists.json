@@ -1,0 +1,514 @@
+[
+  {
+    "slug": "lifestage-studerende",
+    "title": "Se tjekliste",
+    "lifeStageSlug": "studerende",
+    "topicSlug": null,
+    "items": [
+      {
+        "key": "su",
+        "text": "Har du undersøgt, om du kan få SU, og hvordan du søger?"
+      },
+      {
+        "key": "studiebolig",
+        "text": "Har du undersøgt studiebolig og eventuel boligstøtte?"
+      },
+      {
+        "key": "budget",
+        "text": "Har du lavet et budget for din studietid?"
+      },
+      {
+        "key": "studieordning",
+        "text": "Har du læst din studieordning og de vigtigste frister?"
+      },
+      {
+        "key": "boeger",
+        "text": "Har du undersøgt udgifter og mulige tilskud til bøger?"
+      },
+      {
+        "key": "studierabat",
+        "text": "Har du undersøgt relevante studierabatter?"
+      },
+      {
+        "key": "arbejde",
+        "text": "Har du planlagt, hvordan du vil balancere studie og arbejde?"
+      },
+      {
+        "key": "praktik",
+        "text": "Har du undersøgt muligheder og frister for praktik?"
+      }
+    ]
+  },
+  {
+    "slug": "lifestage-arbejdsliv",
+    "title": "Se tjekliste",
+    "lifeStageSlug": "arbejdsliv",
+    "topicSlug": null,
+    "items": [
+      {
+        "key": "cv",
+        "text": "Har du opdateret dit CV og din ansøgning?"
+      },
+      {
+        "key": "kontrakt",
+        "text": "Har du læst og forstået din ansættelseskontrakt?"
+      },
+      {
+        "key": "loen",
+        "text": "Har du kontrolleret din første lønseddel?"
+      },
+      {
+        "key": "skat",
+        "text": "Har du tjekket forskudsopgørelse og relevante fradrag?"
+      },
+      {
+        "key": "fagforening",
+        "text": "Har du undersøgt fagforening og a-kasse?"
+      },
+      {
+        "key": "rettigheder",
+        "text": "Har du sat dig ind i ferie, sygdom og medarbejderrettigheder?"
+      },
+      {
+        "key": "pension",
+        "text": "Har du undersøgt din pensionsordning og eventuel fritvalgsordning?"
+      },
+      {
+        "key": "loensikring",
+        "text": "Har du overvejet, om lønsikring er relevant for dig?"
+      }
+    ]
+  },
+  {
+    "slug": "lifestage-familieliv",
+    "title": "Se tjekliste",
+    "lifeStageSlug": "familieliv",
+    "topicSlug": null,
+    "items": [
+      {
+        "key": "budget",
+        "text": "Har I lavet et budget for familiens nye udgifter?"
+      },
+      {
+        "key": "boernepenge",
+        "text": "Har I undersøgt reglerne for børne- og ungeydelse?"
+      },
+      {
+        "key": "barsel",
+        "text": "Har I planlagt barsel og undersøgt økonomien under orloven?"
+      },
+      {
+        "key": "pasning",
+        "text": "Har I undersøgt muligheder, priser og opskrivning til pasning?"
+      },
+      {
+        "key": "vaccination",
+        "text": "Har I sat jer ind i børnevaccinationsprogrammet?"
+      },
+      {
+        "key": "sygedag",
+        "text": "Har I undersøgt jeres muligheder ved barnets første sygedag?"
+      },
+      {
+        "key": "bolig",
+        "text": "Har I overvejet, om boligen passer til familiens behov?"
+      }
+    ]
+  },
+  {
+    "slug": "lifestage-parforhold-og-samliv",
+    "title": "Se tjekliste",
+    "lifeStageSlug": "parforhold-og-samliv",
+    "topicSlug": null,
+    "items": [
+      {
+        "key": "budget",
+        "text": "Har I talt om fælles budget og fælles eller separate konti?"
+      },
+      {
+        "key": "udgifter",
+        "text": "Har I aftalt, hvordan I fordeler fælles udgifter?"
+      },
+      {
+        "key": "ejerskab",
+        "text": "Har I talt om, hvem der ejer hvad?"
+      },
+      {
+        "key": "kontrakt",
+        "text": "Har I undersøgt, om en samlivskontrakt er relevant?"
+      },
+      {
+        "key": "forsikringer",
+        "text": "Har I gennemgået jeres forsikringer som par?"
+      },
+      {
+        "key": "gaeld",
+        "text": "Har I talt om eksisterende lån og eventuel fælles gæld?"
+      },
+      {
+        "key": "arv",
+        "text": "Har I overvejet pension, begunstigelse og testamente?"
+      }
+    ]
+  },
+  {
+    "slug": "lifestage-senior",
+    "title": "Se tjekliste",
+    "lifeStageSlug": "senior",
+    "topicSlug": null,
+    "items": [
+      {
+        "key": "pension",
+        "text": "Har du fået overblik over dine pensionsordninger?"
+      },
+      {
+        "key": "budget",
+        "text": "Har du lavet et budget for økonomien som pensionist?"
+      },
+      {
+        "key": "forsikring",
+        "text": "Har du gennemgået dine forsikringer og faste udgifter?"
+      },
+      {
+        "key": "bolig",
+        "text": "Har du overvejet, om din bolig passer til dine fremtidige behov?"
+      },
+      {
+        "key": "arv",
+        "text": "Har du overvejet testamente og andre relevante aftaler?"
+      },
+      {
+        "key": "fritid",
+        "text": "Har du undersøgt aktiviteter og muligheder i din fritid?"
+      },
+      {
+        "key": "rejse",
+        "text": "Har du undersøgt rejseforsikring, hvis du planlægger at rejse?"
+      }
+    ]
+  },
+  {
+    "slug": "topic-bolig",
+    "title": "Se tjekliste",
+    "lifeStageSlug": null,
+    "topicSlug": "bolig",
+    "items": [
+      {
+        "key": "udlejer",
+        "text": "Har du undersøgt udlejeren, fx anmeldelser på Trustpilot?"
+      },
+      {
+        "key": "lejekontrakt",
+        "text": "Har du læst lejekontrakten og vilkårene grundigt?"
+      },
+      {
+        "key": "budget",
+        "text": "Har du lavet et budget med husleje, aconto og øvrige boligudgifter?"
+      },
+      {
+        "key": "boligstoette",
+        "text": "Har du undersøgt, om du kan søge boligstøtte?"
+      },
+      {
+        "key": "indbo",
+        "text": "Har du undersøgt og eventuelt oprettet indboforsikring?"
+      },
+      {
+        "key": "adresse",
+        "text": "Har du styr på adresseændring og flytning?"
+      },
+      {
+        "key": "stroem",
+        "text": "Har du fået styr på el- og eventuelle andre forsyningsaftaler?"
+      },
+      {
+        "key": "indflytning",
+        "text": "Har du dokumenteret boligens stand ved indflytning?"
+      },
+      {
+        "key": "fraflytning",
+        "text": "Har du undersøgt regler og frister ved fraflytning og depositum?"
+      }
+    ]
+  },
+  {
+    "slug": "topic-barsel",
+    "title": "Se tjekliste",
+    "lifeStageSlug": null,
+    "topicSlug": "barsel",
+    "items": [
+      {
+        "key": "startdato",
+        "text": "Har du undersøgt, hvornår din barsel kan begynde?"
+      },
+      {
+        "key": "fordeling",
+        "text": "Har I talt om fordeling af orloven og øremærket barsel?"
+      },
+      {
+        "key": "arbejdsgiver",
+        "text": "Har du undersøgt, hvornår du skal give arbejdsgiveren besked?"
+      },
+      {
+        "key": "overenskomst",
+        "text": "Har du talt med arbejdsgiveren om overenskomst og barselsaftaler?"
+      },
+      {
+        "key": "oekonomi",
+        "text": "Har du undersøgt løn under barsel og eventuelle barselsdagpenge?"
+      },
+      {
+        "key": "plan",
+        "text": "Har I lagt en foreløbig plan for orlovsperioderne?"
+      },
+      {
+        "key": "saerlig",
+        "text": "Har du undersøgt reglerne for din situation, hvis du er studerende, ledig eller selvstændig?"
+      },
+      {
+        "key": "tilbage",
+        "text": "Har du talt med arbejdspladsen om tilbagevenden efter barsel?"
+      }
+    ]
+  },
+  {
+    "slug": "topic-oekonomi",
+    "title": "Se tjekliste",
+    "lifeStageSlug": null,
+    "topicSlug": "oekonomi",
+    "items": [
+      {
+        "key": "budget",
+        "text": "Har du lagt et budget over indtægter og udgifter?"
+      },
+      {
+        "key": "buffer",
+        "text": "Har du overvejet en opsparing til uforudsete udgifter?"
+      },
+      {
+        "key": "bank",
+        "text": "Har du undersøgt, om din bank og konti passer til dine behov?"
+      },
+      {
+        "key": "laan",
+        "text": "Har du fået overblik over eventuelle lån og gæld?"
+      },
+      {
+        "key": "rente",
+        "text": "Har du undersøgt renter og vilkår på eventuelle lån?"
+      },
+      {
+        "key": "skat",
+        "text": "Har du gennemgået skat og relevante fradrag?"
+      },
+      {
+        "key": "pension",
+        "text": "Har du undersøgt din pensionsopsparing?"
+      },
+      {
+        "key": "investering",
+        "text": "Har du sat dig ind i risiko, før du eventuelt investerer?"
+      }
+    ]
+  },
+  {
+    "slug": "topic-boern",
+    "title": "Se tjekliste",
+    "lifeStageSlug": null,
+    "topicSlug": "boern",
+    "items": [
+      {
+        "key": "pasning",
+        "text": "Har du undersøgt dagpleje, vuggestue eller børnehave?"
+      },
+      {
+        "key": "opskrivning",
+        "text": "Har du undersøgt opskrivningsfrister til pasning?"
+      },
+      {
+        "key": "udgifter",
+        "text": "Har du lavet et budget for udgifter til barnet?"
+      },
+      {
+        "key": "ydelse",
+        "text": "Har du undersøgt børne- og ungeydelse?"
+      },
+      {
+        "key": "vaccination",
+        "text": "Har du undersøgt barnets vaccinationer?"
+      },
+      {
+        "key": "sygedag",
+        "text": "Har du undersøgt reglerne på dit arbejde ved barnets sygdom?"
+      },
+      {
+        "key": "skole",
+        "text": "Har du undersøgt skole og SFO, hvis det er relevant?"
+      }
+    ]
+  },
+  {
+    "slug": "topic-forsikringer",
+    "title": "Se tjekliste",
+    "lifeStageSlug": null,
+    "topicSlug": "forsikringer",
+    "items": [
+      {
+        "key": "overblik",
+        "text": "Har du lavet et overblik over dine nuværende forsikringer?"
+      },
+      {
+        "key": "indbo",
+        "text": "Har du undersøgt behovet for indboforsikring?"
+      },
+      {
+        "key": "ulykke",
+        "text": "Har du undersøgt behovet for ulykkesforsikring?"
+      },
+      {
+        "key": "ansvar",
+        "text": "Har du undersøgt, hvordan dit ansvar er dækket?"
+      },
+      {
+        "key": "bolig",
+        "text": "Har du undersøgt husforsikring, hvis du ejer bolig?"
+      },
+      {
+        "key": "rejse",
+        "text": "Har du undersøgt rejseforsikring, hvis du rejser?"
+      },
+      {
+        "key": "sammenlign",
+        "text": "Har du sammenlignet dækning, selvrisiko og pris?"
+      },
+      {
+        "key": "behov",
+        "text": "Har du opdateret forsikringerne efter ændringer i dit liv?"
+      }
+    ]
+  },
+  {
+    "slug": "topic-kaeledyr",
+    "title": "Se tjekliste",
+    "lifeStageSlug": null,
+    "topicSlug": "kaeledyr",
+    "items": [
+      {
+        "key": "budget",
+        "text": "Har du lavet et budget for foder, udstyr og dyrlæge?"
+      },
+      {
+        "key": "valg",
+        "text": "Har du undersøgt, hvilket dyr der passer til din hverdag?"
+      },
+      {
+        "key": "dyrlage",
+        "text": "Har du fundet en dyrlæge?"
+      },
+      {
+        "key": "vacciner",
+        "text": "Har du undersøgt vaccinationer og forebyggende pleje?"
+      },
+      {
+        "key": "forsikring",
+        "text": "Har du undersøgt relevante og eventuelt lovpligtige forsikringer?"
+      },
+      {
+        "key": "registrering",
+        "text": "Har du undersøgt regler for chip, registrering og hundetegn, hvis relevant?"
+      },
+      {
+        "key": "udstyr",
+        "text": "Har du anskaffet nødvendigt udstyr til dit kæledyr?"
+      },
+      {
+        "key": "pasning",
+        "text": "Har du planlagt pasning under ferie eller fravær?"
+      },
+      {
+        "key": "rejse",
+        "text": "Har du undersøgt pas og transportkrav, hvis dyret skal med på rejse?"
+      }
+    ]
+  },
+  {
+    "slug": "topic-rejser-udland",
+    "title": "Se tjekliste",
+    "lifeStageSlug": null,
+    "topicSlug": "rejser-udland",
+    "items": [
+      {
+        "key": "pas",
+        "text": "Har du tjekket pas og eventuelle visumkrav?"
+      },
+      {
+        "key": "rejsevejledning",
+        "text": "Har du læst rejsevejledningen for destinationen?"
+      },
+      {
+        "key": "sygesikring",
+        "text": "Har du undersøgt dækningen fra det blå sygesikringskort?"
+      },
+      {
+        "key": "forsikring",
+        "text": "Har du tjekket din rejseforsikring?"
+      },
+      {
+        "key": "vaccination",
+        "text": "Har du undersøgt anbefalede vaccinationer og medicinregler?"
+      },
+      {
+        "key": "pakning",
+        "text": "Har du lavet en pakkeliste?"
+      },
+      {
+        "key": "feriepenge",
+        "text": "Har du undersøgt feriepenge, hvis det er relevant?"
+      },
+      {
+        "key": "kaeledyr",
+        "text": "Har du undersøgt kravene til rejse med kæledyr, hvis du tager et med?"
+      }
+    ]
+  },
+  {
+    "slug": "topic-transport",
+    "title": "Se tjekliste",
+    "lifeStageSlug": null,
+    "topicSlug": "transport",
+    "items": [
+      {
+        "key": "behov",
+        "text": "Har du overvejet, hvilken transportform der passer til dit behov?"
+      },
+      {
+        "key": "budget",
+        "text": "Har du sammenlignet de samlede udgifter til transport?"
+      },
+      {
+        "key": "bilforsikring",
+        "text": "Har du undersøgt forsikring, hvis du har eller vil købe bil?"
+      },
+      {
+        "key": "bilkoeb",
+        "text": "Har du undersøgt stand og eventuel restgæld ved køb af brugt bil?"
+      },
+      {
+        "key": "leasing",
+        "text": "Har du sammenlignet køb og leasing, hvis det er relevant?"
+      },
+      {
+        "key": "vedligehold",
+        "text": "Har du lagt budget til bilens vedligeholdelse og afgifter?"
+      },
+      {
+        "key": "offentlig",
+        "text": "Har du undersøgt billetter eller pendlerkort til offentlig transport?"
+      },
+      {
+        "key": "fradrag",
+        "text": "Har du undersøgt, om du er berettiget til kørselsfradrag?"
+      }
+    ]
+  }
+]

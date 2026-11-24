@@ -24,6 +24,7 @@ model User {
   lifeStages   UserLifeStage[]
   activeTopics UserActiveTopic[]
   securityLogs SecurityLog[]
+  checklistProgress UserChecklistItem[]
 }
 
 // SESSIONER
@@ -54,7 +55,9 @@ model LifeStage {
 
   topics TopicLifeStage[]
   users  UserLifeStage[]
+  checklists Checklist[]
 }
+
 
 // EMNER OG UNDEREMNER
 
@@ -79,6 +82,8 @@ model Topic {
   favoritedTopics    FavoriteTopic[] @relation("FavoriteTopicTarget")
   favoriteCategories FavoriteTopic[] @relation("FavoriteTopicCategory")
   favoriteContents   Favorite[]      @relation("FavoriteContentCategory")
+
+  checklists Checklist[]
 }
 
 // RELATIONER MELLEM EMNER OG UNDEREMNER
@@ -258,4 +263,58 @@ model SecurityLog {
 
   @@index([createdAt])
   @@index([severity])
+}
+
+model Checklist {
+  id          String @id @default(uuid())
+  slug        String @unique
+  title       String
+  lifeStageId String?
+  topicId     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  lifeStage LifeStage? @relation(fields: [lifeStageId], references: [id], onDelete: Cascade)
+  topic     Topic? @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  items ChecklistItem[]
+
+  @@index([lifeStageId])
+  @@index([topicId])
+}
+
+
+//
+// PUNKTER PÅ TJEKLISTEN
+//
+
+model ChecklistItem {
+  id          String @id @default(uuid())
+  checklistId String
+  key         String
+  text        String
+  sortOrder   Int @default(0)
+
+  checklist Checklist @relation(fields: [checklistId], references: [id], onDelete: Cascade)
+
+  progress UserChecklistItem[]
+
+  @@unique([checklistId, key])
+}
+
+
+//
+// BRUGERENS AFKRYDSNINGER
+//
+
+model UserChecklistItem {
+  userId      String
+  itemId      String
+  completedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item ChecklistItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([userId, itemId])
 }
