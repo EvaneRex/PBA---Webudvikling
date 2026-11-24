@@ -8,6 +8,7 @@ import ExpandTransition from './ExpandTransition.vue'
 import bookmarkIcon from '../assets/bookmark.svg'
 import plusIcon from "../assets/plus.svg"
 import ArticleBody from './ArticleBody.vue'
+import closeIcon from '../assets/close.svg'
 
 // Emnerne skal senere komme fra backend
 const props = defineProps({
@@ -453,7 +454,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
         aria-label="Luk søgning"
         @click="closeModal"
       >
-        &times;
+        <img :src="closeIcon" alt="" />
       </button>
     </div>
 
@@ -507,9 +508,6 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
 
             <!-- ARTIKELINDHOLD -->
             <div v-if="expandedArticle?.id === content.id" class="search-modal__article-content">
-              <p v-if="expandedArticle.description">
-                {{ expandedArticle.description }}
-              </p>
 
               <div class="search-modal__article-body">
                 <ArticleBody :body="expandedArticle.body" />
@@ -752,10 +750,6 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
 
               <!-- ARTIKELINDHOLD -->
               <div v-if="expandedArticle?.id === content.id" class="search-modal__article-content">
-                <p v-if="expandedArticle.description">
-                  {{ expandedArticle.description }}
-                </p>
-
                 <div class="search-modal__article-body">
                   <ArticleBody :body="expandedArticle.body" />
                 </div>
