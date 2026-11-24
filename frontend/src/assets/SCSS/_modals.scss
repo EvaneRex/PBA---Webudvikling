@@ -21,8 +21,13 @@
   background: transparent;
 
   img {
-    width: 20px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
+    padding: 4px;
+    border-radius: 5px;
+    &:hover {
+      background-color: $bg;
+    }
   }
 }
 
@@ -674,30 +679,6 @@
   &__eyebrow {
     color: $secondary;
     font-size: 13px;
-  }
-
-  &__close {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-
-    width: 32px;
-    height: 32px;
-    padding: 0;
-
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-
-    color: $primary;
-    font-size: 26px;
-
-    cursor: pointer;
-
-    &:hover {
-      background-color: $bg;
-    }
   }
 
   // SØGEFELT
