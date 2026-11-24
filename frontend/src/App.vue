@@ -311,7 +311,7 @@ const emit = defineEmits(['password-changed'])
       @active-topics-changed="loadActiveTopics"
       @bookmarks-changed="loadBookmarks"
       @login-required="handleBookmarkLoginRequired"
-      @close="((showSearch = false), (selectedBookmark = null))"
+      @close="((showSearch = false), (selectedBookmark = null), closeModals)"
     />
     <TvingAdganskodeSkift v-if="currentUser?.mustChangePassword" @password-changed="checkLogin" />
   </main>
