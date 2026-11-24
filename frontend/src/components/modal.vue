@@ -450,7 +450,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
 
       <button
         type="button"
-        class="search-modal__close"
+        class="search-modal__modalClose"
         aria-label="Luk søgning"
         @click="closeModal"
       >
