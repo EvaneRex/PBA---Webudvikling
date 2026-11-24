@@ -13,6 +13,12 @@ export async function requireAuth(req, res, next) {
     const token = req.cookies?.[SESSION_COOKIE_NAME];
 
     if (!isValidSessionToken(token)) {
+      await createSecurityLog({
+        req,
+        action: "UNAUTHORIZED_API_ACCESS",
+        status: "AFVIST",
+        severity: "DANGER",
+      });
       return res.status(401).json({
         message: "Du skal være logget ind",
       });
@@ -36,6 +42,12 @@ export async function requireAuth(req, res, next) {
     });
 
     if (!session || session.expiresAt <= new Date()) {
+      await createSecurityLog({
+        req,
+        action: "SESSION_EXPIRED",
+        status: "AFVIST",
+        severity: "WARNING",
+      });
       return res.status(401).json({
         message: "Din session er udløbet eller ugyldig",
       });
@@ -53,6 +65,8 @@ export async function requireAdmin(req, res, next) {
   if (req.user.role !== "ADMIN") {
     await createSecurityLog({
       req,
+      userId: req.user.id,
+      email: req.user.email,
       action: "UNAUTHORIZED_API_ACCESS",
       status: "AFVIST",
       severity: "DANGER",

@@ -184,17 +184,22 @@ function handleBookmarkLoginRequired() {
   openLogin()
 }
 
-async function handleLoginSuccess() {
+async function handleLoginSuccess(loginData) {
   showLogin.value = false
+
   await checkLogin()
 
-  if (currentUser.value?.mustChangePassword) {
+  if (loginData?.mustChangePassword) {
+    await router.push('/skift-adgangskode')
     return
   }
 
-  if (currentUser.value?.role === 'ADMIN') {
+  if (loginData?.role === 'ADMIN') {
     await router.push('/admin-dashboard')
+    return
   }
+
+  await router.push('/dashboard')
 }
 
 async function handleLogout() {

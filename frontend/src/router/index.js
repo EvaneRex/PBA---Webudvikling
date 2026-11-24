@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-
+import { API_BASE_URL } from '../api.js'
 import Dashboard from '../components/dashboard.vue'
 import Profil from '../components/profil.vue'
 import LifeStage from '../components/lifeStage.vue'
@@ -36,6 +36,9 @@ const routes = [
     path: '/admin-dashboard',
     name: 'adminDashboard',
     component: AdminDashboard,
+    meta: {
+      requiresAdmin: true,
+    },
   },
   {
     path: '/skift-adgangskode',
@@ -47,6 +50,34 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+})
+
+// Beskytter admin dashboard fra frontend, der er beskyttelse i backend også
+router.beforeEach(async (to) => {
+  if (!to.meta.requiresAdmin) {
+    return true
+  }
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/me`, {
+      credentials: 'include',
+    })
+
+    if (!response.ok) {
+      return { path: '/dashboard' }
+    }
+
+    const user = await response.json()
+
+    if (user.role !== 'ADMIN') {
+      return { path: '/dashboard' }
+    }
+
+    return true
+  } catch (error) {
+    console.error('Kunne ikke kontrollere admin-adgang:', error)
+    return { path: '/dashboard' }
+  }
 })
 
 export default router
