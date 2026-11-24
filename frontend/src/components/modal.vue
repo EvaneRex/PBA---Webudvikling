@@ -7,6 +7,7 @@ import { categoryIcons } from '@/utils/icons.js'
 import ExpandTransition from './ExpandTransition.vue'
 import bookmarkIcon from '../assets/bookmark.svg'
 import plusIcon from "../assets/plus.svg"
+import ArticleBody from './ArticleBody.vue'
 
 // Emnerne skal senere komme fra backend
 const props = defineProps({
@@ -511,15 +512,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
               </p>
 
               <div class="search-modal__article-body">
-                <p
-                  v-for="(paragraph, index) in formatArticleBody(expandedArticle.body)"
-                  :key="index"
-                  :class="{
-                    'search-modal__article-bullet': paragraph.startsWith('•'),
-                  }"
-                >
-                  {{ paragraph }}
-                </p>
+                <ArticleBody :body="expandedArticle.body" />
               </div>
 
               <div v-if="expandedArticle.sources?.length">
@@ -708,15 +701,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
                       class="search-modal__article-content"
                     >
                       <div class="search-modal__article-body">
-                        <p
-                          v-for="(paragraph, index) in formatArticleBody(expandedArticle.body)"
-                          :key="index"
-                          :class="{
-                            'search-modal__article-bullet': paragraph.startsWith('•'),
-                          }"
-                        >
-                          {{ paragraph }}
-                        </p>
+                        <ArticleBody :body="expandedArticle.body" />
                       </div>
 
                       <div v-if="expandedArticle.sources?.length">
@@ -772,15 +757,7 @@ watch(searchQuery, (value, oldValue, onCleanup) => {
                 </p>
 
                 <div class="search-modal__article-body">
-                  <p
-                    v-for="(paragraph, index) in formatArticleBody(expandedArticle.body)"
-                    :key="index"
-                    :class="{
-                      'search-modal__article-bullet': paragraph.startsWith('•'),
-                    }"
-                  >
-                    {{ paragraph }}
-                  </p>
+                  <ArticleBody :body="expandedArticle.body" />
                 </div>
 
                 <div v-if="expandedArticle.sources?.length">
