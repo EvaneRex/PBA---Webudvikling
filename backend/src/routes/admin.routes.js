@@ -148,7 +148,7 @@ router.get(
         },
       });
 
-      const unsuccessfulSearches = await prisma.searchLog.groupBy({
+      const searchGroups = await prisma.searchLog.groupBy({
         by: ["query"],
         where: {
           resultCount: 0,
@@ -163,6 +163,11 @@ router.get(
         },
         take: 10,
       });
+
+      const unsuccessfulSearches = searchGroups.map((search) => ({
+        query: search.query,
+        count: search._count.query,
+      }));
 
       const securityLogs = await prisma.securityLog.findMany({
         orderBy: { createdAt: "desc" },
