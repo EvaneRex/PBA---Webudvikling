@@ -43,6 +43,14 @@ router.post(
         },
       });
 
+      await createSecurityLog({
+        req,
+        userId: user.id,
+        email: user.email,
+        action: "USER_CREATED",
+        status: "GENNEMFØRT",
+        severity: "INFO",
+      });
       res.status(201).json({
         id: user.id,
         name: user.name,
@@ -299,6 +307,13 @@ router.post("/logout", async (req, res, next) => {
 
     res.clearCookie(SESSION_COOKIE_NAME, sessionCookieOptions);
 
+    await createSecurityLog({
+      req,
+      action: "LOGOUT",
+      status: "GENNEMFØRT",
+      severity: "INFO",
+    });
+
     res.json({
       message: "Logget ud",
     });
@@ -434,6 +449,15 @@ router.put("/me/password", requireAuth, async (req, res, next) => {
         role: true,
         mustChangePassword: true,
       },
+    });
+
+    await createSecurityLog({
+      req,
+      userId: req.user.id,
+      email: user.email,
+      action: "PASSWORD_CHANGED",
+      status: "GENNEMFØRT",
+      severity: "INFO",
     });
 
     const currentSessionToken = req.cookies?.[SESSION_COOKIE_NAME];
@@ -632,6 +656,15 @@ router.delete("/me", requireAuth, async (req, res, next) => {
 
     await prisma.user.delete({
       where: { id: req.user.id },
+    });
+
+    await createSecurityLog({
+      req,
+      userId: user.id,
+      email: user.email,
+      action: "USER_DELETED",
+      status: "GENNEMFØRT",
+      severity: "INFO",
     });
 
     res.clearCookie(SESSION_COOKIE_NAME, sessionCookieOptions);

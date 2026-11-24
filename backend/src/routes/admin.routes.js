@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireAdmin } from "../middleware/auth.middleware.js";
+import { createSecurityLog } from "../lib/securityLog.js";
 
 const router = Router();
 
@@ -43,7 +44,10 @@ router.patch(
     try {
       const user = await prisma.user.findUnique({
         where: { id: req.params.id },
-        select: { role: true },
+        select: {
+          role: true,
+          email: true,
+        },
       });
 
       if (!user) {
@@ -61,6 +65,15 @@ router.patch(
       await prisma.user.update({
         where: { id: req.params.id },
         data: { mustChangePassword: true },
+      });
+
+      await createSecurityLog({
+        req,
+        userId: req.params.id,
+        email: user.email,
+        action: "PASSWORD_CHANGE_FORCED",
+        status: "GENNEMFØRT",
+        severity: "WARNING",
       });
 
       res.json({
@@ -81,7 +94,7 @@ router.delete(
     try {
       const user = await prisma.user.findUnique({
         where: { id: req.params.id },
-        select: { role: true },
+        select: { role: true, email: true },
       });
 
       if (!user) {
@@ -92,6 +105,15 @@ router.delete(
 
       await prisma.user.delete({
         where: { id: req.params.id },
+      });
+
+      await createSecurityLog({
+        req,
+        userId: req.params.id,
+        email: user.email,
+        action: "USER_DELETED_BY_ADMIN",
+        status: "GENNEMFØRT",
+        severity: "WARNING",
       });
 
       res.json({
