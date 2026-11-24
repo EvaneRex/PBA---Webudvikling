@@ -4,6 +4,7 @@ import { requireAuth, requireAdmin } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
+// Brugeroversigten
 router.get(
   "/admin/users",
   requireAuth,
@@ -33,6 +34,7 @@ router.get(
   },
 );
 
+// Admin tvinger brugere til at skifte adgangskode
 router.patch(
   "/admin/users/:id/force-password-change",
   requireAuth,
@@ -70,6 +72,7 @@ router.patch(
   },
 );
 
+// Sletning af brugere
 router.delete(
   "/admin/users/:id",
   requireAuth,
@@ -100,6 +103,7 @@ router.delete(
   },
 );
 
+// Admin dashboard
 router.get(
   "/admin/dashboard",
   requireAuth,
@@ -138,15 +142,48 @@ router.get(
         take: 10,
       });
 
+      const securityLogs = await prisma.securityLog.findMany({
+        orderBy: { createdAt: "desc" },
+        take: 50,
+      });
+
       res.json({
         data: {
           userCount,
-          unsuccessfulSearches: unsuccessfulSearches.map((item) => ({
-            query: item.query,
-            count: item._count.query,
-          })),
+          unsuccessfulSearches,
+          securityLogs,
         },
       });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+// Sikkerhedslogs
+router.get(
+  "/admin/security-logs",
+  requireAuth,
+  requireAdmin,
+  async (req, res, next) => {
+    try {
+      const oneMonthAgo = new Date();
+      oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+
+      await prisma.securityLog.deleteMany({
+        where: {
+          createdAt: {
+            lt: oneMonthAgo,
+          },
+        },
+      });
+
+      const logs = await prisma.securityLog.findMany({
+        orderBy: { createdAt: "desc" },
+        take: 50,
+      });
+
+      res.json({ data: logs });
     } catch (error) {
       next(error);
     }

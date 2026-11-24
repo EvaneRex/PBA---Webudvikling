@@ -98,7 +98,6 @@ async function loadBookmarks() {
   }
 }
 
-
 async function checkLogin() {
   try {
     const response = await fetch(`${API_BASE_URL}/api/me`, {
@@ -155,6 +154,10 @@ function handleShowPage(page) {
 
   if (page === 'admin-dashboard') {
     router.push('/admin-dashboard')
+  }
+
+  if (page === 'admin-security-logs') {
+    router.push('/admin-dashboard?dialog=security-logs')
   }
 }
 
@@ -271,14 +274,14 @@ const emit = defineEmits(['password-changed'])
               }
             : route.name === 'topicPage'
               ? {
-                isLoggedIn,
-                activeTopics,
-              }  
-            : route.name === 'profil'
-              ? {
-                  user: currentUser,
+                  isLoggedIn,
+                  activeTopics,
                 }
-              : {}
+              : route.name === 'profil'
+                ? {
+                    user: currentUser,
+                  }
+                : {}
         "
       />
     </RouterView>
@@ -293,9 +296,9 @@ const emit = defineEmits(['password-changed'])
 
     <OpretProfil v-if="showRegister" @close="closeModals" @user-created="handleUserCreated" />
 
-    <Modal 
-      v-if="showSearch" 
-      :topics="topics" 
+    <Modal
+      v-if="showSearch"
+      :topics="topics"
       :is-logged-in="isLoggedIn"
       :bookmarks="bookmarks"
       :initial-bookmark="selectedBookmark"
@@ -303,9 +306,8 @@ const emit = defineEmits(['password-changed'])
       @active-topics-changed="loadActiveTopics"
       @bookmarks-changed="loadBookmarks"
       @login-required="handleBookmarkLoginRequired"
-      @close="
-        showSearch = false;
-        selectedBookmark = null" />
+      @close="((showSearch = false), (selectedBookmark = null))"
+    />
     <TvingAdganskodeSkift v-if="currentUser?.mustChangePassword" @password-changed="checkLogin" />
   </main>
 </template>

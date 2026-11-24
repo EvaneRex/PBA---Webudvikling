@@ -80,6 +80,9 @@ function showPage(page) {
           <button type="button" class="search-link" @click="showPage('admin-users')">
             Bruger oversigt
           </button>
+          <button type="button" class="search-link" @click="showPage('admin-security-logs')">
+            Sikkerhedslog
+          </button>
         </nav>
 
         <div class="menu-footer-admin">
