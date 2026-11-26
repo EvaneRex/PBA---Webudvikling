@@ -126,6 +126,9 @@
     .life-stage-card-icon{
       display: block;
       object-fit: contain;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
     }
   }
   .dashboard-card-group {

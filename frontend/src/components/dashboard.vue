@@ -172,6 +172,8 @@ onMounted(fetchLifeStages)
                     v-if="lifeStageIcons[lifeStage.slug]"
                     :src="lifeStageIcons[lifeStage.slug]"
                     alt=""
+                    width="30px"
+                    height="30px"
                     class="life-stage-card-icon"
                   />
                   
@@ -223,6 +225,8 @@ onMounted(fetchLifeStages)
                   v-if="categoryIcons[topic.slug]"
                   :src="categoryIcons[topic.slug]"
                   alt=""
+                  width="30px"
+                  height="30px"
                   class="life-stage-card-icon"
                 />
 
