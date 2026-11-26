@@ -29,8 +29,6 @@ async function login() {
     errorMessage.value = data.message || 'Tjek indtastede oplysninger'
     return
   }
-
-  console.log('Logget ind:', data)
   emit('login-success', data)
 }
 
