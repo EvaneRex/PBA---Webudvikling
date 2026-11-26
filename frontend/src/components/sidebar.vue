@@ -4,7 +4,7 @@ import { ref, computed } from 'vue'
 import barsIcon from '../assets/bars.svg'
 import bookmarkIcon from '../assets/bookmark.svg'
 import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.svg'
 import { categoryIcons } from '@/utils/icons.js'
 
 // Data modtages fra App.vue.
