@@ -3,6 +3,9 @@ import { onMounted, ref } from 'vue'
 import { API_BASE_URL } from '../api.js'
 import closeIcon from '../assets/close.svg'
 import refreshIcon from '../assets/refresh-hvid.svg'
+import { useModal } from '@/composables/useModal'
+
+const { modal, closeModal, handleBackdropClick } = useModal()
 
 const emit = defineEmits(['close'])
 const users = ref([])
@@ -72,10 +75,13 @@ onMounted(loadUsers)
 </script>
 
 <template>
-  <div class="modal-overlay" @click="emit('close')"></div>
-
-  <dialog open class="modal brugeroversigt">
-    <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
+  <dialog
+    ref="modal"
+    class="modal brugeroversigt"
+    @click="handleBackdropClick"
+    @close="emit('close')"
+  >
+    <button class="modalClose" type="button" aria-label="Luk" @click="closeModal">
       <img :src="closeIcon" alt="" />
     </button>
 

@@ -103,6 +103,12 @@ router.delete(
         });
       }
 
+      if (user.role === "ADMIN") {
+        return res.status(403).json({
+          message: "Administratorer kan ikke slettes her",
+        });
+      }
+
       await prisma.user.delete({
         where: { id: req.params.id },
       });

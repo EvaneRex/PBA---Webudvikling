@@ -6,6 +6,7 @@ import SecurityLogs from './securityLog.vue'
 import refreshIcon from '../assets/refresh.svg'
 import usersIcon from '../assets/users.svg'
 import { API_BASE_URL } from '../api.js'
+import SkiftAdgangskodeAdmin from './skiftAdgangskodeAdmin.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -105,4 +106,5 @@ onMounted(loadDashboard)
 
   <Users v-if="showUsers" @close="closeUsers" />
   <SecurityLogs v-if="showSecurityLogs" @close="closeSecurityLogs" />
+  <SkiftAdgangskodeAdmin v-if="showPasswordModal" @close="showPasswordModal = false" />
 </template>

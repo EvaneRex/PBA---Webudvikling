@@ -3,8 +3,6 @@ import { API_BASE_URL } from '@/api.js'
 import { ref, watch } from 'vue'
 import RedigerProfilModal from './redigerProfilModal.vue'
 import SletKontoModal from './sletKontoModal.vue'
-import binIcon from '../assets/bin.svg'
-import editIcon from '../assets/edit.svg'
 
 const emit = defineEmits(['life-stages-updated', 'profile-updated', 'account-deleted'])
 const showEditModal = ref(false)

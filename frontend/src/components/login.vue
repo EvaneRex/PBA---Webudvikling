@@ -2,9 +2,10 @@
 import { API_BASE_URL } from '@/api.js'
 import { ref } from 'vue'
 import closeIcon from '../assets/close.svg'
+import { useModal } from '@/composables/useModal'
 
 const emit = defineEmits(['close', 'open-register', 'login-success'])
-
+const { modal, closeModal, handleBackdropClick } = useModal()
 const email = ref('')
 const password = ref('')
 const errorMessage = ref('')
@@ -39,8 +40,8 @@ function openRegister() {
 </script>
 
 <template>
-  <dialog open class="modal login">
-    <button class="modalClose" type="button" aria-label="Luk" @click="emit('close')">
+  <dialog ref="modal" class="modal login" @click="handleBackdropClick" @close="emit('close')">
+    <button class="modalClose" type="button" aria-label="Luk" @click="closeModal">
       <img :src="closeIcon" alt="" />
     </button>
     <h2>Login</h2>

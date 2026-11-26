@@ -2,7 +2,9 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { API_BASE_URL } from '../api.js'
+import { useModal } from '@/composables/useModal'
 
+const { modal } = useModal()
 const router = useRouter()
 const currentPassword = ref('')
 const newPassword = ref('')
@@ -67,7 +69,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <dialog open class="modal login">
+  <dialog ref="modal" class="modal login" @cancel.prevent>
     <h1>Skift adgangskode</h1>
     <p>Af sikkerhedsmæssige årsager skal du ændre din adgangskode.</p>
 

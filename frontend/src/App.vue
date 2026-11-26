@@ -264,11 +264,6 @@ const emit = defineEmits(['password-changed'])
       <!--Opdatere dashboardet, når der laves ændringer inde på profil siden-->
       <component
         :is="Component"
-        @life-stages-updated="checkLogin"
-        @profile-updated="handleProfileUpdated"
-        @account-deleted="handleAccountDeleted"
-        @active-topics-changed="loadActiveTopics"
-        @login-required="openLogin"
         v-bind="
           route.name === 'dashboard'
             ? {
@@ -276,15 +271,22 @@ const emit = defineEmits(['password-changed'])
                 selectedLifeStages,
                 activeTopics,
                 user: currentUser,
+                onActiveTopicsChanged: loadActiveTopics,
+                onLoginRequired: openLogin,
               }
             : route.name === 'topicPage'
               ? {
                   isLoggedIn,
                   activeTopics,
+                  onActiveTopicsChanged: loadActiveTopics,
+                  onLoginRequired: openLogin,
                 }
               : route.name === 'profil'
                 ? {
                     user: currentUser,
+                    onLifeStagesUpdated: checkLogin,
+                    onProfileUpdated: handleProfileUpdated,
+                    onAccountDeleted: handleAccountDeleted,
                   }
                 : {}
         "
@@ -311,7 +313,7 @@ const emit = defineEmits(['password-changed'])
       @active-topics-changed="loadActiveTopics"
       @bookmarks-changed="loadBookmarks"
       @login-required="handleBookmarkLoginRequired"
-      @close="((showSearch = false), (selectedBookmark = null))"
+      @close="((showSearch = false), (selectedBookmark = null), closeModals)"
     />
     <TvingAdganskodeSkift v-if="currentUser?.mustChangePassword" @password-changed="checkLogin" />
   </main>
