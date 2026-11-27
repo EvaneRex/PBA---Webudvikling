@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import closeIcon from '../assets/close.svg'
 import { API_BASE_URL } from '../api.js'
 import { useModal } from '@/composables/useModal'
@@ -19,12 +19,13 @@ const currentPassword = ref('')
 const errorMessage = ref('')
 const successMessage = ref('')
 const { modal, closeModal, handleBackdropClick } = useModal()
+const normalizedEmail = computed(() => email.value.trim().toLowerCase())
 
 async function updateProfile() {
   errorMessage.value = ''
   successMessage.value = ''
 
-  const emailChanged = email.value !== props.user.email
+  const emailChanged = normalizedEmail.value !== props.user.email
   const passwordChanged = Boolean(newPassword.value)
 
   // Email eller adgangskode ændring skal kræve adgangskode bekræftelse
@@ -51,7 +52,7 @@ async function updateProfile() {
     credentials: 'include',
     body: JSON.stringify({
       name: name.value,
-      email: email.value,
+      email: normalizedEmail.value,
       currentPassword: currentPassword.value,
       newPassword: newPassword.value,
     }),
@@ -91,7 +92,7 @@ async function updateProfile() {
       <input id="repeat-password" v-model="repeatPassword" type="password" />
 
       <!--Kun synlig ved ændringer i email eller adgangskode, kan være det skal laves om så det minder om opret profil-->
-      <div v-if="email.trim().toLowerCase() !== props.user?.email || newPassword">
+      <div v-if="normalizedEmail !== props.user?.email || newPassword">
         <hr />
         <p>Bekræft din nuværende adgangskode for at ændre email eller adgangskode.</p>
 

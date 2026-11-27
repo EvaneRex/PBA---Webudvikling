@@ -36,7 +36,7 @@ async function createUser() {
       },
       body: JSON.stringify({
         name: name.value,
-        email: email.value,
+        email: email.value.trim().toLowerCase(),
         password: password.value,
         lifeStages: selectedLifeStages.value,
       }),

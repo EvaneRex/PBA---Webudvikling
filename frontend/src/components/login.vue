@@ -18,7 +18,7 @@ async function login() {
     },
     credentials: 'include',
     body: JSON.stringify({
-      email: email.value,
+      email: email.value.trim().toLowerCase(),
       password: password.value,
     }),
   })

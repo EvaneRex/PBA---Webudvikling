@@ -3,6 +3,8 @@ import { formatName } from "../lib/formatName.js";
 const validateRegistration = (req, res, next) => {
   const { name, email, password, lifeStages } = req.body;
   const trimmedName = typeof name === "string" ? formatName(name) : "";
+  const trimmedEmail =
+    typeof email === "string" ? email.trim().toLowerCase() : "";
   const nameRegex = /^[\p{L}\p{M} .'-]+$/u;
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const passwordRegex =
@@ -12,8 +14,7 @@ const validateRegistration = (req, res, next) => {
     trimmedName.length < 2 ||
     trimmedName.length > 100 ||
     !nameRegex.test(trimmedName) ||
-    typeof email !== "string" ||
-    !emailRegex.test(email) ||
+    !emailRegex.test(trimmedEmail) ||
     typeof password !== "string" ||
     !passwordRegex.test(password) ||
     !Array.isArray(lifeStages) ||
@@ -30,6 +31,7 @@ const validateRegistration = (req, res, next) => {
     });
   }
 
+  req.body.email = trimmedEmail;
   next();
 };
 

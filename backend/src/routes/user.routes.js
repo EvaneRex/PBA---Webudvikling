@@ -546,9 +546,14 @@ router.put("/me", requireAuth, async (req, res, next) => {
         message: "Profilen kunne ikke opdateres",
       });
     }
-
     const emailChanged = normalizedEmail !== user.email;
     const passwordChanged = Boolean(newPassword);
+
+    if (user.role === "ADMIN" && emailChanged) {
+      return res.status(403).json({
+        message: "Administratorer kan ikke ændre emailadresse",
+      });
+    }
 
     if ((emailChanged || passwordChanged) && !currentPassword) {
       return res.status(400).json({

@@ -1,17 +1,14 @@
 const validateLogin = (req, res, next) => {
   const { email, password } = req.body;
+  const normalizedEmail =
+    typeof email === "string" ? email.trim().toLowerCase() : "";
 
-  if (
-    typeof email !== "string" ||
-    typeof password !== "string" ||
-    !email.trim() ||
-    !password
-  ) {
+  if (!normalizedEmail || typeof password !== "string" || !password) {
     return res.status(400).json({
       message: "Email og adgangskode skal udfyldes",
     });
   }
-
+  req.body.email = normalizedEmail;
   next();
 };
 
