@@ -113,7 +113,6 @@ async function toggleActiveTopic() {
     }
 
     emit('active-topics-changed')
-    console.log('POST lykkedes – aktivt emne:', topicId)
   } catch (error) {
     console.error('Fejl ved aktivt emne:', error)
     activeTopicError.value = error.message
