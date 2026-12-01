@@ -292,7 +292,6 @@ const emit = defineEmits(['password-changed'])
         "
       />
     </RouterView>
-    <div v-if="showLogin || showRegister" class="modal-overlay" @click="closeModals"></div>
 
     <Login
       v-if="showLogin"
