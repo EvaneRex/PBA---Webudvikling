@@ -4,6 +4,7 @@ import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import TopicAccordion from './topicAccordion.vue'
 import ExpandTransition from './ExpandTransition.vue'
+import ArticleBody from './ArticleBody.vue'
 
 const route = useRoute()
 const lifeStage = ref(null)
@@ -126,9 +127,7 @@ watch(
               >
                 <h2>{{ content.title }}</h2>
 
-                <p class="life-stage__article-body">
-                  {{ content.body }}
-                </p>
+                <ArticleBody :body="content.body" />
               </article>
 
               <div v-if="topic.children?.length" class="life-stage__subtopics">
