@@ -64,9 +64,7 @@ async function loadActiveTopics() {
 
     const result = await response.json()
     activeTopics.value = result.data || []
-    console.log('Aktive emner fra backend:', result)
   } catch (error) {
-    console.error('Fejl ved aktive emner:', error)
     activeTopics.value = []
   }
 }
