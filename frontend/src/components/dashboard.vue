@@ -71,7 +71,10 @@ const firstName = computed(() => {
     return ''
   }
 
-  return props.user.name.trim().split(/\s+/)[0]
+  const name = props.user.name.trim().split(/\s+/)[0]
+
+  return name.charAt(0).toLocaleUpperCase('da-DK') + name.slice(1).toLocaleLowerCase('da-DK')
+
 })
 
 async function fetchChecklists() {
