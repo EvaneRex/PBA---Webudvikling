@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { API_BASE_URL } from '@/api.js'
 import vectorIcon from '@/assets/vector.svg'
+import ExpandTransition from './ExpandTransition.vue'
 
 const props = defineProps({
   checklist: { type: Object, required: true },
@@ -45,6 +46,7 @@ async function setCompleted(item, completed, element) {
         :class="{ 'checklist-accordion__arrow--closed': !expanded }"
         />
     </button>
+    <ExpandTransition>
     <div v-if="expanded" class="checklist-accordion__content">
       <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
       <label v-for="item in props.checklist.items" :key="item.id" class="checklist-accordion__item">
@@ -52,6 +54,7 @@ async function setCompleted(item, completed, element) {
         <span :class="{ 'checklist-accordion__done': item.completed }">{{ item.text }}</span>
       </label>
     </div>
+    </ExpandTransition>
   </div>
 </template>
 
