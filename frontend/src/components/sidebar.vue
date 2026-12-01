@@ -6,6 +6,7 @@ import bookmarkIcon from '../assets/bookmark.svg'
 import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
 import logo from '../assets/logo.svg'
 import { categoryIcons } from '@/utils/icons.js'
+import ExpandTransition from './ExpandTransition.vue'
 
 // Data modtages fra App.vue.
 const props = defineProps({
@@ -221,6 +222,7 @@ function openSearch() {
                 </button>
 
                 <!-- GEMTE UNDEREMNER OG ARTIKLER -->
+                
                 <div
                   v-if="openBookmark === category.id"
                   class="bookmark-dropdown"
@@ -237,7 +239,7 @@ function openSearch() {
                   </button>
 
                 </div>
-
+                
               </div>
 
             </div>

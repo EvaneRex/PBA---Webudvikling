@@ -42,8 +42,10 @@
     line-height: 1;
     transition: transform 0.2s ease;
 
+    transform: rotate(180deg);
+
     &--open {
-      transform: rotate(180deg);
+      transform: rotate(0deg);
     }
   }
 
