@@ -154,26 +154,41 @@ router.get(
         },
       });
 
-      const searchGroups = await prisma.searchLog.groupBy({
-        by: ["query"],
-        where: {
-          resultCount: 0,
-        },
-        _count: {
-          query: true,
-        },
-        orderBy: {
-          _count: {
-            query: "desc",
-          },
-        },
-        take: 10,
+      const unsuccessfulSearchLogs = await prisma.searchLog.findMany({
+        where: { resultCount: 0 },
+        select: { query: true },
       });
 
-      const unsuccessfulSearches = searchGroups.map((search) => ({
-        query: search.query,
-        count: search._count.query,
-      }));
+      const groupedSearches = new Map();
+
+      for (const { query } of unsuccessfulSearchLogs) {
+        const normalizedQuery = query.trim().toLowerCase();
+
+        if (!normalizedQuery) continue;
+
+        const existing = groupedSearches.get(normalizedQuery);
+
+        if (existing) {
+          existing.count += 1;
+        } else {
+          groupedSearches.set(normalizedQuery, {
+            query: normalizedQuery,
+            count: 1,
+          });
+        }
+      }
+
+      const unsuccessfulSearches = [...groupedSearches.values()]
+        .map(({ query, count }) => {
+          const [firstCharacter = "", ...remainingCharacters] = query;
+
+          return {
+            query: firstCharacter.toUpperCase() + remainingCharacters.join(""),
+            count,
+          };
+        })
+        .sort((a, b) => b.count - a.count || a.query.localeCompare(b.query))
+        .slice(0, 10);
 
       const securityLogs = await prisma.securityLog.findMany({
         orderBy: { createdAt: "desc" },
