@@ -9,22 +9,23 @@ datasource db {
 // BRUGERE
 
 model User {
-  id           String   @id @default(uuid())
-  name         String
-  email        String   @unique
-  passwordHash String
-  role              UserRole @default(USER)
-  mustChangePassword Boolean  @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  lastLoginAt DateTime?
-  sessions     Session[]
-  favorites    Favorite[]
-  topicFavorite FavoriteTopic[]
-  lifeStages   UserLifeStage[]
-  activeTopics UserActiveTopic[]
-  securityLogs SecurityLog[]
-  checklistProgress UserChecklistItem[]
+  id                 String              @id @default(uuid())
+  name               String
+  email              String              @unique
+  passwordHash       String
+  role               UserRole            @default(USER)
+  mustChangePassword Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  lastLoginAt        DateTime?
+  sessions           Session[]
+  favorites          Favorite[]
+  topicFavorite      FavoriteTopic[]
+  lifeStages         UserLifeStage[]
+  activeTopics       UserActiveTopic[]
+  securityLogs       SecurityLog[]
+  checklistProgress  UserChecklistItem[]
+  passwordResetToken PasswordResetToken?
 }
 
 // SESSIONER
@@ -53,11 +54,10 @@ model LifeStage {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  topics TopicLifeStage[]
-  users  UserLifeStage[]
+  topics     TopicLifeStage[]
+  users      UserLifeStage[]
   checklists Checklist[]
 }
-
 
 // EMNER OG UNDEREMNER
 
@@ -70,9 +70,9 @@ model Topic {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  lifeStages TopicLifeStage[] @relation("SelectedLifeStageTopic")
+  lifeStages        TopicLifeStage[] @relation("SelectedLifeStageTopic")
   lifeStageChildren TopicLifeStage[] @relation("LifeStageTopicParent")
-  contents   TopicContent[]
+  contents          TopicContent[]
 
   parentRelations TopicRelation[] @relation("ChildTopic")
   childRelations  TopicRelation[] @relation("ParentTopic")
@@ -104,15 +104,15 @@ model TopicRelation {
 // LIVSFASER OG EMNER
 
 model TopicLifeStage {
-  lifeStageId String
-  topicId     String
+  lifeStageId   String
+  topicId       String
   parentTopicId String?
 
   sortOrder Int @default(0)
 
-  lifeStage LifeStage @relation(fields: [lifeStageId], references: [id], onDelete: Cascade)
-  topic     Topic     @relation("SelectedLifeStageTopic", fields: [topicId], references: [id], onDelete: Cascade)
-  parentTopic Topic?  @relation("LifeStageTopicParent", fields: [parentTopicId], references: [id], onDelete: SetNull)
+  lifeStage   LifeStage @relation(fields: [lifeStageId], references: [id], onDelete: Cascade)
+  topic       Topic     @relation("SelectedLifeStageTopic", fields: [topicId], references: [id], onDelete: Cascade)
+  parentTopic Topic?    @relation("LifeStageTopicParent", fields: [parentTopicId], references: [id], onDelete: SetNull)
 
   @@id([lifeStageId, topicId])
   @@index([topicId])
@@ -171,15 +171,15 @@ model Source {
 // FAVORITTER
 
 model Favorite {
-  userId    String
-  contentId String
+  userId     String
+  contentId  String
   categoryId String?
 
   createdAt DateTime @default(now())
 
-  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  content Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
-  category Topic? @relation("FavoriteContentCategory", fields: [categoryId], references: [id], onDelete: SetNull)
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content  Content @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  category Topic?  @relation("FavoriteContentCategory", fields: [categoryId], references: [id], onDelete: SetNull)
 
   @@id([userId, contentId])
   @@index([contentId])
@@ -266,8 +266,8 @@ model SecurityLog {
 }
 
 model Checklist {
-  id          String @id @default(uuid())
-  slug        String @unique
+  id          String  @id @default(uuid())
+  slug        String  @unique
   title       String
   lifeStageId String?
   topicId     String?
@@ -276,14 +276,13 @@ model Checklist {
   updatedAt DateTime @updatedAt
 
   lifeStage LifeStage? @relation(fields: [lifeStageId], references: [id], onDelete: Cascade)
-  topic     Topic? @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  topic     Topic?     @relation(fields: [topicId], references: [id], onDelete: Cascade)
 
   items ChecklistItem[]
 
   @@index([lifeStageId])
   @@index([topicId])
 }
-
 
 //
 // PUNKTER PÅ TJEKLISTEN
@@ -294,7 +293,7 @@ model ChecklistItem {
   checklistId String
   key         String
   text        String
-  sortOrder   Int @default(0)
+  sortOrder   Int    @default(0)
 
   checklist Checklist @relation(fields: [checklistId], references: [id], onDelete: Cascade)
 
@@ -302,7 +301,6 @@ model ChecklistItem {
 
   @@unique([checklistId, key])
 }
-
 
 //
 // BRUGERENS AFKRYDSNINGER
@@ -313,8 +311,20 @@ model UserChecklistItem {
   itemId      String
   completedAt DateTime @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   item ChecklistItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
 
   @@id([userId, itemId])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  tokenHash String   @unique
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
 }

@@ -9,6 +9,34 @@ const { modal, closeModal, handleBackdropClick } = useModal()
 const email = ref('')
 const password = ref('')
 const errorMessage = ref('')
+const showForgotPassword = ref(false)
+const resetMessage = ref('')
+const resetError = ref('')
+
+async function requestPasswordReset() {
+  resetMessage.value = ''
+  resetError.value = ''
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/password-reset/request`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ email: email.value.trim().toLowerCase() }),
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      resetError.value = data.message || 'Anmodningen kunne ikke sendes.'
+      return
+    }
+
+    resetMessage.value = data.message
+  } catch {
+    resetError.value = 'Kunne ikke kontakte serveren.'
+  }
+}
 
 async function login() {
   const response = await fetch(`${API_BASE_URL}/api/login`, {
@@ -44,7 +72,7 @@ function openRegister() {
     </button>
     <h2>Login</h2>
     <p>Login med email og adgangskode for at tilgå personligt dashboard</p>
-    <form @submit.prevent="login">
+    <form v-if="!showForgotPassword" @submit.prevent="login">
       <input v-model="email" type="email" placeholder="Email" required />
       <input v-model="password" type="password" placeholder="Adgangskode" required />
       <p v-if="errorMessage" class="errorMessage" role="alert">
@@ -57,6 +85,20 @@ function openRegister() {
         <button type="button" @click="openRegister">Opret profil</button>
       </div>
     </form>
-    <p>Glemt adgangskode?</p>
+
+    <button v-if="!showForgotPassword" type="button" @click="showForgotPassword = true">
+      Glemt adgangskode?
+    </button>
+
+    <form v-else @submit.prevent="requestPasswordReset">
+      <label for="reset-email">Email</label>
+      <input id="reset-email" v-model="email" type="email" autocomplete="email" required />
+
+      <p v-if="resetMessage" role="status">{{ resetMessage }}</p>
+      <p v-if="resetError" role="alert">{{ resetError }}</p>
+
+      <button type="submit">Send nulstillingslink</button>
+      <button type="button" @click="showForgotPassword = false">Tilbage til login</button>
+    </form>
   </dialog>
 </template>

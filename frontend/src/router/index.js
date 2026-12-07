@@ -6,6 +6,7 @@ import LifeStage from '../components/lifeStage.vue'
 import TvingAdganskodeSkift from '../components/tvingAdganskodeSkift.vue'
 import AdminDashboard from '../components/adminDashboard.vue'
 import TopicPage from '../components/topicPage.vue'
+import ResetPassword from '../components/resetPassword.vue'
 
 const routes = [
   {
@@ -44,6 +45,11 @@ const routes = [
     path: '/skift-adgangskode',
     name: 'changePassword',
     component: TvingAdganskodeSkift,
+  },
+  {
+    path: '/nulstil-adgangskode',
+    name: 'resetPassword',
+    component: ResetPassword,
   },
 ]
 
