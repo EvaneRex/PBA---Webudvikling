@@ -26,7 +26,14 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['open-register', 'open-login', 'show-page', 'open-search', 'open-bookmark', 'logout'])
+const emit = defineEmits([
+  'open-register',
+  'open-login',
+  'show-page',
+  'open-search',
+  'open-bookmark',
+  'logout',
+])
 
 const menuOpen = ref(false)
 const openBookmark = ref(null)
@@ -60,9 +67,7 @@ const groupedBookmarks = computed(() => {
     groups.get(categoryId).items.push(bookmark)
   }
 
-  return Array.from(groups.values()).sort((a, b) =>
-    a.title.localeCompare(b.title, 'da'),
-  )
+  return Array.from(groups.values()).sort((a, b) => a.title.localeCompare(b.title, 'da'))
 })
 
 function toggleMenu() {
@@ -99,9 +104,9 @@ function openSearch() {
     <div class="logo-nav">
       <div class="topAside">
         <!-- LOGO -->
-        <div class="logo">
+        <RouterLink to="/dashboard" class="logo" aria-label="Til dashboard">
           <img :src="logo" alt="Sidens logo" class="logo-image" />
-        </div>
+        </RouterLink>
 
         <div class="logo-text">
           <span class="asHeading"> Guidely </span>
@@ -144,7 +149,6 @@ function openSearch() {
     >
       <div class="menu-content">
         <!-- SØGNING -->
-        <!-- SØGNING -->
         <button type="button" class="search-link" @click="openSearch">
           <img :src="magnifyingGlassIcon" alt="" class="search-icon" />
 
@@ -173,80 +177,55 @@ function openSearch() {
           </div>
 
           <!-- KUN LOGGET IND -->
-            <div v-if="props.isLoggedIn" class="bookmarks-list">
+          <div v-if="props.isLoggedIn" class="bookmarks-list">
+            <!-- INGEN BOGMÆRKER -->
+            <p v-if="groupedBookmarks.length === 0" class="bookmarks-empty">
+              Du har endnu ingen bogmærker.
+            </p>
 
-              <!-- INGEN BOGMÆRKER -->
-              <p
-                v-if="groupedBookmarks.length === 0"
-                class="bookmarks-empty"
+            <!-- KATEGORIER MED GEMTE BOGMÆRKER -->
+            <div v-for="category in groupedBookmarks" :key="category.id" class="bookmark-item">
+              <!-- KATEGORIKNAP -->
+              <button
+                type="button"
+                class="bookmark-button"
+                :aria-expanded="openBookmark === category.id"
+                @click="toggleBookmark(category.id)"
               >
-                Du har endnu ingen bogmærker.
-              </p>
+                <!-- KATEGORIENS IKON -->
+                <img :src="category.iconUrl" alt="" class="topic-icon" />
 
-              <!-- KATEGORIER MED GEMTE BOGMÆRKER -->
-              <div
-                v-for="category in groupedBookmarks"
-                :key="category.id"
-                class="bookmark-item"
-              >
+                <!-- KATEGORIENS NAVN -->
+                <span class="bookmark-title">
+                  {{ category.title }}
+                </span>
 
-                <!-- KATEGORIKNAP -->
+                <!-- PIL -->
+                <span
+                  class="bookmark-chevron"
+                  :class="{
+                    'bookmark-chevron--open': openBookmark === category.id,
+                  }"
+                  aria-hidden="true"
+                ></span>
+              </button>
+
+              <!-- GEMTE UNDEREMNER OG ARTIKLER -->
+
+              <div v-if="openBookmark === category.id" class="bookmark-dropdown">
                 <button
+                  v-for="item in category.items"
+                  :key="`${item.type}-${item.id}`"
                   type="button"
-                  class="bookmark-button"
-                  :aria-expanded="openBookmark === category.id"
-                  @click="toggleBookmark(category.id)"
+                  class="bookmark-entry"
+                  @click="openSavedBookmark(item)"
                 >
-
-                  <!-- KATEGORIENS IKON -->
-                  <img
-                    :src="category.iconUrl"
-                    alt=""
-                    class="topic-icon"
-                  />
-
-                  <!-- KATEGORIENS NAVN -->
-                  <span class="bookmark-title">
-                    {{ category.title }}
-                  </span>
-
-                  <!-- PIL -->
-                  <span
-                    class="bookmark-chevron"
-                    :class="{
-                      'bookmark-chevron--open': openBookmark === category.id,
-                    }"
-                    aria-hidden="true"
-                  ></span>
-
+                  {{ item.title }}
                 </button>
-
-                <!-- GEMTE UNDEREMNER OG ARTIKLER -->
-                
-                <div
-                  v-if="openBookmark === category.id"
-                  class="bookmark-dropdown"
-                >
-
-                  <button
-                    v-for="item in category.items"
-                    :key="`${item.type}-${item.id}`"
-                    type="button"
-                    class="bookmark-entry"
-                    @click="openSavedBookmark(item)"
-                  >
-                    {{ item.title }}
-                  </button>
-
-                </div>
-                
               </div>
-
             </div>
-          
+          </div>
         </section>
-
-       
 
         <!-- DIVIDER -->
         <div class="sidebar-divider"></div>
@@ -265,13 +244,7 @@ function openSearch() {
           <!-- IKKE LOGGET IND -->
           <button v-else class="login" type="button" @click="emit('open-login')">Login</button>
 
-          <RouterLink
-          to="/om-os"
-          class="about-us-link"
-          @click="closeMenu"
-        >
-          Om os
-        </RouterLink>
+          <RouterLink to="/om-os" class="about-us-link" @click="closeMenu"> Om os </RouterLink>
         </div>
       </div>
     </div>

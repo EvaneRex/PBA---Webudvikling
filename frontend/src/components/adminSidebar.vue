@@ -45,9 +45,9 @@ function showPage(page) {
   <aside class="sidebar">
     <div class="logo-nav">
       <div class="topAside">
-        <div class="logo">
+        <RouterLink to="/admin-dashboard" class="logo" aria-label="Til admin-dashboard">
           <img :src="logo" alt="Sidens logo" class="logo-image" />
-        </div>
+        </RouterLink>
 
         <div class="logo-text">
           <span class="asHeading"> Side navn </span>
