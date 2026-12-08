@@ -34,6 +34,11 @@ const routes = [
     component: TopicPage,
   },
   {
+    path: '/om-os',
+    name: 'aboutUs',
+    component: () => import('@/components/AboutUs.vue'),
+  },
+  {
     path: '/admin-dashboard',
     name: 'adminDashboard',
     component: AdminDashboard,
