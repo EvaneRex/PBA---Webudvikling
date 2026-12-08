@@ -246,6 +246,8 @@ function openSearch() {
           
         </section>
 
+       
+
         <!-- DIVIDER -->
         <div class="sidebar-divider"></div>
 
@@ -262,6 +264,14 @@ function openSearch() {
 
           <!-- IKKE LOGGET IND -->
           <button v-else class="login" type="button" @click="emit('open-login')">Login</button>
+
+          <RouterLink
+          to="/om-os"
+          class="about-us-link"
+          @click="closeMenu"
+        >
+          Om os
+        </RouterLink>
         </div>
       </div>
     </div>

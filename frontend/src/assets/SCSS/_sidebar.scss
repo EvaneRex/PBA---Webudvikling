@@ -375,6 +375,9 @@
     padding-top: 0;
 
     border: none;
+
+    display: flex;
+    align-items: center;
   }
 
   // LOGIN / LOG UD
@@ -436,6 +439,29 @@
     }
   }
 }
+
+
+.about-us-link {
+  margin-top: auto;
+  display: block;
+  padding: 14px 0;
+  color: inherit;
+  font-family: $fontReg;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    color: $cta;
+  }
+}
+
+.bookmarks {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 
 // MOBIL
 
