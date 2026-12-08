@@ -35,6 +35,11 @@ a {
   text-decoration: none;
 }
 
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 .app-shell {
   display: flex;
   gap: 32px;
