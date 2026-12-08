@@ -241,6 +241,11 @@ function handleAccountDeleted() {
   router.push('/dashboard')
 }
 
+async function handleResetReturn() {
+  await router.push('/dashboard')
+  openLogin()
+}
+
 const emit = defineEmits(['password-changed'])
 </script>
 
@@ -288,6 +293,7 @@ const emit = defineEmits(['password-changed'])
                   }
                 : {}
         "
+        @return-to-login="handleResetReturn"
       />
     </RouterView>
 

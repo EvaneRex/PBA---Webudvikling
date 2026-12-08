@@ -164,6 +164,7 @@
         }
       }
     }
+
     .tving {
       background-color: $primary;
       color: $white;
@@ -178,6 +179,41 @@
         color: $white;
       }
     }
+    > button {
+      color: $primary;
+      border-radius: $br10;
+      padding: 10px 0;
+      border: none;
+
+      &:first-of-type {
+        background-color: $cta;
+        color: $white;
+
+        &:hover {
+          background-color: $ctaHover;
+        }
+      }
+
+      &:last-of-type {
+        background-color: $primary;
+        color: $white;
+
+        &:hover {
+          background-color: $bg;
+          color: $primary;
+        }
+      }
+    }
+  }
+
+  .glemt {
+    display: block;
+    margin: 20px auto 0;
+    background-color: transparent;
+    border: none;
+    margin-top: 20px;
+    align-self: center;
+    cursor: pointer;
   }
 }
 

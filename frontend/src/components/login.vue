@@ -86,7 +86,12 @@ function openRegister() {
       </div>
     </form>
 
-    <button v-if="!showForgotPassword" type="button" @click="showForgotPassword = true">
+    <button
+      v-if="!showForgotPassword"
+      type="button"
+      @click="showForgotPassword = true"
+      class="glemt"
+    >
       Glemt adgangskode?
     </button>
 
@@ -97,8 +102,10 @@ function openRegister() {
       <p v-if="resetMessage" role="status">{{ resetMessage }}</p>
       <p v-if="resetError" role="alert">{{ resetError }}</p>
 
-      <button type="submit">Send nulstillingslink</button>
-      <button type="button" @click="showForgotPassword = false">Tilbage til login</button>
+      <div>
+        <button type="submit">Send nulstillingslink</button>
+        <button type="button" @click="showForgotPassword = false">Tilbage til login</button>
+      </div>
     </form>
   </dialog>
 </template>

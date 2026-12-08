@@ -1,7 +1,9 @@
 <script setup>
-import { ref } from 'vue'
+import { onUnmounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { API_BASE_URL } from '@/api.js'
+
+const emit = defineEmits(['return-to-login'])
 
 const route = useRoute()
 const token = typeof route.query.token === 'string' ? route.query.token : ''
@@ -10,6 +12,15 @@ const newPassword = ref('')
 const repeatPassword = ref('')
 const errorMessage = ref(token ? '' : 'Nulstillingslinket mangler eller er ugyldigt.')
 const successMessage = ref('')
+
+let redirectTimer
+
+function goToLogin() {
+  clearTimeout(redirectTimer)
+  emit('return-to-login')
+}
+
+onUnmounted(() => clearTimeout(redirectTimer))
 
 async function resetPassword() {
   errorMessage.value = ''
@@ -52,6 +63,7 @@ async function resetPassword() {
     }
 
     successMessage.value = data.message
+    redirectTimer = setTimeout(goToLogin, 5000)
   } catch {
     errorMessage.value = 'Kunne ikke kontakte serveren.'
   }
@@ -59,7 +71,7 @@ async function resetPassword() {
 </script>
 
 <template>
-  <main>
+  <main class="resetPassword">
     <h1>Nulstil adgangskode</h1>
 
     <form v-if="!successMessage" @submit.prevent="resetPassword">
@@ -87,6 +99,9 @@ async function resetPassword() {
       <button type="submit">Gem adgangskode</button>
     </form>
 
-    <p v-if="successMessage" role="status">{{ successMessage }}</p>
+    <div v-if="successMessage">
+      <p>Du bliver sendt videre til login om 5 sekunder.</p>
+      <button type="button" @click="goToLogin">Gå til login nu</button>
+    </div>
   </main>
 </template>
