@@ -104,7 +104,7 @@ function openSearch() {
         </div>
 
         <div class="logo-text">
-          <span class="asHeading"> Side navn </span>
+          <span class="asHeading"> Guidely </span>
 
           <!-- PROFILNAVIGATION -->
           <div class="nav">
