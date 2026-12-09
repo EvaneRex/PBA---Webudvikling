@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import barsIcon from '../assets/bars.svg'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.svg'
 
 const props = defineProps({
   isLoggedIn: {

@@ -6,7 +6,7 @@ import bookmarkIcon from '../assets/bookmark.svg'
 import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
 import logo from '../assets/logo.svg'
 import { categoryIcons } from '@/utils/icons.js'
-import ExpandTransition from './ExpandTransition.vue'
+
 
 // Data modtages fra App.vue.
 const props = defineProps({
