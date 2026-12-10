@@ -10,8 +10,16 @@ import { requireSameOrigin } from "./middleware/csrf.js";
 import bookmarkRoutes from "./routes/bookmarks.routes.js";
 import checklistRoutes from "./routes/checklist.routes.js";
 import passwordResetRoutes from "./routes/passwordReset.routes.js";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const app = express();
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
 
 app.use(helmet());
 app.use(
@@ -40,6 +48,24 @@ app.use("/api", adminRoutes);
 app.use("/api", bookmarkRoutes);
 app.use("/api", checklistRoutes);
 app.use("/api", passwordResetRoutes);
+if (process.env.NODE_ENV === "production") {
+  const frontendPath = path.resolve(
+    __dirname,
+    "../../frontend/dist"
+  );
+
+  app.use("/api", (req, res) => {
+    res.status(404).json({
+      message: "API endpoint blev ikke fundet",
+    });
+  });
+
+  app.use(express.static(frontendPath));
+
+  app.get("/{*path}", (req, res) => {
+    res.sendFile(path.join(frontendPath, "index.html"));
+  });
+}
 app.use((error, req, res, next) => {
   console.error(error);
 

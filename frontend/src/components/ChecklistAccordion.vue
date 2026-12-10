@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { API_BASE_URL } from '@/api.js'
-import vectorIcon from '@/assets/vector.svg'
+import vectorIcon from '@/assets/Vector.svg'
 import ExpandTransition from './ExpandTransition.vue'
 
 const props = defineProps({
