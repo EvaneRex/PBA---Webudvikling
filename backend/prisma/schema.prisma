@@ -220,6 +220,8 @@ model UserActiveTopic {
 enum UserRole {
   USER
   ADMIN
+  EDITOR
+  READ_ONLY_ADMIN
 }
 
 model FavoriteTopic {

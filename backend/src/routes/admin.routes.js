@@ -115,7 +115,7 @@ router.delete(
 
       await createSecurityLog({
         req,
-        userId: req.params.id,
+        userId: null,
         email: user.email,
         action: "USER_DELETED_BY_ADMIN",
         status: "GENNEMFØRT",

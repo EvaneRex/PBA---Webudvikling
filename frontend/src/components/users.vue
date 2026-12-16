@@ -72,7 +72,7 @@ onMounted(loadUsers)
 <template>
   <main class="brugeroversigt">
     <div class="user-refresh">
-      <h2>Bruger oversigt</h2>
+      <h2>Brugeroversigt</h2>
       <button
         type="button"
         class="refresh-button"
