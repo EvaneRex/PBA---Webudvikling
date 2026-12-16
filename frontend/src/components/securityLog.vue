@@ -24,7 +24,7 @@ onMounted(loadLogs)
 </script>
 
 <template>
-  <main>
+  <main class="sikkerhedslog">
     <h2>Sikkerhedslog</h2>
 
     <p v-if="errorMessage" role="alert">

@@ -70,7 +70,7 @@ onMounted(loadUsers)
 </script>
 
 <template>
-  <main>
+  <main class="brugeroversigt">
     <div class="user-refresh">
       <h2>Bruger oversigt</h2>
       <button
