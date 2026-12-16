@@ -142,10 +142,6 @@ function handleShowPage(page) {
     router.push('/dashboard')
   }
 
-  if (page === 'admin-users') {
-    router.push('/admin-dashboard?dialog=users')
-  }
-
   if (page === 'admin-content') {
     router.push('/admin-dashboard?section=content')
   }
@@ -155,7 +151,10 @@ function handleShowPage(page) {
   }
 
   if (page === 'admin-security-logs') {
-    router.push('/admin-dashboard?dialog=security-logs')
+    router.push('/admin-dashboard/security-logs')
+  }
+  if (page === 'admin-users') {
+    router.push('/admin-dashboard/users')
   }
 }
 

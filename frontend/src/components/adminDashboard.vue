@@ -1,31 +1,16 @@
 <script setup>
-import { computed, ref, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import Users from './users.vue'
-import SecurityLogs from './securityLog.vue'
+import { ref, onMounted } from 'vue'
 import refreshIcon from '../assets/refresh.svg'
 import usersIcon from '../assets/users.svg'
 import { API_BASE_URL } from '../api.js'
 import SkiftAdgangskodeAdmin from './skiftAdgangskodeAdmin.vue'
 
-const route = useRoute()
-const router = useRouter()
 const showPasswordModal = ref(false)
 const isRefreshing = ref(false)
-const showUsers = computed(() => route.query.dialog === 'users')
 const dashboard = ref({
   userCount: 0,
   unsuccessfulSearches: [],
 })
-const showSecurityLogs = computed(() => route.query.dialog === 'security-logs')
-
-function closeSecurityLogs() {
-  router.push('/admin-dashboard')
-}
-
-function closeUsers() {
-  router.push('/admin-dashboard')
-}
 
 async function loadDashboard() {
   isRefreshing.value = true
@@ -103,8 +88,5 @@ onMounted(loadDashboard)
       </div>
     </div>
   </section>
-
-  <Users v-if="showUsers" @close="closeUsers" />
-  <SecurityLogs v-if="showSecurityLogs" @close="closeSecurityLogs" />
   <SkiftAdgangskodeAdmin v-if="showPasswordModal" @close="showPasswordModal = false" />
 </template>

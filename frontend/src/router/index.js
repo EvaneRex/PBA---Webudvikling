@@ -7,6 +7,8 @@ import TvingAdganskodeSkift from '../components/tvingAdganskodeSkift.vue'
 import AdminDashboard from '../components/adminDashboard.vue'
 import TopicPage from '../components/topicPage.vue'
 import ResetPassword from '../components/resetPassword.vue'
+import Users from '../components/users.vue'
+import SecurityLog from '@/components/securityLog.vue'
 
 const routes = [
   {
@@ -55,6 +57,18 @@ const routes = [
     path: '/nulstil-adgangskode',
     name: 'resetPassword',
     component: ResetPassword,
+  },
+  {
+    path: '/admin-dashboard/users',
+    name: 'adminUsers',
+    component: Users,
+    meta: { requiresAdmin: true },
+  },
+  {
+    path: '/admin-dashboard/security-logs',
+    name: 'adminSecurityLogs',
+    component: SecurityLog,
+    meta: { requiresAdmin: true },
   },
 ]
 

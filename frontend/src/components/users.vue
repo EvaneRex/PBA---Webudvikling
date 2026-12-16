@@ -1,13 +1,8 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { API_BASE_URL } from '../api.js'
-import closeIcon from '../assets/close.svg'
 import refreshIcon from '../assets/refresh-hvid.svg'
-import { useModal } from '@/composables/useModal'
 
-const { modal, closeModal, handleBackdropClick } = useModal()
-
-const emit = defineEmits(['close'])
 const users = ref([])
 const errorMessage = ref('')
 const isRefreshing = ref(false)
@@ -75,16 +70,7 @@ onMounted(loadUsers)
 </script>
 
 <template>
-  <dialog
-    ref="modal"
-    class="modal brugeroversigt"
-    @click="handleBackdropClick"
-    @close="emit('close')"
-  >
-    <button class="modalClose" type="button" aria-label="Luk" @click="closeModal">
-      <img :src="closeIcon" alt="" />
-    </button>
-
+  <main>
     <div class="user-refresh">
       <h2>Bruger oversigt</h2>
       <button
@@ -129,5 +115,5 @@ onMounted(loadUsers)
         </tr>
       </tbody>
     </table>
-  </dialog>
+  </main>
 </template>
