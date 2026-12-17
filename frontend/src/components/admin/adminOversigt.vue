@@ -5,7 +5,7 @@ import AddAdminModal from './addAdminModal.vue'
 const showAddAdminModal = ref(false)
 </script>
 <template>
-  <main>
+  <section>
     <h1>Admin oversigt</h1>
 
     <section>
@@ -22,5 +22,5 @@ const showAddAdminModal = ref(false)
       <p>Dette er en oversigt over hvem der har admin adgang og deres rolle.</p>
     </section>
     <AddAdminModal v-if="showAddAdminModal" @close="showAddAdminModal = false" />
-  </main>
+  </section>
 </template>
