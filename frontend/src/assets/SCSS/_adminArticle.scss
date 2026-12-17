@@ -1,0 +1,406 @@
+@use "./variables" as *;
+
+.admin-articles {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: flex-start;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  color: $primary;
+  font-family: $fontReg;
+
+  h1,
+  h2,
+  h3 {
+    font-family: $heading;
+  }
+
+  strong {
+    font-family: $fontBold;
+  }
+
+  // TILBAGE TIL DASHBOARD
+  .articles-dashboard-back {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.4rem;
+    color: $primary;
+    font-family: $fontReg;
+    font-size: 0.85rem;
+    text-decoration: none;
+    width: fit-content;
+
+    span {
+      font-size: 1rem;
+    }
+
+    &:hover {
+      color: $ctaHover;
+    }
+  }
+
+  // HEADER
+  .articles-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .articles-heading {
+    min-width: 0;
+
+    h1 {
+      margin: 0 0 0.4rem;
+    }
+
+    p {
+      margin: 0 0 0.25rem;
+    }
+
+    small {
+      font-size: 0.85rem;
+    }
+  }
+
+  // SØGEFELT OG OPDATERINGSKNAP
+  .articles-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-left: auto;
+  }
+
+  .articles-search {
+    width: clamp(14rem, 24vw, 22rem);
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.75rem 1rem;
+      border: 1px solid $dividerLight;
+      border-radius: $br10;
+      background: $white;
+      color: $primary;
+      font-family: $fontReg;
+      font-size: 1rem;
+
+      &::placeholder {
+        color: rgba($primary, 0.6);
+      }
+    }
+  }
+
+  > hr {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid $dividerLight;
+  }
+
+  // TILBAGE TIL ARTIKLER
+  .articles-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: $primary;
+    font-size: 1.2rem;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      color: $ctaHover;
+    }
+  }
+
+  .articles-back-link {
+    display: inline-flex;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 0;
+    color: $primary;
+    font-family: $fontReg;
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      color: $ctaHover;
+    }
+  }
+
+  // OVERSKRIFT PÅ VALGT GRUPPE
+  .article-section-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0.5rem 0 0.25rem;
+
+    h2 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    small {
+      margin-left: auto;
+      font-size: 0.85rem;
+    }
+  }
+
+  .article-section-divider {
+    width: 1px;
+    height: 1.5rem;
+    background: rgba($primary, 0.25);
+  }
+
+  // LIVSFASER OG EMNER
+  .article-group-section {
+    margin: 0.4rem 0;
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.4rem;
+    }
+  }
+
+  .article-group-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 210px), 1fr)
+    );
+    gap: 0.75rem;
+  }
+
+  .article-group,
+  .article-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid $dividerLight;
+    border-radius: $br10;
+    background: $white;
+    color: $primary;
+    font-family: $fontReg;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-3px);
+      transition: ease-in-out 0.2s;
+    }
+
+    strong,
+    small {
+      display: block;
+    }
+  }
+
+  .article-group {
+    img {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+  }
+
+  .article-group-info,
+  .article-row-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  // ARTIKELLISTE
+  .article-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .article-row {
+    min-height: 3.75rem;
+  }
+
+  .article-breadcrumb {
+    margin-bottom: 0.2rem;
+    font-size: 0.8rem;
+    color: rgba($primary, 0.75);
+  }
+
+  .article-status {
+    font-size: 0.82rem;
+    white-space: nowrap;
+    margin-left: auto;
+  }
+
+  // KNAPPER
+  .articles-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 0.75rem 1.15rem;
+    border: none;
+    border-radius: $br10;
+    background: $cta;
+    color: $white;
+    font-family: $fontBold;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: $ctaHover;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  // ARTIKELVISNING
+  .article-preview {
+    background: $white;
+    padding: 1.5rem;
+    border: 1px solid $dividerLight;
+    border-radius: $br20;
+    overflow-wrap: anywhere;
+  }
+
+  .article-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+
+    h2 {
+      margin: 0;
+      flex: 1 1 18rem;
+    }
+  }
+
+  .article-preview-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    margin-left: auto;
+  }
+
+  .article-publication {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.75rem;
+    border-radius: $br10;
+    background: rgba($secondary, 0.12);
+    color: $secondary;
+    font-size: 0.85rem;
+
+    &--draft {
+      background: rgba($cta, 0.2);
+      color: $primary;
+    }
+  }
+
+  .article-description {
+    margin: 0 0 1.25rem;
+  }
+
+  // KILDER OG RELATIONER
+  .article-sources,
+  .article-relations {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid $dividerLight;
+
+    h3 {
+      margin: 0 0 0.75rem;
+    }
+
+    p {
+      margin: 0.5rem 0;
+    }
+  }
+
+  .article-saved-message {
+    color: $secondary;
+    margin: 0 0 1rem;
+  }
+
+  // TILGÆNGELIGHED
+  button:focus-visible,
+  input:focus-visible,
+  a:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 3px;
+  }
+
+  // RESPONSIVITET
+  @media (max-width: 900px) {
+    .articles-toolbar {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .articles-search {
+      flex: 1;
+      width: auto;
+      min-width: 12rem;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .articles-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .articles-search,
+    .articles-button {
+      width: 100%;
+    }
+
+    .article-row {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .article-status {
+      margin-left: 0;
+    }
+
+    .article-section-header {
+      gap: 0.65rem;
+    }
+
+    .article-preview-actions {
+      width: 100%;
+      justify-content: space-between;
+
+      .articles-button {
+        width: fit-content;
+      }
+    }
+  }
+}
