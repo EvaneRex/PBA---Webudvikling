@@ -8,7 +8,7 @@ import AdminDashboard from '../components/admin/adminDashboard.vue'
 import TopicPage from '../components/topicPage.vue'
 import ResetPassword from '../components/resetPassword.vue'
 import Users from '../components/admin/users.vue'
-import SecurityLog from '@/components/admin/securityLog.vue'
+import SecurityLog from '../components/admin/securityLog.vue'
 import AdminOversigt from '../components/admin/adminOversigt.vue'
 
 const routes = [
@@ -45,9 +45,7 @@ const routes = [
     path: '/admin-dashboard',
     name: 'adminDashboard',
     component: AdminDashboard,
-    meta: {
-      requiresAdmin: true,
-    },
+    meta: { allowedRoles: ['ADMIN', 'EDITOR'] },
   },
   {
     path: '/skift-adgangskode',
@@ -86,7 +84,9 @@ const router = createRouter({
 
 // Beskytter admin dashboard fra frontend, der er beskyttelse i backend også
 router.beforeEach(async (to) => {
-  if (!to.meta.requiresAdmin) {
+  const allowedRoles = to.meta.allowedRoles ?? (to.meta.requiresAdmin ? ['ADMIN'] : null)
+
+  if (!allowedRoles) {
     return true
   }
 
@@ -101,7 +101,7 @@ router.beforeEach(async (to) => {
 
     const user = await response.json()
 
-    if (user.role !== 'ADMIN') {
+    if (!allowedRoles.includes(user.role)) {
       return { path: '/dashboard' }
     }
 

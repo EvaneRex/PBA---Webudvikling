@@ -195,7 +195,7 @@ async function handleLoginSuccess(loginData) {
     return
   }
 
-  if (loginData?.role === 'ADMIN') {
+  if ((loginData?.role === 'ADMIN', 'EDITOR')) {
     await router.push('/admin-dashboard')
     return
   }
@@ -254,7 +254,7 @@ const emit = defineEmits(['password-changed'])
 
 <template>
   <component
-    :is="currentUser?.role === 'ADMIN' ? AdminSidebar : Sidebar"
+    :is="['ADMIN', 'EDITOR'].includes(currentUser?.role) ? AdminSidebar : Sidebar"
     :isLoggedIn="isLoggedIn"
     :user="currentUser"
     :bookmarks="bookmarks"
@@ -294,7 +294,9 @@ const emit = defineEmits(['password-changed'])
                     onProfileUpdated: handleProfileUpdated,
                     onAccountDeleted: handleAccountDeleted,
                   }
-                : {}
+                : route.name === 'adminDashboard'
+                  ? { user: currentUser }
+                  : {}
         "
         @return-to-login="handleResetReturn"
       />

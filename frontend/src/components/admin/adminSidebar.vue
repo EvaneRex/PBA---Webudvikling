@@ -27,6 +27,11 @@ const userInitial = computed(() => {
   return props.user.name.trim().charAt(0).toUpperCase()
 })
 
+const roleLabels = {
+  ADMIN: 'Administrator',
+  EDITOR: 'Editor',
+}
+
 function toggleMenu() {
   menuOpen.value = !menuOpen.value
 }
@@ -50,9 +55,9 @@ function showPage(page) {
         </RouterLink>
 
         <div class="logo-text">
-          <span class="asHeading"> Side navn </span>
+          <span class="asHeading">Guidely</span>
           <div class="nav">
-            <button type="button" @click="showPage('admin-dashboard')">Admin dashboard</button>
+            <button type="button" @click="showPage('admin-dashboard')">Dashboard</button>
             <span></span>
           </div>
         </div>
@@ -77,26 +82,29 @@ function showPage(page) {
     >
       <div class="menu-content">
         <nav class="admin-nav">
-          <button type="button" class="search-link" @click="showPage('admin-users')">
-            Brugeroversigt
-          </button>
-          <button type="button" class="search-link" @click="showPage('admin-oversigt')">
-            Adminoversigt
-          </button>
-          <button type="button" class="search-link" @click="showPage('admin-security-logs')">
-            Sikkerhedslog
-          </button>
+          <template v-if="props.user?.role === 'ADMIN'">
+            <button type="button" class="search-link" @click="showPage('admin-users')">
+              Brugeroversigt
+            </button>
+            <button type="button" class="search-link" @click="showPage('admin-oversigt')">
+              Adminoversigt
+            </button>
+            <button type="button" class="search-link" @click="showPage('admin-security-logs')">
+              Sikkerhedslog
+            </button>
+          </template>
         </nav>
 
         <div class="menu-footer-admin">
           <div class="sidebar-divider"></div>
-          <button v-if="props.isLoggedIn" class="logout" type="button" @click="emit('logout')">
-            <span class="user-avatar">
-              {{ userInitial }}
-            </span>
+          <div v-if="props.isLoggedIn && props.user" class="admin-account-row">
+            <div class="admin-account-info">
+              <span class="user-avatar">{{ userInitial }}</span>
+              <span>{{ props.user.role }}</span>
+            </div>
 
-            <span>Log ud</span>
-          </button>
+            <button class="admin-logout" type="button" @click="emit('logout')">Log ud</button>
+          </div>
         </div>
       </div>
     </div>
