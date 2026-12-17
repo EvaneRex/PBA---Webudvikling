@@ -24,8 +24,8 @@ onMounted(loadLogs)
 </script>
 
 <template>
-  <main class="sikkerhedslog">
-    <h2>Sikkerhedslog</h2>
+  <section class="sikkerhedslog">
+    <h1>Sikkerhedslog</h1>
 
     <p v-if="errorMessage" role="alert">
       {{ errorMessage }}
@@ -54,5 +54,5 @@ onMounted(loadLogs)
         </tr>
       </tbody>
     </table>
-  </main>
+  </section>
 </template>

@@ -2,12 +2,48 @@
 @use './mixins' as *;
 
 .brugeroversigt {
-  width: calc(100vw - 40px);
-  max-height: 90vh;
-  padding: 20px 16px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
 
-  h2 {
-    margin-right: 35px;
+  .user-refresh {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 16px;
+
+    h2 {
+      margin: 0;
+    }
+
+    .refresh-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      margin: 0;
+      padding: 8px;
+      border: none;
+      border-radius: 50%;
+      background: $cta;
+      color: $white;
+      cursor: pointer;
+
+      img {
+        width: 20px;
+        height: 20px;
+      }
+
+      &:hover {
+        background: $ctaHover;
+      }
+    }
   }
 
   table,
@@ -28,6 +64,7 @@
     padding: 12px;
     border: 1px solid $dividerLight;
     border-radius: $br10;
+    background: $white;
   }
 
   th,
@@ -52,60 +89,30 @@
   }
 
   td button {
-    width: 100%;
-    border: none;
-    border-radius: 20px;
-    padding: 7px 14px;
-    background-color: $secondary;
-    color: $white;
-    white-space: normal;
     display: inline-flex;
+    width: 100%;
     align-items: center;
     justify-content: center;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 20px;
+    background: $secondary;
+    color: $white;
+    white-space: normal;
+    cursor: pointer;
 
     &:hover {
-      background-color: $primary;
+      background: $primary;
     }
   }
 
   td:last-child button {
-    background-color: $bg;
+    background: $bg;
     color: $primary;
 
     &:hover {
-      background-color: $secondary;
+      background: $secondary;
       color: $white;
-    }
-  }
-
-  .user-refresh {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-
-    .refresh-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      margin: 0 16px 0 0;
-      padding: 18px;
-      border: none;
-      color: $white;
-      border-radius: 50%;
-      background: $cta;
-      cursor: pointer;
-
-      img {
-        width: 20px;
-        height: 20px;
-      }
-
-      &:hover {
-        background: $ctaHover;
-        color: $white;
-      }
     }
   }
 }
@@ -129,40 +136,38 @@
   opacity: 0.65;
 }
 
-@media only screen and (min-width: 900px) {
+@media (min-width: 900px) {
   .brugeroversigt {
-    width: 70vw;
-    max-height: 85vh;
-    padding: 33px;
-    overflow: hidden;
-
-    h2 {
-      margin-right: 0;
-    }
-
     table {
-      display: table;
+      display: block;
       width: 100%;
-      max-height: 65vh;
       border-collapse: collapse;
       table-layout: fixed;
-      overflow-y: scroll;
+      background: $white;
+      border-radius: $br10;
     }
 
     thead {
-      display: table-header-group;
+      display: table;
+      width: 100%;
+      table-layout: fixed;
     }
 
     tbody {
-      display: table-row-group;
+      display: block;
+      width: 100%;
+      max-height: calc(100vh - 153px);
+      overflow-y: auto;
     }
 
     tbody tr {
-      display: table-row;
+      display: table;
+      width: 100%;
+      table-layout: fixed;
       margin: 0;
       padding: 0;
       border: 0;
-      border-bottom: 1px dashed $secondary;
+      border-bottom: 1px solid $dividerLight;
     }
 
     tbody tr:last-child {
@@ -171,67 +176,47 @@
 
     th,
     td {
-      display: table-cell;
-      width: auto !important;
-      padding: 10px;
+      height: 36px;
+      padding: 6px 16px;
       text-align: left;
       vertical-align: middle;
     }
 
     th {
+      height: 56px;
+      padding-top: 14px;
       font-family: $heading;
     }
 
     th:nth-child(1),
     td:nth-child(1) {
-      width: 10%;
+      width: 18%;
     }
 
     th:nth-child(2),
     td:nth-child(2) {
-      width: 20%;
+      width: 28%;
     }
 
     th:nth-child(3),
     td:nth-child(3) {
-      width: 15%;
+      width: 20%;
     }
 
     th:nth-child(4),
     td:nth-child(4) {
-      width: 25%;
+      width: 16%;
     }
 
     th:nth-child(5),
     td:nth-child(5) {
-      width: 15%;
+      width: 18%;
     }
 
     td button {
       width: auto;
-      border: none;
-      border-radius: 20px;
       padding: 7px 14px;
-      background-color: $secondary;
-      color: $white;
       white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-
-      &:hover {
-        background-color: $primary;
-      }
-    }
-
-    td:last-child button {
-      background-color: $bg;
-      color: $primary;
-
-      &:hover {
-        background-color: $secondary;
-        color: $white;
-      }
     }
   }
 }

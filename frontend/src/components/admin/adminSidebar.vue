@@ -87,7 +87,7 @@ function showPage(page) {
               Brugeroversigt
             </button>
             <button type="button" class="search-link" @click="showPage('admin-oversigt')">
-              Adminoversigt
+              Admin oversigt
             </button>
             <button type="button" class="search-link" @click="showPage('admin-security-logs')">
               Sikkerhedslog
@@ -101,7 +101,7 @@ function showPage(page) {
             class="search-link"
             @click="showPage('admin-articles')"
           >
-            Artikler
+            Artikel administation
           </button>
         </nav>
 

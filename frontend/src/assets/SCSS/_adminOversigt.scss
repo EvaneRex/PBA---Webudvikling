@@ -1,0 +1,18 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.admin-oversigt {
+  .addAdminBtn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: $br10;
+    background-color: $primary;
+    color: $white;
+    font-family: $fontBold;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $secondary;
+    }
+  }
+}

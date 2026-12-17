@@ -46,6 +46,38 @@ router.get(
   },
 );
 
+// Admin oversigten
+router.get(
+  "/admin/admins",
+  requireAuth,
+  requireAdmin,
+  async (req, res, next) => {
+    try {
+      const admins = await prisma.user.findMany({
+        where: {
+          role: {
+            in: ["ADMIN", "EDITOR"],
+          },
+        },
+        orderBy: { createdAt: "desc" },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          mustChangePassword: true,
+          createdAt: true,
+          lastLoginAt: true,
+        },
+      });
+
+      res.json({ data: admins });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
 // Admin tvinger brugere til at skifte adgangskode
 router.patch(
   "/admin/users/:id/force-password-change",

@@ -70,9 +70,9 @@ onMounted(loadUsers)
 </script>
 
 <template>
-  <main class="brugeroversigt">
+  <section class="brugeroversigt">
     <div class="user-refresh">
-      <h2>Brugeroversigt</h2>
+      <h1>Brugeroversigt</h1>
       <button
         type="button"
         class="refresh-button"
@@ -115,5 +115,5 @@ onMounted(loadUsers)
         </tr>
       </tbody>
     </table>
-  </main>
+  </section>
 </template>
