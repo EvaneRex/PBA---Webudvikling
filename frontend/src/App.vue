@@ -6,7 +6,7 @@ import Login from './components/login.vue'
 import OpretProfil from './components/opretProfil.vue'
 import Modal from './components/modal.vue'
 import { useRouter } from 'vue-router'
-import AdminSidebar from './components/adminSidebar.vue'
+import AdminSidebar from './components/admin/adminSidebar.vue'
 import TvingAdganskodeSkift from './components/tvingAdganskodeSkift.vue'
 
 const router = useRouter()
@@ -155,6 +155,10 @@ function handleShowPage(page) {
   }
   if (page === 'admin-users') {
     router.push('/admin-dashboard/users')
+  }
+
+  if (page === 'admin-oversigt') {
+    router.push('/admin-dashboard/admin-oversigt')
   }
 }
 

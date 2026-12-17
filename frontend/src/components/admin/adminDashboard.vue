@@ -1,9 +1,9 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import refreshIcon from '../assets/refresh.svg'
-import usersIcon from '../assets/users.svg'
-import { API_BASE_URL } from '../api.js'
-import SkiftAdgangskodeAdmin from './skiftAdgangskodeAdmin.vue'
+import refreshIcon from '@/assets/refresh.svg'
+import usersIcon from '@/assets/users.svg'
+import { API_BASE_URL } from '@/api.js'
+import SkiftAdgangskodeAdmin from '@/components/admin/skiftAdgangskodeAdmin.vue'
 
 const showPasswordModal = ref(false)
 const isRefreshing = ref(false)

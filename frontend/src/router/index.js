@@ -4,11 +4,12 @@ import Dashboard from '../components/dashboard.vue'
 import Profil from '../components/profil.vue'
 import LifeStage from '../components/lifeStage.vue'
 import TvingAdganskodeSkift from '../components/tvingAdganskodeSkift.vue'
-import AdminDashboard from '../components/adminDashboard.vue'
+import AdminDashboard from '../components/admin/adminDashboard.vue'
 import TopicPage from '../components/topicPage.vue'
 import ResetPassword from '../components/resetPassword.vue'
-import Users from '../components/users.vue'
-import SecurityLog from '@/components/securityLog.vue'
+import Users from '../components/admin/users.vue'
+import SecurityLog from '@/components/admin/securityLog.vue'
+import AdminOversigt from '../components/admin/adminOversigt.vue'
 
 const routes = [
   {
@@ -68,6 +69,12 @@ const routes = [
     path: '/admin-dashboard/security-logs',
     name: 'adminSecurityLogs',
     component: SecurityLog,
+    meta: { requiresAdmin: true },
+  },
+  {
+    path: '/admin-dashboard/admin-oversigt',
+    name: 'adminOversigt',
+    component: AdminOversigt,
     meta: { requiresAdmin: true },
   },
 ]
