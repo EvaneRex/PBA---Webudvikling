@@ -9,6 +9,7 @@ import TopicPage from '../components/topicPage.vue'
 import ResetPassword from '../components/resetPassword.vue'
 import Users from '../components/admin/users.vue'
 import SecurityLog from '../components/admin/securityLog.vue'
+import AdminArticles from '../components/AdminArticles.vue'
 import AdminOversigt from '../components/admin/adminOversigt.vue'
 
 const routes = [
@@ -67,6 +68,12 @@ const routes = [
     path: '/admin-dashboard/security-logs',
     name: 'adminSecurityLogs',
     component: SecurityLog,
+    meta: { requiresAdmin: true },
+  },
+  {
+    path: '/admin-dashboard/articles',
+    name: 'adminArticles',
+    component: AdminArticles,
     meta: { requiresAdmin: true },
   },
   {

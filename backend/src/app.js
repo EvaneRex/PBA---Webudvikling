@@ -12,6 +12,7 @@ import checklistRoutes from "./routes/checklist.routes.js";
 import passwordResetRoutes from "./routes/passwordReset.routes.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import adminArticlesRoutes from "./routes/adminArticles.routes.js";
 
 const app = express();
 
@@ -27,6 +28,10 @@ app.use(
     origin: process.env.FRONTEND_URL || "http://localhost:5173",
     credentials: true,
   }),
+);
+app.use(
+  "/api/admin/articles",
+  express.json({ limit: "128kb" }),
 );
 app.use(express.json({ limit: "10kb" }));
 app.use(cookieParser());
@@ -45,6 +50,7 @@ app.use(
 app.use("/api", informationRoutes);
 app.use("/api", userRoutes);
 app.use("/api", adminRoutes);
+app.use("/api", adminArticlesRoutes);
 app.use("/api", bookmarkRoutes);
 app.use("/api", checklistRoutes);
 app.use("/api", passwordResetRoutes);
