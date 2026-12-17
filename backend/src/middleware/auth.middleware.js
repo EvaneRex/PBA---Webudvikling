@@ -79,3 +79,22 @@ export async function requireAdmin(req, res, next) {
 
   next();
 }
+
+export async function requireAdminOrEditor(req, res, next) {
+  if (["ADMIN", "EDITOR"].includes(req.user.role)) {
+    return next();
+  }
+
+  await createSecurityLog({
+    req,
+    userId: req.user.id,
+    email: req.user.email,
+    action: "UNAUTHORIZED_API_ACCESS",
+    status: "AFVIST",
+    severity: "DANGER",
+  });
+
+  return res.status(403).json({
+    message: "Adgang nægtet",
+  });
+}

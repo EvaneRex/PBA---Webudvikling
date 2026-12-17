@@ -307,13 +307,6 @@ router.post("/logout", async (req, res, next) => {
 
     res.clearCookie(SESSION_COOKIE_NAME, sessionCookieOptions);
 
-    await createSecurityLog({
-      req,
-      action: "LOGOUT",
-      status: "GENNEMFØRT",
-      severity: "INFO",
-    });
-
     res.json({
       message: "Logget ud",
     });

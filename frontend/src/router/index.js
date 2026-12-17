@@ -46,9 +46,7 @@ const routes = [
     path: '/admin-dashboard',
     name: 'adminDashboard',
     component: AdminDashboard,
-    meta: {
-      requiresAdmin: true,
-    },
+    meta: { allowedRoles: ['ADMIN', 'EDITOR'] },
   },
   {
     path: '/skift-adgangskode',
@@ -76,7 +74,7 @@ const routes = [
     path: '/admin-dashboard/articles',
     name: 'adminArticles',
     component: AdminArticles,
-    meta: { requiresAdmin: true },
+    meta: { allowedRoles: ['ADMIN', 'EDITOR'] },
   },
   {
     path: '/admin-dashboard/admin-oversigt',
@@ -93,7 +91,9 @@ const router = createRouter({
 
 // Beskytter admin dashboard fra frontend, der er beskyttelse i backend også
 router.beforeEach(async (to) => {
-  if (!to.meta.requiresAdmin) {
+  const allowedRoles = to.meta.allowedRoles ?? (to.meta.requiresAdmin ? ['ADMIN'] : null)
+
+  if (!allowedRoles) {
     return true
   }
 
@@ -108,7 +108,7 @@ router.beforeEach(async (to) => {
 
     const user = await response.json()
 
-    if (user.role !== 'ADMIN') {
+    if (!allowedRoles.includes(user.role)) {
       return { path: '/dashboard' }
     }
 

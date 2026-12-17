@@ -35,7 +35,7 @@ onMounted(loadDashboard)
 
 <template>
   <section class="admin-dashboard">
-    <h1>Admin dashboard</h1>
+    <h1>Dashboard</h1>
     <p>
       Se hvilke søgeord der ikke har resultater, dette er emner der kan undersøges og tilføjes til
       siden. Derudover er der en oversigt over antallet af brugere der har oprettet sig. I sidebaren

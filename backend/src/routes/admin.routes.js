@@ -1,9 +1,20 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
-import { requireAuth, requireAdmin } from "../middleware/auth.middleware.js";
+import {
+  requireAuth,
+  requireAdmin,
+  requireAdminOrEditor,
+} from "../middleware/auth.middleware.js";
 import { createSecurityLog } from "../lib/securityLog.js";
+import validateAdminRoles from "../middleware/validateAdminRoles.js";
+import { createHash, randomBytes } from "node:crypto";
+import { hashPassword } from "../lib/password.js";
+import mailTransporter from "../lib/mail.js";
 
 const router = Router();
+function hashResetToken(token) {
+  return createHash("sha256").update(token).digest("hex");
+}
 
 // Brugeroversigten
 router.get(
@@ -135,7 +146,7 @@ router.delete(
 router.get(
   "/admin/dashboard",
   requireAuth,
-  requireAdmin,
+  requireAdminOrEditor,
   async (req, res, next) => {
     try {
       const userCount = await prisma.user.count({
@@ -190,16 +201,10 @@ router.get(
         .sort((a, b) => b.count - a.count || a.query.localeCompare(b.query))
         .slice(0, 10);
 
-      const securityLogs = await prisma.securityLog.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 50,
-      });
-
       res.json({
         data: {
           userCount,
           unsuccessfulSearches,
-          securityLogs,
         },
       });
     } catch (error) {
@@ -238,4 +243,88 @@ router.get(
   },
 );
 
+// Admin roller oprettelse
+router.post(
+  "/admin/admins",
+  requireAuth,
+  requireAdmin,
+  validateAdminRoles,
+  async (req, res, next) => {
+    try {
+      const { name, email, role } = req.body;
+
+      const token = randomBytes(32).toString("hex");
+      const tokenHash = hashResetToken(token);
+      const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
+
+      const user = await prisma.user.create({
+        data: {
+          name,
+          email,
+          role,
+          mustChangePassword: true,
+          passwordHash: await hashPassword(
+            randomBytes(32).toString("base64url"),
+          ),
+          passwordResetToken: {
+            create: { tokenHash, expiresAt },
+          },
+        },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+        },
+      });
+
+      await createSecurityLog({
+        req,
+        userId: user.id,
+        email: user.email,
+        action: "ADMIN_ACCOUNT_CREATED",
+        status: "GENNEMFØRT",
+        severity: "WARNING",
+      });
+
+      const resetUrl = new URL(
+        "/nulstil-adgangskode",
+        process.env.FRONTEND_URL || "http://localhost:5173",
+      );
+      resetUrl.searchParams.set("token", token);
+
+      try {
+        await mailTransporter.sendMail({
+          from: process.env.SMTP_USER,
+          to: user.email,
+          subject: "Opret din adgangskode",
+          text: `Din konto er oprettet. Brug linket inden for 15 minutter til at vælge en adgangskode:\n\n${resetUrl}`,
+        });
+      } catch (error) {
+        console.error(
+          "Kontoen blev oprettet, men mailen kunne ikke sendes:",
+          error,
+        );
+
+        return res.status(502).json({
+          message:
+            "Kontoen blev oprettet, men mailen kunne ikke sendes. Brugeren kan anmode om et nulstillingslink.",
+        });
+      }
+
+      res.status(201).json({
+        message: "Kontoen er oprettet, og nulstillingslinket er sendt.",
+        data: user,
+      });
+    } catch (error) {
+      if (error.code === "P2002") {
+        return res.status(409).json({
+          message: "Der findes allerede en konto med den e-mailadresse.",
+        });
+      }
+
+      next(error);
+    }
+  },
+);
 export default router;

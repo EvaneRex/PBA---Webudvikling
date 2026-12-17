@@ -440,7 +440,6 @@
   }
 }
 
-
 .about-us-link {
   margin-top: auto;
   display: block;
@@ -462,6 +461,33 @@
   flex: 1;
 }
 
+// Til admin sidebar
+.admin-account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-account-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-logout {
+  margin-left: auto;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: $white;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: $cta;
+  }
+}
 
 // MOBIL
 
