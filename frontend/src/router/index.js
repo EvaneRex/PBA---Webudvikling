@@ -11,6 +11,7 @@ import Users from '../components/admin/users.vue'
 import SecurityLog from '@/components/admin/securityLog.vue'
 import AdminArticles from '@/components/admin/AdminArticles.vue'
 import AdminOversigt from '../components/admin/adminOversigt.vue'
+import Kildeliste from '../components/Kildeliste.vue'
 
 const routes = [
   {
@@ -41,6 +42,11 @@ const routes = [
     path: '/om-os',
     name: 'aboutUs',
     component: () => import('@/components/AboutUs.vue'),
+  },
+  {
+    path: '/kildeliste',
+    name: 'sources',
+    component: Kildeliste,
   },
   {
     path: '/admin-dashboard',
