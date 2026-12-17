@@ -8,8 +8,8 @@ import AdminDashboard from '../components/admin/adminDashboard.vue'
 import TopicPage from '../components/topicPage.vue'
 import ResetPassword from '../components/resetPassword.vue'
 import Users from '../components/admin/users.vue'
-import SecurityLog from '../components/admin/securityLog.vue'
-import AdminArticles from '../components/AdminArticles.vue'
+import SecurityLog from '@/components/admin/securityLog.vue'
+import AdminArticles from '@/components/admin/AdminArticles.vue'
 import AdminOversigt from '../components/admin/adminOversigt.vue'
 
 const routes = [

@@ -7,13 +7,25 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  bodyFormat: {
+    type: String,
+    default: 'LEGACY',
+  },
 })
 
+const isManual = computed(() => props.bodyFormat === 'MANUAL')
+
 const blocks = computed(() => {
-  const text = props.body
-    .replace(/\r\n?/g, '\n')
-    .replace(/[ \t]*[•●][ \t]*/g, '\n• ')
-    .replace(/(^|\n)[ \t]*[-–][ \t]+/g, '$1• ')
+  const normalizedText = props.body.replace(/\r\n?/g, '\n')
+
+const text = isManual.value
+  ? normalizedText.replace(
+      /(^|\n)[ \t]*(?:[-–][ \t]+|[•●][ \t]*)/g,
+      '$1• ',
+    )
+  : normalizedText
+      .replace(/[ \t]*[•●][ \t]*/g, '\n• ')
+      .replace(/(^|\n)[ \t]*[-–][ \t]+/g, '$1• ')
 
   const result = []
   let paragraph = []
@@ -23,7 +35,9 @@ const blocks = computed(() => {
     if (paragraph.length) {
       result.push({
         type: 'paragraph',
-        text: paragraph.join(' ').replace(/\s+/g, ' ').trim(),
+        text: isManual.value
+        ? paragraph.join('\n').trim()
+        : paragraph.join(' ').replace(/\s+/g, ' ').trim(),
       })
       paragraph = []
     }
@@ -45,7 +59,8 @@ const blocks = computed(() => {
    if (!line) {
         const lastLine = paragraph.at(-1) || ''
 
-        if (/[.!?:]$/.test(lastLine.trim())) {
+        if (isManual.value ||
+          /[.!?:]$/.test(lastLine.trim())) {
             flushParagraph()
         }
 
@@ -54,7 +69,7 @@ const blocks = computed(() => {
     }
 
    const isHeading =
-    /^#{1,6}\s+/.test(line) ||
+    /^#{1,6}(?!#)[ \t]*\S/.test(line) ||
     (
         line.length <= 90 &&
         line.endsWith('?')
@@ -66,7 +81,7 @@ const blocks = computed(() => {
 
     result.push({
         type: 'heading',
-        text: line.replace(/^#{1,6}\s+/, ''),
+        text: line.replace(/^#{1,6}[ \t]*/, ''),
     })
     } else if (line.startsWith('• ')) {
     flushParagraph()
@@ -85,7 +100,7 @@ const blocks = computed(() => {
 </script>
 
 <template>
-  <div class="article-body-format">
+  <div class="article-body-format" :class="{ 'article-body-format--manual': isManual }">
     <template v-for="(block, index) in blocks" :key="index">
       <h4 v-if="block.type === 'heading'">
         {{ block.text }}

@@ -14,7 +14,8 @@ const articleSummary = {
   title: true,
   slug: true,
   published: true,
-  updatedAt: true,
+  updatedAt: true,  
+  primaryCategoryId: true,
   topics: { select: { topic: { select: topicSummary } } },
 };
 
@@ -106,7 +107,8 @@ router.get(
           title: true,
           slug: true,
           description: true,
-          body: true,
+          body: true, 
+          bodyFormat: true,
           published: true,
           createdAt: true,
           updatedAt: true,

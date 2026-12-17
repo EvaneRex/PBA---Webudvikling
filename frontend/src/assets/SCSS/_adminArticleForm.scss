@@ -233,3 +233,159 @@
     }
   }
 }
+
+.admin-article-form {
+  // PLACERING
+  .article-placement {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid $dividerLight;
+    border-radius: $br10;
+    background: rgba($bg, 0.2);
+
+    h3 {
+      font-family: $heading;
+      margin: 0;
+    }
+
+    select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.75rem;
+      border: 1px solid $dividerLight;
+      border-radius: $br10;
+      background: $white;
+      color: $primary;
+      font-family: $fontReg;
+      font-size: 1rem;
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $primary;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  // LIVSFASER
+  .article-life-stages {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+
+    legend {
+      font-family: $fontBold;
+      margin-bottom: 0.75rem;
+      padding: 0;
+    }
+  }
+
+  .article-life-stage-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(180px, 1fr)
+    );
+    gap: 0.75rem;
+  }
+
+  .article-life-stage-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem;
+    border: 1px solid $dividerLight;
+    border-radius: $br10;
+    background: $white;
+    font-family: $fontReg;
+    cursor: pointer;
+
+    input {
+      accent-color: $cta;
+      width: 1rem;
+      height: 1rem;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    &:hover {
+      border-color: $cta;
+    }
+  }
+  .article-placement {
+    display: grid;
+    gap: 1.2rem;
+    padding: 1.25rem;
+    background: $bg;
+    border-radius: $br10;
+
+    h3 {
+      font-family: $heading;
+      margin: 0;
+    }
+
+    select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.75rem;
+      background: $white;
+      border: 1px solid $dividerLight;
+      border-radius: $br10;
+      color: $primary;
+      font-family: $fontReg;
+      font-size: 1rem;
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+
+    .article-life-stages {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+
+      legend {
+        font-family: $fontBold;
+        margin-bottom: 0.75rem;
+      }
+    }
+
+    .article-life-stage-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .article-life-stage-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1rem;
+      border-radius: $br10;
+      background: $white;
+      font-family: $fontReg;
+      cursor: pointer;
+
+      input {
+        accent-color: $primary;
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+      }
+
+      &:has(input:checked) {
+        background: $secondary;
+        color: $white;
+      }
+    }
+  }
+}
