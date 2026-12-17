@@ -581,3 +581,16 @@
     flex-shrink: 0;
   }
 }
+
+.sidebar-source-link {
+  display: block;
+  color: $white;
+  font-family: $fontReg;
+  text-decoration: none;
+  padding: 0;
+  margin-bottom: 1rem;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

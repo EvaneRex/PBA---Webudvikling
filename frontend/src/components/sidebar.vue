@@ -226,6 +226,13 @@ function openSearch() {
             </div>
           </div>
         </section>
+        
+        <RouterLink
+          to="/kildeliste"
+          class="sidebar-source-link"
+        >
+          Kildeliste
+        </RouterLink>
 
         <!-- DIVIDER -->
         <div class="sidebar-divider"></div>

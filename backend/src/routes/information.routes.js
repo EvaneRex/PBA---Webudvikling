@@ -468,4 +468,41 @@ router.get("/contents/:slug", async (req, res, next) => {
   }
 });
 
+// Hent alle kilder fra publicerede artikler
+router.get("/sources", async (req, res, next) => {
+  try {
+    const sources = await prisma.source.findMany({
+      where: {
+        content: {
+          is: {
+            published: true,
+          },
+        },
+      },
+      select: {
+        id: true,
+        title: true,
+        url: true,
+      },
+    });
+
+    sources.sort((a, b) =>
+      a.title.localeCompare(b.title, "da")
+    );
+
+    // Fjern dubletter baseret på URL
+    const uniqueSources = [
+      ...new Map(
+        sources.map((source) => [source.url, source])
+      ).values(),
+    ];
+
+    res.json({
+      data: uniqueSources,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 export default router;
