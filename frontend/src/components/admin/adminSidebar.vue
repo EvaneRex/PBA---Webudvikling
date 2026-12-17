@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
-import barsIcon from '../assets/bars.svg'
-import logo from '../assets/logo.svg'
+import barsIcon from '@/assets/bars.svg'
+import logo from '@/assets/logo.svg'
 
 const props = defineProps({
   isLoggedIn: {
@@ -78,7 +78,10 @@ function showPage(page) {
       <div class="menu-content">
         <nav class="admin-nav">
           <button type="button" class="search-link" @click="showPage('admin-users')">
-            Bruger oversigt
+            Brugeroversigt
+          </button>
+          <button type="button" class="search-link" @click="showPage('admin-oversigt')">
+            Adminoversigt
           </button>
           <button type="button" class="search-link" @click="showPage('admin-security-logs')">
             Sikkerhedslog

@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-import closeIcon from '../assets/close.svg'
-import { API_BASE_URL } from '../api.js'
+import closeIcon from '@/assets/close.svg'
+import { API_BASE_URL } from '@/api.js'
 import { useModal } from '@/composables/useModal'
 
 const emit = defineEmits(['close'])

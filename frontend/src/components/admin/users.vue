@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { API_BASE_URL } from '../api.js'
-import refreshIcon from '../assets/refresh-hvid.svg'
+import { API_BASE_URL } from '@/api.js'
+import refreshIcon from '@/assets/refresh-hvid.svg'
 
 const users = ref([])
 const errorMessage = ref('')

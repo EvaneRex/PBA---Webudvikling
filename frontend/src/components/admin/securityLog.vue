@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { API_BASE_URL } from '../api.js'
+import { API_BASE_URL } from '@/api.js'
 
 const logs = ref([])
 const errorMessage = ref('')
