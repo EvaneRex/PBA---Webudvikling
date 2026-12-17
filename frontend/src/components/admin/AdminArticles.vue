@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { API_BASE_URL } from '@/api.js'
 import { categoryIcons, lifeStageIcons } from '@/utils/icons.js'
-import ArticleBody from './ArticleBody.vue'
+import ArticleBody from '../ArticleBody.vue'
 import AdminArticleForm from './AdminArticleForm.vue'
 
 const groups = ref([])
@@ -16,6 +16,7 @@ const articleError = ref('')
 const isEditing = ref(false)
 const savedMessage = ref('')
 let articleRequest = 0
+const isCreating = ref(false)
 
 const lifeStageGroups = computed(() => groups.value.filter((group) => group.kind === 'stage'))
 const categoryGroups = computed(() => groups.value.filter((group) => group.kind === 'topic'))
@@ -119,10 +120,16 @@ async function openArticle(id) {
   }
 }
 
+function openCreate() {
+  backToOverview()
+  isCreating.value = true
+}
+
 async function handleArticleSaved(id) {
   isEditing.value = false
+  isCreating.value = false
   await Promise.all([loadArticles(), openArticle(id)])
-  savedMessage.value = 'Artiklen er opdateret.'
+  savedMessage.value = 'Artiklen er gemt.'
 }
 
 onMounted(loadArticles)
@@ -160,7 +167,7 @@ onMounted(loadArticles)
             type="search"
             aria-label="Søg på underemnets titel"
             placeholder="Søg efter underemne..."
-            :disabled="loading || isEditing"
+            :disabled="loading || isEditing || isCreating"
             @input="closeArticle"
         />
         </div>
@@ -168,11 +175,27 @@ onMounted(loadArticles)
         <button
         type="button"
         class="articles-button"
-        :disabled="loading || isEditing"
+        :disabled="loading || isEditing || isCreating"
         @click="loadArticles"
         >
         Opdatér oversigt
         </button>
+        <button
+        v-if="
+          !selectedGroup &&
+          !query &&
+          !article &&
+          !isCreating &&
+          !articleLoading &&
+          !loading &&
+          !errorMessage
+        "
+        type="button"
+        class="articles-button"
+        @click="openCreate"
+      >
+        + Opret artikel
+      </button>
     </div>
     </header>
     <hr />
@@ -187,8 +210,15 @@ onMounted(loadArticles)
     </p>
 
     <template v-else>
+       <AdminArticleForm
+        v-if="isCreating"
+        key="create"
+        mode="create"
+        @cancel="isCreating = false"
+        @saved="handleArticleSaved"
+      />
       <!-- ARTIKELVISNING -->
-      <template v-if="articleLoading || article || articleError">
+      <template v-else-if="articleLoading || article || articleError">
         <button
           v-if="!isEditing"
           type="button"
@@ -254,7 +284,7 @@ onMounted(loadArticles)
             {{ article.description }}
           </p>
 
-          <ArticleBody :body="article.body" />
+          <ArticleBody :body="article.body" :body-format="article.bodyFormat" />
 
           <!-- KILDER -->
           <section

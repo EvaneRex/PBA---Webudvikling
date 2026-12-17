@@ -1,5 +1,5 @@
 // Disse slugs svarer til categoryIcons i jeres frontend.
-const CATEGORY_SLUGS = [
+export const CATEGORY_SLUGS = [
   "barsel", "oekonomi", "bolig", "boern",
   "forsikringer", "kaeledyr", "rejser-udland", "transport",
 ];
@@ -134,7 +134,12 @@ export function buildAdminArticleOverview({
     );
 
     // Hovedemner før livsfaser. Derefter faglig prioritering ved overlap.
+    const primaryGroupId = article.primaryCategoryId
+        ? `topic:${article.primaryCategoryId}`
+        : null;
+
     candidates.sort((a, b) =>
+      Number(a.group.id === primaryGroupId) - Number(b.group.id === primaryGroupId) ||
       Number(b.group.kind === "topic") - Number(a.group.kind === "topic") ||
       Number(PREFERRED_GROUP[b.topic.slug] === b.group.slug) -
         Number(PREFERRED_GROUP[a.topic.slug] === a.group.slug) ||

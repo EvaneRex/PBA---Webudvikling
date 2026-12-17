@@ -7,7 +7,7 @@ import { validateArticleInput } from "../lib/adminArticleValidation.js";
 const router = Router();
 const topicSummary = { id: true, title: true, slug: true };
 const articleSummary = {
-  id: true, title: true, slug: true, published: true, updatedAt: true,
+  id: true, title: true, slug: true, published: true, updatedAt: true,  primaryCategoryId: true,
   topics: { select: { topic: { select: topicSummary } } },
 };
 
@@ -63,7 +63,7 @@ router.get("/admin/articles/:id", requireAuth, requireAdmin, async (req, res, ne
     const article = await prisma.content.findUnique({
       where: { id: req.params.id },
       select: {
-        id: true, title: true, slug: true, description: true, body: true,
+        id: true, title: true, slug: true, description: true, body: true, bodyFormat: true,
         published: true, createdAt: true, updatedAt: true,
         sources: { select: { id: true, title: true, url: true } },
         topics: {

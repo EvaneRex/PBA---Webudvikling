@@ -127,7 +127,7 @@ watch(
               >
                 <h2>{{ content.title }}</h2>
 
-                <ArticleBody :body="content.body" />
+                <ArticleBody :body="content.body" :body-format="content.bodyFormat" />
               </article>
 
               <div v-if="topic.children?.length" class="life-stage__subtopics">

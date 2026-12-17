@@ -517,7 +517,7 @@ function handleBackdropClick(event) {
             <!-- ARTIKELINDHOLD -->
             <div v-if="expandedArticle?.id === content.id" class="search-modal__article-content">
               <div class="search-modal__article-body">
-                <ArticleBody :body="expandedArticle.body" />
+                <ArticleBody :body="expandedArticle.body" :body-format="expandedArticle.bodyFormat"/>
               </div>
 
               <div v-if="expandedArticle.sources?.length">
@@ -706,7 +706,7 @@ function handleBackdropClick(event) {
                       class="search-modal__article-content"
                     >
                       <div class="search-modal__article-body">
-                        <ArticleBody :body="expandedArticle.body" />
+                        <ArticleBody :body="expandedArticle.body" :body-format="expandedArticle.bodyFormat" />
                       </div>
 
                       <div v-if="expandedArticle.sources?.length">
@@ -758,7 +758,7 @@ function handleBackdropClick(event) {
               <!-- ARTIKELINDHOLD -->
               <div v-if="expandedArticle?.id === content.id" class="search-modal__article-content">
                 <div class="search-modal__article-body">
-                  <ArticleBody :body="expandedArticle.body" />
+                  <ArticleBody :body="expandedArticle.body" :body-format="expandedArticle.bodyFormat" />
                 </div>
 
                 <div v-if="expandedArticle.sources?.length">

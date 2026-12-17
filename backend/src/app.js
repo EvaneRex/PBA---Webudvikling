@@ -13,6 +13,7 @@ import passwordResetRoutes from "./routes/passwordReset.routes.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import adminArticlesRoutes from "./routes/adminArticles.routes.js";
+import adminArticleCreateRoutes from "./routes/adminArticleCreate.routes.js";
 
 const app = express();
 
@@ -51,6 +52,7 @@ app.use("/api", informationRoutes);
 app.use("/api", userRoutes);
 app.use("/api", adminRoutes);
 app.use("/api", adminArticlesRoutes);
+app.use("/api", adminArticleCreateRoutes);
 app.use("/api", bookmarkRoutes);
 app.use("/api", checklistRoutes);
 app.use("/api", passwordResetRoutes);

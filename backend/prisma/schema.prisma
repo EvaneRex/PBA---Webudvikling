@@ -83,6 +83,8 @@ model Topic {
   favoriteCategories FavoriteTopic[] @relation("FavoriteTopicCategory")
   favoriteContents   Favorite[]      @relation("FavoriteContentCategory")
 
+  primaryArticles Content[] @relation("PrimaryArticleCategory")
+
   checklists Checklist[]
 }
 
@@ -126,6 +128,7 @@ model Content {
   title       String
   slug        String  @unique
   body        String  @db.Text
+  bodyFormat  ArticleBodyFormat @default(LEGACY)
   description String? @db.Text
 
   published Boolean @default(false)
@@ -136,6 +139,11 @@ model Content {
   topics    TopicContent[]
   sources   Source[]
   favorites Favorite[]
+
+  primaryCategoryId String?
+  primaryCategory   Topic? @relation("PrimaryArticleCategory", fields: [primaryCategoryId], references: [id], onDelete: SetNull)
+
+  @@index([primaryCategoryId])
 }
 
 // RELATIONER MELLEM EMNER OG INDHOLD
@@ -222,6 +230,11 @@ enum UserRole {
   ADMIN
   EDITOR
   READ_ONLY_ADMIN
+}
+
+enum ArticleBodyFormat {
+  LEGACY
+  MANUAL
 }
 
 model FavoriteTopic {
