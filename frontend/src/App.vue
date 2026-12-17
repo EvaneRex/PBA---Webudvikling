@@ -128,9 +128,15 @@ async function checkLogin() {
     bookmarks.value = []
   }
 }
-onMounted(() => {
-  checkLogin()
-  loadTopics()
+onMounted(async () => {
+  await Promise.all([checkLogin(), loadTopics()])
+
+  if (
+    ['ADMIN', 'EDITOR'].includes(currentUser.value?.role) &&
+    router.currentRoute.value.name === 'dashboard'
+  ) {
+    await router.replace('/admin-dashboard')
+  }
 })
 
 function handleShowPage(page) {

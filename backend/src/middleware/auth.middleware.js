@@ -80,7 +80,7 @@ export async function requireAdmin(req, res, next) {
   next();
 }
 
-export async function requireAdminDashboardAccess(req, res, next) {
+export async function requireAdminOrEditor(req, res, next) {
   if (["ADMIN", "EDITOR"].includes(req.user.role)) {
     return next();
   }

@@ -3,7 +3,7 @@ import { prisma } from "../lib/prisma.js";
 import {
   requireAuth,
   requireAdmin,
-  requireAdminDashboardAccess,
+  requireAdminOrEditor,
 } from "../middleware/auth.middleware.js";
 import { createSecurityLog } from "../lib/securityLog.js";
 import validateAdminRoles from "../middleware/validateAdminRoles.js";
@@ -146,7 +146,7 @@ router.delete(
 router.get(
   "/admin/dashboard",
   requireAuth,
-  requireAdminDashboardAccess,
+  requireAdminOrEditor,
   async (req, res, next) => {
     try {
       const userCount = await prisma.user.count({
