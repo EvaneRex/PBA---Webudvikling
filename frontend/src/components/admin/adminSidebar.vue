@@ -93,6 +93,16 @@ function showPage(page) {
               Sikkerhedslog
             </button>
           </template>
+
+          <!--Måske skriv et bedre navn? ved ikke om artikler det er beskrivende nok. HUSK at indsætte linki showPAge-->
+          <button
+            v-if="['ADMIN', 'EDITOR'].includes(props.user?.role)"
+            type="button"
+            class="search-link"
+            @click="showPage('admin-articles')"
+          >
+            Artikler
+          </button>
         </nav>
 
         <div class="menu-footer-admin">
@@ -100,7 +110,7 @@ function showPage(page) {
           <div v-if="props.isLoggedIn && props.user" class="admin-account-row">
             <div class="admin-account-info">
               <span class="user-avatar">{{ userInitial }}</span>
-              <span>{{ props.user.role }}</span>
+              <span>{{ roleLabels[props.user.role] || props.user.role }}</span>
             </div>
 
             <button class="admin-logout" type="button" @click="emit('logout')">Log ud</button>

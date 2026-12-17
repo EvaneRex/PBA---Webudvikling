@@ -160,6 +160,9 @@ function handleShowPage(page) {
   if (page === 'admin-oversigt') {
     router.push('/admin-dashboard/admin-oversigt')
   }
+  if (page === 'admin-articles') {
+    router.push('/admin-dashboard/articles')
+  }
 }
 
 function handleUserCreated() {
@@ -195,7 +198,7 @@ async function handleLoginSuccess(loginData) {
     return
   }
 
-  if ((loginData?.role === 'ADMIN', 'EDITOR')) {
+  if (['ADMIN', 'EDITOR'].includes(loginData?.role)) {
     await router.push('/admin-dashboard')
     return
   }

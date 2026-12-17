@@ -74,7 +74,7 @@ const routes = [
     path: '/admin-dashboard/articles',
     name: 'adminArticles',
     component: AdminArticles,
-    meta: { requiresAdmin: true },
+    meta: { allowedRoles: ['ADMIN', 'EDITOR'] },
   },
   {
     path: '/admin-dashboard/admin-oversigt',
