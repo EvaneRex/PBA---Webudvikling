@@ -61,7 +61,6 @@ function showPage(page) {
 
           <div class="nav">
             <button type="button" @click="showPage('admin-dashboard')">Dashboard</button>
-            <span></span>
           </div>
         </div>
       </div>
@@ -105,6 +104,15 @@ function showPage(page) {
             @click="showPage('admin-articles')"
           >
             Artikel administation
+          </button>
+
+          <button
+            v-if="['ADMIN', 'EDITOR'].includes(props.user?.role)"
+            type="button"
+            class="search-link"
+            @click="showPage('admin-articles-create')"
+          >
+            Opret artikel
           </button>
         </nav>
 

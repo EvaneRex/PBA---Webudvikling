@@ -169,6 +169,12 @@ function handleShowPage(page) {
   if (page === 'admin-articles') {
     router.push('/admin-dashboard/articles')
   }
+  if (page === 'admin-articles-create') {
+    router.push({
+      path: '/admin-dashboard/articles',
+      query: { create: '1' },
+    })
+  }
 }
 
 function handleUserCreated() {

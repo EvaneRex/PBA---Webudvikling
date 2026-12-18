@@ -1,9 +1,13 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { API_BASE_URL } from '@/api.js'
 import { categoryIcons, lifeStageIcons } from '@/utils/icons.js'
 import ArticleBody from '../ArticleBody.vue'
 import AdminArticleForm from './AdminArticleForm.vue'
+import { useRoute, useRouter } from 'vue-router'
+
+const route = useRoute()
+const router = useRouter()
 
 const groups = ref([])
 const searchQuery = ref('')
@@ -22,8 +26,8 @@ const lifeStageGroups = computed(() => groups.value.filter((group) => group.kind
 const categoryGroups = computed(() => groups.value.filter((group) => group.kind === 'topic'))
 const otherGroups = computed(() => groups.value.filter((group) => group.kind === 'unassigned'))
 
-const selectedGroup = computed(() =>
-  groups.value.find((group) => group.id === selectedGroupId.value) || null
+const selectedGroup = computed(
+  () => groups.value.find((group) => group.id === selectedGroupId.value) || null,
 )
 
 const query = computed(() => searchQuery.value.trim().toLocaleLowerCase('da-DK'))
@@ -35,18 +39,18 @@ const searchResults = computed(() => {
   return groups.value.flatMap((group) =>
     group.articles
       .filter((item) =>
-        item.topicTitles.some((title) => title.toLocaleLowerCase('da-DK').includes(query.value))
+        item.topicTitles.some((title) => title.toLocaleLowerCase('da-DK').includes(query.value)),
       )
-      .map((item) => ({ ...item, groupTitle: group.title }))
+      .map((item) => ({ ...item, groupTitle: group.title })),
   )
 })
 
 const visibleArticles = computed(() =>
-  query.value ? searchResults.value : selectedGroup.value?.articles || []
+  query.value ? searchResults.value : selectedGroup.value?.articles || [],
 )
 
 const articleCount = computed(() =>
-  groups.value.reduce((sum, group) => sum + group.articles.length, 0)
+  groups.value.reduce((sum, group) => sum + group.articles.length, 0),
 )
 
 async function loadArticles() {
@@ -132,36 +136,44 @@ async function handleArticleSaved(id) {
   savedMessage.value = 'Artiklen er gemt.'
 }
 
+watch(
+  () => route.query.create,
+  async (shouldCreate) => {
+    if (shouldCreate !== '1') return
+
+    openCreate()
+
+    await router.replace({
+      name: 'adminArticles',
+      query: { ...route.query, create: undefined },
+    })
+  },
+  { immediate: true },
+)
+
 onMounted(loadArticles)
 </script>
 
 <template>
   <section class="admin-articles">
     <!-- HEADER -->
-    <RouterLink
-    to="/admin-dashboard"
-    class="articles-dashboard-back"
-    >
-    <span aria-hidden="true">←</span>
-    Tilbage til dashboard
+    <RouterLink to="/admin-dashboard" class="articles-dashboard-back">
+      <span aria-hidden="true">←</span>
+      Tilbage til dashboard
     </RouterLink>
 
     <header class="articles-header">
-    <div class="articles-heading">
+      <div class="articles-heading">
         <h1>Artikeladministration</h1>
 
-        <p>
-        Find artikler efter livsfase, overemne eller underemnets titel.
-        </p>
+        <p>Find artikler efter livsfase, overemne eller underemnets titel.</p>
 
-        <small v-if="!loading && !errorMessage">
-        {{ articleCount }} unikke artikler
-        </small>
-    </div>
+        <small v-if="!loading && !errorMessage"> {{ articleCount }} unikke artikler </small>
+      </div>
 
-    <div class="articles-toolbar">
+      <div class="articles-toolbar">
         <div class="articles-search">
-        <input
+          <input
             id="article-search"
             v-model="searchQuery"
             type="search"
@@ -169,48 +181,46 @@ onMounted(loadArticles)
             placeholder="Søg efter underemne..."
             :disabled="loading || isEditing || isCreating"
             @input="closeArticle"
-        />
+          />
         </div>
 
         <button
-        type="button"
-        class="articles-button"
-        :disabled="loading || isEditing || isCreating"
-        @click="loadArticles"
+          type="button"
+          class="articles-button"
+          :disabled="loading || isEditing || isCreating"
+          @click="loadArticles"
         >
-        Opdatér oversigt
+          Opdatér oversigt
         </button>
         <button
-        v-if="
-          !selectedGroup &&
-          !query &&
-          !article &&
-          !isCreating &&
-          !articleLoading &&
-          !loading &&
-          !errorMessage
-        "
-        type="button"
-        class="articles-button"
-        @click="openCreate"
-      >
-        + Opret artikel
-      </button>
-    </div>
+          v-if="
+            !selectedGroup &&
+            !query &&
+            !article &&
+            !isCreating &&
+            !articleLoading &&
+            !loading &&
+            !errorMessage
+          "
+          type="button"
+          class="articles-button"
+          @click="openCreate"
+        >
+          + Opret artikel
+        </button>
+      </div>
     </header>
     <hr />
 
     <!-- LOADING OG FEJL -->
-    <p v-if="loading" role="status">
-      Henter artikler...
-    </p>
+    <p v-if="loading && !isCreating" role="status">Henter artikler...</p>
 
-    <p v-else-if="errorMessage" role="alert">
+    <p v-else-if="errorMessage && !isCreating" role="alert">
       {{ errorMessage }}
     </p>
 
     <template v-else>
-       <AdminArticleForm
+      <AdminArticleForm
         v-if="isCreating"
         key="create"
         mode="create"
@@ -230,9 +240,7 @@ onMounted(loadArticles)
           ← Tilbage til artikler
         </button>
 
-        <p v-if="articleLoading" role="status">
-          Henter artikel...
-        </p>
+        <p v-if="articleLoading" role="status">Henter artikel...</p>
 
         <p v-else-if="articleError" role="alert">
           {{ articleError }}
@@ -249,11 +257,7 @@ onMounted(loadArticles)
 
         <!-- FORHÅNDSVISNING -->
         <article v-else class="article-preview">
-          <p
-            v-if="savedMessage"
-            class="article-saved-message"
-            role="status"
-          >
+          <p v-if="savedMessage" class="article-saved-message" role="status">
             {{ savedMessage }}
           </p>
 
@@ -270,11 +274,7 @@ onMounted(loadArticles)
                 {{ article.published ? 'Publiceret' : 'Kladde' }}
               </span>
 
-              <button
-                type="button"
-                class="articles-button"
-                @click="isEditing = true"
-              >
+              <button type="button" class="articles-button" @click="isEditing = true">
                 Redigér artikel
               </button>
             </div>
@@ -287,17 +287,11 @@ onMounted(loadArticles)
           <ArticleBody :body="article.body" :body-format="article.bodyFormat" />
 
           <!-- KILDER -->
-          <section
-            v-if="article.sources.length"
-            class="article-sources"
-          >
+          <section v-if="article.sources.length" class="article-sources">
             <h3>Kilder</h3>
 
             <ul>
-              <li
-                v-for="source in article.sources"
-                :key="source.id"
-              >
+              <li v-for="source in article.sources" :key="source.id">
                 {{ source.title }} – {{ source.url }}
               </li>
             </ul>
@@ -307,28 +301,17 @@ onMounted(loadArticles)
           <section class="article-relations">
             <h3>Relationer</h3>
 
-            <div
-              v-for="{ topic } in article.topics"
-              :key="topic.id"
-            >
+            <div v-for="{ topic } in article.topics" :key="topic.id">
               <strong>{{ topic.title }}</strong>
 
               <p v-if="topic.parentRelations.length">
                 Overemner:
-                {{
-                  topic.parentRelations
-                    .map(({ parent }) => parent.title)
-                    .join(', ')
-                }}
+                {{ topic.parentRelations.map(({ parent }) => parent.title).join(', ') }}
               </p>
 
               <p v-if="topic.lifeStages.length">
                 Direkte tilknyttede livsfaser:
-                {{
-                  topic.lifeStages
-                    .map(({ lifeStage }) => lifeStage.title)
-                    .join(', ')
-                }}
+                {{ topic.lifeStages.map(({ lifeStage }) => lifeStage.title).join(', ') }}
               </p>
             </div>
           </section>
@@ -338,11 +321,7 @@ onMounted(loadArticles)
       <!-- VALGT GRUPPE ELLER SØGERESULTATER -->
       <template v-else-if="query || selectedGroup">
         <div class="article-section-header">
-          <button
-            type="button"
-            class="articles-back-link"
-            @click="backToOverview"
-          >
+          <button type="button" class="articles-back-link" @click="backToOverview">
             ← Alle grupper
           </button>
 
@@ -352,15 +331,10 @@ onMounted(loadArticles)
             {{ query ? 'Søgeresultater' : selectedGroup.title }}
           </h2>
 
-          <small>
-            {{ visibleArticles.length }} artikler
-          </small>
+          <small> {{ visibleArticles.length }} artikler </small>
         </div>
 
-        <div
-          v-if="visibleArticles.length"
-          class="article-list"
-        >
+        <div v-if="visibleArticles.length" class="article-list">
           <button
             v-for="item in visibleArticles"
             :key="item.id"
@@ -369,17 +343,10 @@ onMounted(loadArticles)
             @click="openArticle(item.id)"
           >
             <div class="article-row-info">
-              <small
-                v-if="item.groupTitle || item.path.length > 1"
-                class="article-breadcrumb"
-              >
+              <small v-if="item.groupTitle || item.path.length > 1" class="article-breadcrumb">
                 {{ item.groupTitle }}
 
-                {{
-                  item.groupTitle && item.path.length > 1
-                    ? ' / '
-                    : ''
-                }}
+                {{ item.groupTitle && item.path.length > 1 ? ' / ' : '' }}
 
                 {{ item.path.slice(0, -1).join(' / ') }}
               </small>
@@ -414,11 +381,7 @@ onMounted(loadArticles)
               class="article-group"
               @click="selectGroup(group)"
             >
-              <img
-                v-if="lifeStageIcons[group.slug]"
-                :src="lifeStageIcons[group.slug]"
-                alt=""
-              />
+              <img v-if="lifeStageIcons[group.slug]" :src="lifeStageIcons[group.slug]" alt="" />
 
               <span class="article-group-info">
                 <strong>{{ group.title }}</strong>
@@ -441,11 +404,7 @@ onMounted(loadArticles)
               class="article-group"
               @click="selectGroup(group)"
             >
-              <img
-                v-if="categoryIcons[group.slug]"
-                :src="categoryIcons[group.slug]"
-                alt=""
-              />
+              <img v-if="categoryIcons[group.slug]" :src="categoryIcons[group.slug]" alt="" />
 
               <span class="article-group-info">
                 <strong>{{ group.title }}</strong>
@@ -457,10 +416,7 @@ onMounted(loadArticles)
           </div>
         </section>
 
-        <section
-          v-if="otherGroups.length"
-          class="article-group-section"
-        >
+        <section v-if="otherGroups.length" class="article-group-section">
           <h2>Andre</h2>
 
           <button
@@ -477,4 +433,3 @@ onMounted(loadArticles)
     </template>
   </section>
 </template>
-
