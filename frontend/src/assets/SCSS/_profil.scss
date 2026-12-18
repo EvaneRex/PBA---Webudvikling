@@ -28,6 +28,10 @@
 
       @include asideHeading($primary);
 
+      transition:
+        background-color 0.2s ease-in-out,
+        color 0.2s ease-in-out;
+
       &.selected {
         background-color: $primary;
         color: $white;
@@ -36,6 +40,9 @@
       &:hover {
         background-color: $primary;
         color: $white;
+      }
+      &.pressed {
+        animation: pressFeedback 0.3s ease-in-out;
       }
     }
   }
@@ -56,6 +63,10 @@
         button {
           background-color: $cta;
           color: $primary;
+
+          transition: 
+            background-color 0.2s ease-in-out,
+            color 0.2s ease-in-out;
           &:hover {
             background-color: $primary;
             color: $white;
@@ -69,6 +80,10 @@
         button {
           background-color: $primary;
           color: $cta;
+
+          transition: 
+            background-color 0.2s ease-in-out,
+            color 0.2s ease-in-out;
           &:hover {
             background-color: $cta;
             border: 1px solid $cta;
@@ -128,3 +143,14 @@
     }
   }
 }
+
+
+@keyframes pressFeedback {
+        0%, 100% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(0.96);
+        }
+      }

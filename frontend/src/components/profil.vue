@@ -66,6 +66,20 @@ async function saveLifeStages() {
   }
 }
 
+function pressFeedback(event) {
+  event.currentTarget.animate(
+    [
+      { transform: 'scale(1)' },
+      { transform: 'scale(0.94)' },
+      { transform: 'scale(1)' },
+    ],
+    {
+      duration: 300,
+      easing: 'ease-in-out',
+    },
+  )
+}
+
 let profileMessageTimeout
 
 function handleProfileUpdated() {
@@ -105,7 +119,7 @@ function handleAccountDeleted() {
       <button
         type="button"
         :class="{ selected: selectedLifeStages.includes('arbejdsliv') }"
-        @click="toggleLifeStage('arbejdsliv')"
+        @click="pressFeedback($event); toggleLifeStage('arbejdsliv')"
       >
         Arbejdsliv
       </button>
@@ -113,7 +127,7 @@ function handleAccountDeleted() {
       <button
         type="button"
         :class="{ selected: selectedLifeStages.includes('familieliv') }"
-        @click="toggleLifeStage('familieliv')"
+        @click="pressFeedback($event); toggleLifeStage('familieliv')"
       >
         Familieliv
       </button>
@@ -121,7 +135,7 @@ function handleAccountDeleted() {
       <button
         type="button"
         :class="{ selected: selectedLifeStages.includes('senior') }"
-        @click="toggleLifeStage('senior')"
+        @click="pressFeedback($event); toggleLifeStage('senior')"
       >
         Senior
       </button>
@@ -129,7 +143,7 @@ function handleAccountDeleted() {
       <button
         type="button"
         :class="{ selected: selectedLifeStages.includes('parforhold-og-samliv') }"
-        @click="toggleLifeStage('parforhold-og-samliv')"
+        @click="pressFeedback($event); toggleLifeStage('parforhold-og-samliv')"
       >
         Parforhold og samliv
       </button>

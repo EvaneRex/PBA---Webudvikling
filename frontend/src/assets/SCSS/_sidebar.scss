@@ -402,6 +402,8 @@
 
     cursor: pointer;
 
+    transition: color 0.2s ease;
+
     &:hover {
       color: $cta;
     }
@@ -588,7 +590,6 @@
   font-family: $fontReg;
   text-decoration: none;
   padding: 0;
-  margin-bottom: 1rem;
 
   &:hover {
     text-decoration: underline;

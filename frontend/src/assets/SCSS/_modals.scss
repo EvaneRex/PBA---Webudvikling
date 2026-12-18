@@ -709,6 +709,7 @@
   }
 
   &__bookmark {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -721,32 +722,30 @@
     cursor: pointer;
 
     img {
+      position: absolute;
       width: 22px;
       height: 22px;
       object-fit: contain;
+      transition: opacity 0.2s ease-in-out;
+    }
 
-      transition:
-        transform 0.2s ease,
-        opacity 0.2s ease;
+    .bookmark-icon--stroke{
+      opacity: 0.6;
     }
 
     .bookmark-icon--filled {
-      display: none;
+      opacity: 0;
     }
 
      &:hover,
   &--active {
     .bookmark-icon--stroke {
-      display: none;
+      opacity: 0;
     }
 
     .bookmark-icon--filled {
-      display: block;
+      opacity: 1;
     }
-  }
-
-  &:hover img {
-    transition: 0.2s ease;
   }
 
 

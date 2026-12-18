@@ -6,6 +6,7 @@ import bookmarkIcon from '../assets/bookmark.svg'
 import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
 import logo from '../assets/logo.svg'
 import { categoryIcons } from '@/utils/icons.js'
+import ExpandTransition from './ExpandTransition.vue'
 
 
 // Data modtages fra App.vue.
@@ -158,6 +159,7 @@ function openSearch() {
         <!-- DIVIDER -->
         <div class="sidebar-divider"></div>
 
+        
         <!-- BOGMÆRKER -->
         <section
           class="bookmarks"
@@ -211,7 +213,7 @@ function openSearch() {
               </button>
 
               <!-- GEMTE UNDEREMNER OG ARTIKLER -->
-
+              <ExpandTransition>
               <div v-if="openBookmark === category.id" class="bookmark-dropdown">
                 <button
                   v-for="item in category.items"
@@ -223,10 +225,11 @@ function openSearch() {
                   {{ item.title }}
                 </button>
               </div>
+               </ExpandTransition>
             </div>
           </div>
         </section>
-        
+  
         <RouterLink
           to="/kildeliste"
           class="sidebar-source-link"
