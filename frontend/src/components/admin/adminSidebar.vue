@@ -55,7 +55,10 @@ function showPage(page) {
         </RouterLink>
 
         <div class="logo-text">
-          <span class="asHeading">Guidely</span>
+          <RouterLink to="/admin-dashboard" aria-label="Til admin-dashboard">
+            <span class="asHeading">Guidely</span>
+          </RouterLink>
+
           <div class="nav">
             <button type="button" @click="showPage('admin-dashboard')">Dashboard</button>
             <span></span>
