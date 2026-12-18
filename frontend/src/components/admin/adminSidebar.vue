@@ -55,7 +55,7 @@ function showPage(page) {
         </RouterLink>
 
         <div class="logo-text">
-          <RouterLink to="/admin-dashboard" class="logo" aria-label="Til admin-dashboard">
+          <RouterLink to="/admin-dashboard" aria-label="Til admin-dashboard">
             <span class="asHeading">Guidely</span>
           </RouterLink>
 

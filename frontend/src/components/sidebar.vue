@@ -108,7 +108,7 @@ function openSearch() {
         </RouterLink>
 
         <div class="logo-text">
-          <RouterLink to="/dashboard" class="logo" aria-label="Til dashboard">
+          <RouterLink to="/dashboard" aria-label="Til dashboard">
             <span class="asHeading"> Guidely </span>
           </RouterLink>
           <!-- PROFILNAVIGATION -->
