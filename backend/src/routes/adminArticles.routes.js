@@ -163,12 +163,50 @@ router.patch(
 
       const updated = await prisma.$transaction(async (tx) => {
         // Beskyt mod at overskrive en anden admins nyere ændringer.
+        const previousArticle = await tx.content.findUnique({
+            where: { id },
+            select: {
+                title: true,
+                slug: true,
+            },
+        });
+
+            if (!previousArticle) return null;
         const result = await tx.content.updateMany({
           where: { id, updatedAt: expectedUpdatedAt },
           data: fields,
         });
 
-        if (result.count === 0) return null;
+        if (result.count === 0) return null;        
+
+        await tx.topic.updateMany({
+        where: {
+            contents: {
+            some: { contentId: id },
+            every: { contentId: id },
+            },
+
+            childRelations: {
+            none: {},
+            },
+
+            OR: [
+            {
+                slug: previousArticle.slug.replace(/^artikel-/, ""),
+            },
+            {
+                title: previousArticle.title,
+                lifeStageChildren: {
+                none: {},
+                },
+            },
+            ],
+        },
+
+        data: {
+            title: fields.title,
+        },
+        });
 
         // Fjern kun kilder, der ikke længere er i formularen.
         await tx.source.deleteMany({

@@ -1,10 +1,10 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, watch } from 'vue'
 import ExpandTransition from './ExpandTransition.vue';
 import ArticleBody from './ArticleBody.vue'
 
 
-defineProps({
+const props = defineProps({
   topic: {
     type: Object,
     required: true,
@@ -14,13 +14,39 @@ defineProps({
     type: Number,
     default: 0,
   },
+  open: {
+    type: Boolean,
+    default: undefined,
+  }
 })
 
-const isOpen = ref(false)
+const emit = defineEmits(['toggle'])
+
+const localIsOpen = ref(false)
+const openChildId = ref(null)
+
+const isOpen = computed(() => {
+  return props.open ?? localIsOpen.value
+})
 
 function toggleTopic() {
-  isOpen.value = !isOpen.value
+  if (props.open === undefined) {
+    localIsOpen.value = !localIsOpen.value
+  } else {
+    emit('toggle', props.topic.id)
+  }
 }
+
+function toggleChild(childId) {
+  openChildId.value =
+    openChildId.value === childId ? null : childId
+}
+
+watch(isOpen, (open) => {
+  if (!open) {
+    openChildId.value = null
+  }
+})
 
 function formatArticleBody(body) {
   if (!body) return []
@@ -88,6 +114,8 @@ function formatArticleBody(body) {
             :key="child.id"
             :topic="child"
             :level="level + 1"
+            :open="openChildId === child.id"
+            @toggle="toggleChild"
           />
         </div>
 
