@@ -7,7 +7,6 @@ import magnifyingGlassIcon from '../assets/magnifying-glass.svg'
 import logo from '../assets/logo.svg'
 import { categoryIcons } from '@/utils/icons.js'
 
-
 // Data modtages fra App.vue.
 const props = defineProps({
   isLoggedIn: {
@@ -109,8 +108,9 @@ function openSearch() {
         </RouterLink>
 
         <div class="logo-text">
-          <span class="asHeading"> Guidely </span>
-
+          <RouterLink to="/dashboard" class="logo" aria-label="Til dashboard">
+            <span class="asHeading"> Guidely </span>
+          </RouterLink>
           <!-- PROFILNAVIGATION -->
           <div class="nav">
             <template v-if="props.isLoggedIn">
@@ -226,13 +226,8 @@ function openSearch() {
             </div>
           </div>
         </section>
-        
-        <RouterLink
-          to="/kildeliste"
-          class="sidebar-source-link"
-        >
-          Kildeliste
-        </RouterLink>
+
+        <RouterLink to="/kildeliste" class="sidebar-source-link"> Kildeliste </RouterLink>
 
         <!-- DIVIDER -->
         <div class="sidebar-divider"></div>
