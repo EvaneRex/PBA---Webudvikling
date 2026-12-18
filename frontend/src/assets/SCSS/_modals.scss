@@ -54,6 +54,12 @@
         padding: 10px 0;
         border: none;
 
+        cursor: pointer;
+
+        transition:
+          background-color 0.2s ease-in-out,
+          color 0.2s ease-in-out;
+
         @include asideHeading($primary);
 
         &.selected {

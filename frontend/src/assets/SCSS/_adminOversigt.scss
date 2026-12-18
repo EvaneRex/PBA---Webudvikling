@@ -11,6 +11,8 @@
     font-family: $fontBold;
     cursor: pointer;
 
+    transition: background 0.3s ease;
+
     &:hover {
       background-color: $secondary;
     }
