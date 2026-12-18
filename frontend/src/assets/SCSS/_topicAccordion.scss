@@ -85,12 +85,17 @@
     gap: 10px;
 
     margin-top: 16px;
-    padding-left: 20px;
+    padding: 0px 20px;
   }
   &--nested {
 
     border-radius: 10px;
     overflow: hidden;
+
+    transition: transform 0.2s ease-in-out;
+
+    &:hover {
+        transform: scale(1.007);}
 
     > .topic-accordion__button {
       background-color: $secondary;
@@ -100,6 +105,7 @@
       font-weight: 500;
 
       padding: 14px 20px;
+
     }
   }
  // ARTIKELTEKST
