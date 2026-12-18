@@ -90,12 +90,7 @@
   &--nested {
 
     border-radius: 10px;
-    overflow: hidden;
-
-    transition: transform 0.2s ease-in-out;
-
-    &:hover {
-        transform: scale(1.007);}
+    overflow: visible;
 
     > .topic-accordion__button {
       background-color: $secondary;
@@ -105,6 +100,18 @@
       font-weight: 500;
 
       padding: 14px 20px;
+      border-radius: $br10;
+
+      transition: transform 0.2s ease;
+
+      &[aria-expanded='true'] {
+        border-radius: $br10 $br10 0 0;
+      }
+
+      &:hover {
+        transform: scale(1.005)
+      }
+      
 
     }
   }
