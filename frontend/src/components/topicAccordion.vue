@@ -3,7 +3,6 @@ import { ref, computed, watch } from 'vue'
 import ExpandTransition from './ExpandTransition.vue';
 import ArticleBody from './ArticleBody.vue'
 
-
 const props = defineProps({
   topic: {
     type: Object,
@@ -17,47 +16,71 @@ const props = defineProps({
   open: {
     type: Boolean,
     default: undefined,
-  }
+  },
+  scrollOnSwitch: {
+  type: Boolean,
+  default: false,
+},
 })
 
 const emit = defineEmits(['toggle'])
 
 const localIsOpen = ref(false)
 const openChildId = ref(null)
+const accordionButton = ref(null)
 
 const isOpen = computed(() => {
   return props.open ?? localIsOpen.value
 })
 
 function toggleTopic() {
+  const shouldScroll = !isOpen.value && props.scrollOnSwitch
+
   if (props.open === undefined) {
     localIsOpen.value = !localIsOpen.value
   } else {
     emit('toggle', props.topic.id)
   }
+  clearTimeout(scrollTimeout)
+
+  if (shouldScroll) {
+    scrollTimeout = setTimeout(() => {
+      if (isOpen.value) {
+        accordionButton.value?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+          inline: 'nearest',
+        })
+      }
+    }, 350)
+  }
 }
+
 
 function toggleChild(childId) {
   openChildId.value =
     openChildId.value === childId ? null : childId
 }
 
-watch(isOpen, (open) => {
+watch(isOpen, (open, oldValue, onCleanup) => {
   if (!open) {
     openChildId.value = null
+  return
   }
+
+  if (props.level === 0) return
+
+  const timeout = setTimeout(() => {
+    accordionButton.value?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+      inline: 'nearest',
+    })
+  }, 320)
+
+  onCleanup(() => clearTimeout(timeout))
 })
 
-function formatArticleBody(body) {
-  if (!body) return []
-
-  return body
-    .replace(/\s*•\s*/g, '\n• ')
-    .replace(/\s+–\s+/g, '\n– ')
-    .split(/\n+/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean)
-}
 
 </script>
 
@@ -67,6 +90,7 @@ function formatArticleBody(body) {
     :class="{ 'topic-accordion--nested': level > 0 }"
   >
     <button
+      ref="accordionButton"
       type="button"
       class="topic-accordion__button"
       :aria-expanded="isOpen"
@@ -115,6 +139,7 @@ function formatArticleBody(body) {
             :topic="child"
             :level="level + 1"
             :open="openChildId === child.id"
+            :scroll-on-switch="openChildId !== null && openChildId !== child.id"
             @toggle="toggleChild"
           />
         </div>

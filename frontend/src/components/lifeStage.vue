@@ -148,6 +148,7 @@ watch(
                   :topic="child"
                   :level="1"
                   :open="openSubtopicId === child.id"
+                  :scroll-on-switch="openChildId !== null && openChildId !== child.id"
                   @toggle="toggleSubtopic"
                 />
               </div>
