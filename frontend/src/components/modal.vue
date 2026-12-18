@@ -9,6 +9,7 @@ import bookmarkIcon from '../assets/bookmark.svg'
 import plusIcon from '../assets/plus.svg'
 import ArticleBody from './ArticleBody.vue'
 import closeIcon from '../assets/close.svg'
+import bookmarkStrokeIcon from '../assets/bookmark-stroke.svg'
 
 // Emnerne skal senere komme fra backend
 const props = defineProps({
@@ -661,7 +662,13 @@ function handleBackdropClick(event) {
                 "
                 @click="toggleSubtopicBookmark(subtopic)"
               >
-                <img :src="bookmarkIcon" alt="" />
+
+              <img
+                :src="bookmarkStrokeIcon"
+                class="bookmark-icon--stroke"
+                alt=""
+              />
+                <img :src="bookmarkIcon" class="bookmark-icon--filled" alt="" />
               </button>
             </div>
             <ExpandTransition>

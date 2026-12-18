@@ -725,21 +725,30 @@
       height: 22px;
       object-fit: contain;
 
-      opacity: 0.45;
-
       transition:
         transform 0.2s ease,
         opacity 0.2s ease;
     }
 
-    &:hover img {
-      transform: scale(1.15);
-      opacity: 1;
+    .bookmark-icon--filled {
+      display: none;
     }
 
-    &--active img {
-      opacity: 1;
+     &:hover,
+  &--active {
+    .bookmark-icon--stroke {
+      display: none;
     }
+
+    .bookmark-icon--filled {
+      display: block;
+    }
+  }
+
+  &:hover img {
+    transition: 0.2s ease;
+  }
+
 
     &:disabled {
       cursor: wait;
