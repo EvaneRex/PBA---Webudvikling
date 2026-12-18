@@ -96,7 +96,6 @@ function showPage(page) {
             </button>
           </template>
 
-          <!--Måske skriv et bedre navn? ved ikke om artikler det er beskrivende nok. HUSK at indsætte linki showPAge-->
           <button
             v-if="['ADMIN', 'EDITOR'].includes(props.user?.role)"
             type="button"
