@@ -11,9 +11,16 @@ const lifeStage = ref(null)
 const loading = ref(true)
 const errorMessage = ref('')
 const openTopicId = ref(null)
+const openSubtopicId = ref(null)
 
 function toggleTopic(topicId) {
   openTopicId.value = openTopicId.value === topicId ? null : topicId
+  openSubtopicId.value = null
+}
+
+function toggleSubtopic(subtopicId) {
+  openSubtopicId.value =
+    openSubtopicId.value === subtopicId ? null : subtopicId
 }
 
 watch(
@@ -27,6 +34,8 @@ watch(
     errorMessage.value = ''
     lifeStage.value = null
     openTopicId.value = null
+    openSubtopicId.value = null
+    
 
     try {
       const response = await fetch(`${API_BASE_URL}/api/life-stages/${encodeURIComponent(slug)}`, {
@@ -138,6 +147,8 @@ watch(
                   :key="child.id"
                   :topic="child"
                   :level="1"
+                  :open="openSubtopicId === child.id"
+                  @toggle="toggleSubtopic"
                 />
               </div>
 
