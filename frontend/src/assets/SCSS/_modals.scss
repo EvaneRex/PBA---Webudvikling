@@ -569,6 +569,7 @@
 
     &:hover {
       background-color: transparent;
+      text-decoration: underline 1px dashed;
 
       span:first-child {
         transform: scale(1.02);
